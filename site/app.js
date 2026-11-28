@@ -263,6 +263,12 @@
         groups.get(key).items.push(s);
       });
       const list = [...groups.values()].sort((a, b) => S.query ? a.first - b.first : b.items.length - a.items.length);
+      // inside a group show the best-documented substances first, so previews are not all obscure RCs
+      if (!S.query) {
+        // street names are the best available proxy for how well known a substance is
+        const rank = (s) => Math.min(s.aliases.length, 8) * 3 + (s.dose ? 4 : 0) + (s.src.includes("w") ? 2 : 0) + s.src.length;
+        list.forEach((g) => g.items.sort((x, y) => rank(y) - rank(x) || x.name.localeCompare(y.name)));
+      }
       S.openGroups ||= new Set();
       box.innerHTML = `<div class="group-list">${list.map((g) => {
         const open = S.openGroups.has(g.key) || list.length === 1;
