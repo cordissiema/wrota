@@ -5,6 +5,10 @@
 window.I18N = {
   en: {
     appName: "Wrota",
+    skip: "Skip to content", alertStrong: "Emergency?", footerTagline: "An educational knowledge base about substances. Harm reduction, no judgement.",
+    footerDb: "Database", footerInfo: "Info", heroSticker: "Harm reduction", checkerSticker: "Check before you mix", profileSticker: "Private · this device only", aboutSticker: "Sources & method",
+    statSubs: (n) => `${n} substances`, statMeds: (n) => `${n} medicines`, statHerbs: (n) => `${n} herbs`, statLegal: (n) => `${n} with PL legal status`,
+    youAreHere: "You", moreAliases: "Details",
     tagline: "Educational substance information: doses, effects, risks and interactions",
     navSearch: "Substances", navCombo: "Interaction checker", navAbout: "About & sources", navProfile: "My profile",
     searchPh: "Search by name or street name (e.g. MDMA, molly, ketamine)…",
@@ -13,7 +17,7 @@ window.I18N = {
     noResults: "No substances found.",
     disclaimerTitle: "Educational use only",
     disclaimer: "This app compiles public data for education and harm-reduction research. It is not medical advice and does not recommend any dose. Dose ranges describe what is reported in the literature and community sources, not what is safe for you. Individual responses vary, street drugs are often mislabelled or adulterated, and every combination carries risks.",
-    emergency: "Emergency (EU): call 112. Poland: 112 / 999. Poison information (PL): Kraków 12 411 99 99, Warszawa 22 619 66 54.",
+    emergency: "Call 112 (EU). In Poland also 999. Poison information: Kraków 12 411 99 99, Warszawa 22 619 66 54.",
     loading: "Loading…",
     back: "← All substances",
     aliases: "Also known as", classes: "Classes", chemClass: "Chemical class", sourcesAvail: "Data sources",
@@ -127,6 +131,10 @@ window.I18N = {
 
   pl: {
     appName: "Wrota",
+    skip: "Przejdź do treści", alertStrong: "Nagły wypadek?", footerTagline: "Edukacyjna baza wiedzy o substancjach. Redukcja szkód, bez oceniania.",
+    footerDb: "Baza", footerInfo: "Informacje", heroSticker: "Redukcja szkód", checkerSticker: "Sprawdź, zanim połączysz", profileSticker: "Prywatnie · tylko to urządzenie", aboutSticker: "Źródła i metoda",
+    statSubs: (n) => `${n} substancji`, statMeds: (n) => `${n} leków`, statHerbs: (n) => `${n} ziół`, statLegal: (n) => `${n} ze statusem prawnym PL`,
+    youAreHere: "Ty", moreAliases: "Szczegóły",
     tagline: "Edukacyjna baza wiedzy o substancjach: dawki, efekty, ryzyka i interakcje",
     navSearch: "Substancje", navCombo: "Sprawdzanie interakcji", navAbout: "O projekcie i źródła", navProfile: "Mój profil",
     searchPh: "Szukaj po nazwie lub nazwie ulicznej (np. MDMA, molly, ketamina)…",
@@ -135,7 +143,7 @@ window.I18N = {
     noResults: "Nie znaleziono substancji.",
     disclaimerTitle: "Wyłącznie do celów edukacyjnych",
     disclaimer: "Aplikacja zestawia publicznie dostępne dane w celach edukacyjnych i badawczych (redukcja szkód). Nie stanowi porady medycznej i nie zaleca żadnej dawki. Zakresy dawek opisują to, co podaje literatura i źródła społecznościowe, a nie to, co jest bezpieczne dla konkretnej osoby. Reakcje są indywidualne, substancje z nielegalnego rynku często są źle oznaczone lub zanieczyszczone, a każde łączenie niesie ryzyko.",
-    emergency: "Nagłe wypadki: 112 (UE), 999 (pogotowie). Ośrodki toksykologiczne: Kraków 12 411 99 99, Warszawa 22 619 66 54.",
+    emergency: "Dzwoń 112 (lub 999). Ośrodki toksykologiczne: Kraków 12 411 99 99, Warszawa 22 619 66 54.",
     loading: "Ładowanie…",
     back: "← Wszystkie substancje",
     aliases: "Inne nazwy", classes: "Klasy", chemClass: "Klasa chemiczna", sourcesAvail: "Źródła danych",

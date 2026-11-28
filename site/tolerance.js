@@ -174,11 +174,11 @@
       <div id="tolForm" ${pre.on ? "" : "hidden"}>
         ${pSub ? `<p class="small muted">${esc(T.fromProfile)}</p>` : ""}
         <div class="dose-form">
-          <label class="field">${esc(T.whenN)}<input class="input" type="number" min="0" step="any" id="tolN" value="${esc(pre.n)}"></label>
-          <label class="field">&nbsp;<select id="tolUnit">${["hours", "days", "weeks"].map((u) => `<option value="${u}" ${pre.unit === u ? "selected" : ""}>${esc(T[u])}</option>`).join("")}</select></label>
-          <label class="field">${esc(T.lastDose)}<input class="input" type="number" min="0" step="any" id="tolDose" value="${esc(pre.dose)}"></label>
-          <label class="field">${esc(T.pattern)}<select id="tolPat">${Object.entries(T.pat).map(([k, l]) => `<option value="${k}" ${pre.pat === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-          <label class="field" id="tolWeeksF">${esc(T.howLong)}<input class="input" type="number" min="1" max="520" id="tolWeeks" value="${esc(pre.weeks)}"></label>
+          <label class="field"><span class="field__label">${esc(T.whenN)}</span><input class="input" type="number" min="0" step="any" id="tolN" value="${esc(pre.n)}"></label>
+          <label class="field"><span class="field__label">&nbsp;</span><select class="select" id="tolUnit">${["hours", "days", "weeks"].map((u) => `<option value="${u}" ${pre.unit === u ? "selected" : ""}>${esc(T[u])}</option>`).join("")}</select></label>
+          <label class="field"><span class="field__label">${esc(T.lastDose)}</span><input class="input" type="number" min="0" step="any" id="tolDose" value="${esc(pre.dose)}"></label>
+          <label class="field"><span class="field__label">${esc(T.pattern)}</span><select class="select" id="tolPat">${Object.entries(T.pat).map(([k, l]) => `<option value="${k}" ${pre.pat === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+          <label class="field" id="tolWeeksF"><span class="field__label">${esc(T.howLong)}</span><input class="input" type="number" min="1" max="520" id="tolWeeks" value="${esc(pre.weeks)}"></label>
         </div>
         <div id="tolOut" aria-live="polite"></div>
       </div></div>`;

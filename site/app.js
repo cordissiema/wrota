@@ -75,22 +75,25 @@
     const T = t();
     document.documentElement.lang = S.lang;
     document.querySelectorAll("[data-i]").forEach((el) => { el.textContent = T[el.dataset.i]; });
-    document.getElementById("langBtn").textContent = T.lang;
-    document.getElementById("emergency").textContent = T.emergency;
+    document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === S.lang)));
+    document.getElementById("emergency").innerHTML = `<strong>${esc(T.alertStrong)}</strong> ${esc(T.emergency)}`;
     document.getElementById("attribution").textContent = T.attribution;
     document.getElementById("built").textContent = S.meta ? T.dataBuilt(S.meta.built) : "";
     document.title = `${T.appName}: ${T.tagline}`;
   }
-  document.getElementById("langBtn").addEventListener("click", () => {
-    S.lang = S.lang === "pl" ? "en" : "pl";
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => {
+    if (S.lang === b.dataset.setLang) return;
+    S.lang = b.dataset.setLang;
     localStorage.setItem("lang", S.lang);
     renderChrome();
     route();
-  });
+  }));
 
   // ------------------------------------------------------------------ router
   function setNav(key) {
-    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === key));
+    document.querySelectorAll("[data-nav]").forEach((a) => {
+      if (a.dataset.nav === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
   }
   async function route() {
     const h = location.hash.replace(/^#\/?/, "");
@@ -131,16 +134,32 @@
     return res.map((r) => r[1]);
   }
 
+  const ICON = {
+    danger: `<svg class="risk__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    caution: `<svg class="risk__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 1 14.5h14z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6.5v3.5M8 12v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  };
+  const STICKERS = `<div class="substance-header__stickers" aria-hidden="true">
+      <img src="assets/sticker-star.svg" alt="" width="120" height="120" style="right:9rem;top:0">
+      <img src="assets/sticker-bolt.svg" alt="" width="90" height="126" style="right:1rem;top:1.5rem">
+      <img src="assets/sticker-heart.svg" alt="" width="104" height="96" style="right:6rem;top:9rem">
+    </div>`;
+  function pageHeader(title, { sticker, lede, extra = "", stickers = false, blue = false } = {}) {
+    return `<header class="substance-header page-header">${stickers ? STICKERS : ""}
+      ${sticker ? `<span class="sticker${blue ? " sticker--blue" : ""} substance-header__class">${esc(sticker)}</span>` : ""}
+      <h1 class="substance-header__title">${esc(title)}</h1>
+      ${lede ? `<p class="substance-header__lede">${esc(lede)}</p>` : ""}${extra}</header>`;
+  }
+
   function kindTags(s) {
     const T = t();
     const m = { m: "medicine", h: "herbal", c: "controlled" };
-    return [...(s.k || "")].filter((k) => m[k]).map((k) => `<span class="tag kind-${k}">${esc(T.kindTag[m[k]])}</span>`).join("");
+    return [...(s.k || "")].filter((k) => m[k]).map((k) => `<li><span class="pill pill--blue pill--sm">${esc(T.kindTag[m[k]])}</span></li>`).join("");
   }
-  function legalTag(lg) {
+  function legalTag(lg, big) {
     if (!lg || !lg.length) return "";
     const g = lg.find((x) => !x.endsWith("NPS")) || lg[0];
     const generic = g.endsWith("NPS");
-    return `<span class="tag legal${generic ? " generic" : ""}" title="${esc(t().legalTitle)}">⚖ ${esc(generic ? "~" + g : lg.filter((x) => !x.endsWith("NPS")).join(", "))}</span>`;
+    return `<li><span class="pill${big ? "" : " pill--sm"} ${generic ? "pill--dashed" : "pill--red"}" title="${esc(t().legalTitle)}">⚖ ${esc(generic ? "~" + g : lg.filter((x) => !x.endsWith("NPS")).join(", "))}</span></li>`;
   }
 
   function renderHome() {
@@ -149,19 +168,27 @@
     for (const s of S.index) for (const c of canonClasses(s.classes)) if (!META_CLASSES.has(c)) allCls.set(c, (allCls.get(c) || 0) + 1);
     const clsOpts = [...allCls.entries()].sort((a, b) => b[1] - a[1])
       .map(([c, n]) => `<option value="${esc(c)}" ${S.cls === c ? "selected" : ""}>${esc(cap(trClass(c)))} (${n})</option>`).join("");
+    const c = S.meta?.counts || {};
     $main.innerHTML = `
-      <h1>${esc(T.appName)}</h1>
-      <p class="lede">${esc(T.tagline)}</p>
-      ${S.meta ? `<p class="stats">${esc(T.statsLine(S.meta.counts))}</p>` : ""}
-      <div class="notice" role="note"><strong>${esc(T.disclaimerTitle)}</strong>${esc(T.disclaimer)}</div>
-      <div class="search-row">
-        <input id="q" class="input" type="search" autocomplete="off" placeholder="${esc(T.searchPh)}" value="${esc(S.query)}" aria-label="${esc(T.searchPh)}">
-        <select id="kind" aria-label="${esc(T.kindAll)}"><option value="">${esc(T.kindAll)}</option>${["p", "m", "h", "c"].map((k) => `<option value="${k}" ${S.kind === k ? "selected" : ""}>${esc(T.kind[k])}</option>`).join("")}</select>
-        <select id="cls" aria-label="${esc(T.classes)}"><option value="">${esc(T.filterAll)}</option>${clsOpts}</select>
-        <label class="check"><input id="od" type="checkbox" ${S.onlyDose ? "checked" : ""}> ${esc(T.onlyDose)}</label>
+      ${pageHeader(T.appName, { sticker: T.heroSticker, lede: T.tagline, stickers: true, extra: S.meta ? `<ul class="tags">
+        <li><span class="pill pill--red">${esc(T.statSubs(c.substances))}</span></li>
+        <li><span class="pill pill--blue">${esc(T.statMeds(c.medicines))}</span></li>
+        <li><span class="pill">${esc(T.statHerbs(c.herbal))}</span></li>
+        <li><span class="pill pill--outline">⚖ ${esc(T.statLegal(c.legalPL))}</span></li></ul>` : "" })}
+      <div class="card search-card">
+        <div class="field">
+          <label class="field__label" for="q">${esc(T.navSearch)}</label>
+          <input id="q" class="input input--big" type="search" autocomplete="off" enterkeyhint="search" placeholder="${esc(T.searchPh)}" value="${esc(S.query)}">
+        </div>
+        <div class="filter-row">
+          <div class="field"><label class="field__label" for="kind">${esc(T.kindAll)}</label><select class="select" id="kind" class="select"><option value="">${esc(T.kindAll)}</option>${["p", "m", "h", "c"].map((k) => `<option value="${k}" ${S.kind === k ? "selected" : ""}>${esc(T.kind[k])}</option>`).join("")}</select></div>
+          <div class="field"><label class="field__label" for="cls">${esc(T.classes)}</label><select class="select" id="cls" class="select"><option value="">${esc(T.filterAll)}</option>${clsOpts}</select></div>
+          <label class="check-row"><input id="od" type="checkbox" ${S.onlyDose ? "checked" : ""}> ${esc(T.onlyDose)}</label>
+        </div>
       </div>
-      <div id="count" class="count" aria-live="polite"></div>
-      <ul id="list" class="list"></ul>
+      <article class="card card--blue notice" role="note"><h3 class="card__title">${esc(T.disclaimerTitle)}</h3><p>${esc(T.disclaimer)}</p></article>
+      <p id="count" class="count" aria-live="polite"></p>
+      <ul id="list" class="tile-list"></ul>
       <div class="more" id="more"></div>`;
     const q = document.getElementById("q");
     const draw = () => {
@@ -169,12 +196,12 @@
       document.getElementById("count").textContent = res.length ? T.results(res.length) : T.noResults;
       document.getElementById("list").innerHTML = res.slice(0, S.listLimit).map((s) => {
         const cls = canonClasses(s.classes).filter((c) => !META_CLASSES.has(c)).slice(0, 3);
-        return `<li><a href="#/s/${encodeURIComponent(s.id)}"><div class="nm">${esc(s.name)}</div>
-          ${s.aliases.length ? `<div class="al">${esc(s.aliases.slice(0, 4).join(", "))}</div>` : ""}
-          <div class="tags">${kindTags(s)}${cls.map((c) => `<span class="tag">${esc(trClass(c))}</span>`).join("")}${!cls.length && s.acls && s.acls[0] ? `<span class="tag">${esc(trGroup(s.acls[0]))}</span>` : ""}${legalTag(s.lg)}</div></a></li>`;
+        return `<li><a class="tile" href="#/s/${encodeURIComponent(s.id)}"><span class="tile__name">${esc(s.name)}</span>
+          ${s.aliases.length ? `<span class="tile__aliases">${esc(s.aliases.slice(0, 4).join(", "))}</span>` : ""}
+          <ul class="tags">${kindTags(s)}${cls.map((c) => `<li><span class="pill pill--sm">${esc(trClass(c))}</span></li>`).join("")}${!cls.length && s.acls && s.acls[0] ? `<li><span class="pill pill--sm">${esc(trGroup(s.acls[0]))}</span></li>` : ""}${legalTag(s.lg)}</ul></a></li>`;
       }).join("");
       document.getElementById("more").innerHTML = res.length > S.listLimit
-        ? `<button class="btn ghost" id="moreBtn">${S.lang === "pl" ? "Pokaż więcej" : "Show more"} (${res.length - S.listLimit})</button>` : "";
+        ? `<button class="btn btn--ghost" id="moreBtn">${S.lang === "pl" ? "Pokaż więcej" : "Show more"} (${res.length - S.listLimit})</button>` : "";
       const mb = document.getElementById("moreBtn");
       if (mb) mb.onclick = () => { S.listLimit += 240; draw(); };
     };
@@ -227,34 +254,34 @@
   }
 
   function renderScale(d, value) {
-    const segs = doseBoundaries(d);
-    if (!segs.length) return "";
-    const max = Math.max(segs[segs.length - 1].to, value != null ? value * 1.08 : 0);
-    const T = t();
-    let html = `<div class="scale" aria-hidden="true">`;
-    let pos = 0;
-    for (const s of segs) {
-      const from = Math.max(s.from, pos);
-      if (s.to <= from) continue;
-      const w = ((s.to - from) / max) * 100;
-      html += `<div class="seg" style="width:${w}%;background:${LV_COLOR(s.level)}"><span>${fmt(from)}</span>${w > 9 ? `<em>${esc(T.level[s.level].split(" ")[0])}</em>` : ""}</div>`;
-      pos = s.to;
+    const T = t(), u = esc(d.units);
+    const rng = (r) => r ? `${fmt(r.min)}–${fmt(r.max)}` : "–";
+    const th = d.threshold ?? null, H = d.heavy ?? null;
+    const segs = [
+      ["threshold", th != null ? `${fmt(th)}` : "–"], ["light", rng(d.light)], ["common", rng(d.common)],
+      ["strong", rng(d.strong)], ["heavy", H != null ? `${fmt(H)}+` : "–"],
+    ];
+    let marker = null, cur = null;
+    if (value != null) {
+      const lv = classifyDose(d, value).level;
+      const frac = (a, b) => (a == null || b == null || b <= a) ? 0.5 : Math.min(0.95, Math.max(0.05, (value - a) / (b - a)));
+      const map = {
+        below: [0.5, null], threshold: [0.5 + frac(th, d.light?.min), 1], light: [1.5 + frac(d.light?.min, d.light?.max), 2],
+        common: [2.5 + frac(d.common?.min, d.common?.max), 3], strong: [3.5 + frac(d.strong?.min, d.strong?.max), 4],
+        heavy: [4.5 + frac(H, H != null ? H * 2 : null), 5], extreme: [5.45, 5],
+      };
+      [marker, cur] = map[lv];
     }
-    if (pos < max) html += `<div class="seg" style="width:${((max - pos) / max) * 100}%;background:var(--lvl-extreme)"><span>${fmt(pos)}</span></div>`;
-    if (value != null) html += `<div class="marker" style="left:${Math.min(100, (value / max) * 100)}%"><b>${fmt(value)} ${esc(d.units)}</b></div>`;
-    return html + `</div>`;
+    return `<div class="dose-scale-wrap"><div class="dose-scale${marker == null ? " dose-scale--static" : ""}" style="--marker:${marker ?? 3}">
+      <ol class="dose-scale__track">${segs.map(([k, v], i) => `<li class="dose-scale__seg"${cur === i + 1 ? ' aria-current="true"' : ""}><span class="dose-scale__label">${esc(T.level[k])}</span><span class="dose-scale__value">${v} ${v !== "–" ? u : ""}</span></li>`).join("")}</ol>
+      ${marker != null ? `<div class="dose-scale__marker" aria-hidden="true"><span class="dose-scale__marker-label">${fmt(value)} ${u}</span></div>` : ""}
+    </div></div>`;
   }
 
-  function doseTable(d) {
-    const T = t();
-    const rng = (r) => r ? `${fmt(r.min)}–${fmt(r.max)} ${esc(d.units)}` : "–";
-    const rows = [
-      ["threshold", d.threshold != null ? `${fmt(d.threshold)} ${esc(d.units)}` : "–"],
-      ["light", rng(d.light)], ["common", rng(d.common)], ["strong", rng(d.strong)],
-      ["heavy", d.heavy != null ? `${fmt(d.heavy)} ${esc(d.units)} +` : "–"],
-    ];
-    return `<table class="dose-table"><tbody>${rows.map(([l, v]) => `<tr><th><span class="swatch" style="background:${LV_COLOR(l)}"></span>${esc(T.level[l])}</th><td>${v}</td></tr>`).join("")}</tbody></table>`;
-  }
+
+
+  function doseTable() { return ""; }
+
 
   // ------------------------------------------------------------------ duration
   const toMin = (v, u) => v == null ? null : (/hour/.test(u || "") ? v * 60 : /day/.test(u || "") ? v * 1440 : /sec/.test(u || "") ? v / 60 : v);
@@ -267,22 +294,18 @@
   function renderTimeline(dur) {
     if (!dur) return "";
     const T = t();
-    const phases = [["onset", "#9fc7b8"], ["comeup", "#5fae8f"], ["peak", "#2f8f6b"], ["offset", "#7a9e93"]];
-    const mids = phases.map(([k]) => { const r = dur[k]; return r ? (toMin(r.min, r.units) + toMin(r.max ?? r.min, r.units)) / 2 : 0; });
-    const sum = mids.reduce((a, b) => a + b, 0);
-    let bar = "";
-    if (sum > 0) {
-      bar = `<div class="tl" role="img" aria-label="${esc(T.timeline)}">` + phases.map(([k, c], i) => mids[i] ? `<div style="flex:${mids[i]};background:${c}" title="${esc(T[k])}: ${esc(fmtDur(dur[k]))}">${esc(T[k])}</div>` : "").join("") + `</div>`;
-    }
-    const items = [...phases.map(([k, c]) => [k, c]), ["total", "transparent"], ["afterglow", "transparent"]]
-      .filter(([k]) => dur[k]).map(([k, c]) => `<span><span class="swatch" style="background:${c};${c === "transparent" ? "border:1px solid var(--line)" : ""}"></span>${esc(T[k])}: <b>${esc(fmtDur(dur[k]))}</b></span>`).join("");
-    return bar + `<div class="tl-legend">${items}</div>`;
+    const ph = ["onset", "comeup", "peak", "offset"];
+    const extra = [["total", dur.total], ["afterglow", dur.afterglow]].filter((x) => x[1]);
+    return `<ol class="timeline">${ph.map((k, i) => `<li class="timeline__phase"><span class="timeline__dot" aria-hidden="true">${i + 1}</span><span class="timeline__name">${esc(T[k])}</span><span class="timeline__time">${esc(dur[k] ? fmtDur(dur[k]) : "–")}</span></li>`).join("")}</ol>
+      ${extra.length ? `<p class="card__meta">${extra.map(([k, v]) => `${esc(T[k])}: <b>${esc(fmtDur(v))}</b>`).join(" · ")}</p>` : ""}`;
   }
+
 
   // ------------------------------------------------------------------ interactions
   const TS_SEV = { "Dangerous": "dangerous", "Unsafe": "unsafe", "Caution": "caution", "Low Risk & Synergy": "low", "Low Risk & No Synergy": "low", "Low Risk & Decrease": "lowdec" };
   const SEV_RANK = { dangerous: 4, unsafe: 3, caution: 2, uncertain: 2, low: 1, lowdec: 1 };
-  const sevBadge = (sev, label) => `<span class="sev sev-${sev}">${esc(label)}</span>`;
+  const riskClass = (sev) => (sev === "dangerous" || sev === "unsafe") ? "danger" : (sev === "caution" || sev === "uncertain") ? "caution" : "low";
+  const sevBadge = (sev, label) => { const c = riskClass(sev); return `<span class="risk risk--${c}">${ICON[c] || ""}${esc(label)}</span>`; };
 
   // names by which a substance can be referred to in PW interaction lists
   function matchKeys(sub) {
@@ -362,7 +385,7 @@
   async function comboHTML(a, b) {
     const T = t();
     const hits = comboHits(a, b);
-    if (!hits.length) return `<div class="verdict" style="background:var(--muted)">?</div><p>${esc(T.noComboData)}</p>`;
+    if (!hits.length) return `<p class="verdict"><span class="risk risk--low">?</span></p><p>${esc(T.noComboData)}</p>`;
     const top = hits[0];
     const color = SEV_COLOR[top.sev];
     const viaTxt = (h) => {
@@ -374,9 +397,9 @@
       return lbl ? ` <span class="muted small">(${esc(T.viaGroup)}: ${esc(lbl)})</span>` : "";
     };
     const dn = (x) => x.isGroup ? trGroup(x.name) : x.name;
-    return `<div class="verdict" style="background:${color}">${esc(dn(a))} + ${esc(dn(b))}: ${esc(top.label)}</div>
-      <ul class="ix-list">${hits.map((h) => `<li><div>${sevBadge(h.sev, h.label)}<div class="muted small">${esc(h.src)}</div></div>
-        <div class="ix-note">${h.note ? esc(h.note) + (h.src === "TripSit" && S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "") : ""}${viaTxt(h)}
+    return `<p class="verdict">${sevBadge(top.sev, top.label)} <span class="verdict__pair">${esc(dn(a))} + ${esc(dn(b))}</span></p>
+      <ul class="interactions">${hits.map((h) => `<li class="interaction"><span class="interaction__name">${esc(h.src)}</span>${sevBadge(h.sev, h.label)}
+        <div class="interaction__note">${h.note ? esc(h.note) + (h.src === "TripSit" && S.lang === "pl" ? ` <span class="en-tag">${T.enOnly}</span>` : "") : ""}${viaTxt(h)}
         ${h.sources && h.sources.length ? `<details><summary>${esc(T.tsRefs)} (${h.sources.length})</summary>${renderSources(h.sources)}</details>` : ""}</div></li>`).join("")}</ul>`;
   }
 
@@ -457,78 +480,82 @@
     if (S.lang !== "pl") sums.sort((a, b) => (a.key === "pw" ? -1 : 0) - (b.key === "pw" ? -1 : 0));
 
     $main.innerHTML = `
-      <div class="subhead">
-        <a class="back" href="#/">${esc(T.back)}</a>
-        <h1>${esc(d.name)}</h1>
-        <div class="tags">${(d.kinds || []).filter((k) => k !== "psychoactive").map((k) => `<span class="tag kind-${k[0]}">${esc(T.kindTag[k])}</span>`).join("")}${legalTag((d.legal && (d.legal.groups || [d.legal.generic])) || [])}</div>
-        <dl class="meta-grid">
-          ${d.aliases.length ? `<dt>${esc(T.aliases)}</dt><dd>${esc(d.aliases.slice(0, 18).join(", "))}</dd>` : ""}
-          ${mainCls.length || metaCls.length ? `<dt>${esc(T.classes)}</dt><dd class="tags">${mainCls.map((c) => `<span class="tag">${esc(trClass(c))}</span>`).join("")}${metaCls.map((c) => `<span class="tag grey">${esc(trClass(c))}</span>`).join("")}</dd>` : ""}
+      <header class="substance-header">${STICKERS}
+        <a class="back-link" href="#/">${esc(T.back)}</a>
+        ${mainCls[0] || (d.kinds || [])[0] ? `<span class="sticker substance-header__class">${esc(mainCls[0] ? trClass(mainCls[0]) : T.kindTag[d.kinds[0]])}</span>` : ""}
+        <h1 class="substance-header__title">${esc(d.name)}</h1>
+        ${d.aliases.length ? `<dl class="substance-header__aliases"><dt>${esc(T.aliases)}</dt>${d.aliases.slice(0, 8).map((a) => `<dd>${esc(a)}</dd>`).join("")}</dl>` : ""}
+        <ul class="tags">${(d.kinds || []).filter((k) => k !== "psychoactive").map((k) => `<li><span class="pill pill--blue">${esc(T.kindTag[k])}</span></li>`).join("")}${legalTag((d.legal && (d.legal.groups || [d.legal.generic])) || [], true)}${mainCls.slice(1, 4).map((c) => `<li><span class="pill">${esc(trClass(c))}</span></li>`).join("")}${metaCls.map((c) => `<li><span class="pill pill--outline">${esc(trClass(c))}</span></li>`).join("")}</ul>
+      </header>
+      <details class="meta-details"><summary>${esc(T.moreAliases)}</summary>
+        <dl class="kv">
+          ${d.aliases.length > 8 ? `<dt>${esc(T.aliases)}</dt><dd>${esc(d.aliases.slice(8, 40).join(", "))}</dd>` : ""}
+          ${mainCls.length ? `<dt>${esc(T.classes)}</dt><dd>${esc(mainCls.map(trClass).join(", "))}</dd>` : ""}
           ${d.classes.chemical?.length ? `<dt>${esc(T.chemClass)}</dt><dd>${esc(d.classes.chemical.join(", "))}</dd>` : ""}
-          ${d.atc?.length ? `<dt>${esc(T.atcLbl)}</dt><dd>${d.atc.map((a) => `<span title="${esc(atc1(a))}">${esc(a)}</span>`).join(", ")} <span class="muted small">· ${esc(atc1(d.atc[0]))}${d.classes.atc?.length ? " · " + esc(d.classes.atc.slice(0, 2).map(trGroup).join(", ")) : ""}</span></dd>` : ""}
+          ${d.atc?.length ? `<dt>${esc(T.atcLbl)}</dt><dd>${esc(d.atc.join(", "))} · ${esc(atc1(d.atc[0]))}${d.classes.atc?.length ? " · " + esc(d.classes.atc.slice(0, 2).map(trGroup).join(", ")) : ""}</dd>` : ""}
           ${d.plChem ? `<dt>${esc(T.legalChem)}</dt><dd>${esc(d.plChem)}</dd>` : ""}
-          <dt>${esc(T.sourcesAvail)}</dt><dd class="tags">${Object.entries(d.sources).filter(([, v]) => v).map(([k]) => `<span class="tag grey">${esc({ psychonautwiki: "PsychonautWiki", tripsit: "TripSit", wikipedia: "Wikipedia", erowid: "Erowid", pubchem: "PubChem", pubmed: "PubMed" }[k])}</span>`).join("")}</dd>
+          <dt>${esc(T.sourcesAvail)}</dt><dd>${esc(Object.entries(d.sources).filter(([, v]) => v).map(([k]) => ({ psychonautwiki: "PsychonautWiki", tripsit: "TripSit", wikipedia: "Wikipedia", erowid: "Erowid", pubchem: "PubChem", pubmed: "PubMed", wikidata: "Wikidata", openfda: "openFDA", ema: "EMA", ddinter: "DDInter" }[k] || k)).join(", "))}</dd>
         </dl>
-      </div>
+      </details>
       <div id="profilePanel"></div>
       <div class="layout">
         <nav class="toc" aria-label="${esc(T.sectionNav)}"><div class="label">${esc(T.sectionNav)}</div>${sections.map(([k, l]) => `<a href="javascript:void(0)" data-jump="${k}">${esc(l)}</a>`).join("")}</nav>
         <div>
-          <section class="card" id="sec-overview"><h2>${esc(T.overview)}</h2>
+          <section class="section" id="sec-overview"><h2 class="section__title">${esc(T.overview)}</h2><div class="card">
             ${sums.length ? `<div class="tabs" role="tablist">${sums.map((s, i) => `<button role="tab" aria-selected="${i === 0}" data-sum="${i}">${esc(s.label)}</button>`).join("")}</div><div id="sumBody"></div>` : `<p class="muted">–</p>`}
-          </section>
+          </div></section>
 
-          <section class="card" id="sec-legal"><h2>${esc(T.legalTitle)}</h2>${legalHTML(d)}</section>
+          <section class="section" id="sec-legal"><h2 class="section__title">${esc(T.legalTitle)}</h2><div class="card">${legalHTML(d)}</div></section>
 
-          <section class="card" id="sec-dose"><h2>${esc(T.doseTitle)}</h2>
+          <section class="section" id="sec-dose"><h2 class="section__title">${esc(T.doseTitle)}</h2><div class="card">
             ${doseRoas.length ? `<p class="muted small">${esc(T.doseHelp)}</p>
               <form class="dose-form" id="doseForm">
-                <label class="field">${esc(T.route)}<select id="roa">${doseRoas.map((r, i) => `<option value="${i}">${esc(cap(trRoa(r.name)))}</option>`).join("")}</select></label>
-                <label class="field">${esc(T.dose)}<input class="input" id="doseVal" type="number" min="0" step="any" inputmode="decimal" required></label>
-                <label class="field">${esc(T.unit)}<select id="doseUnit"></select></label>
-                <label class="field" id="bwField" hidden>${esc(T.bodyWeight)}<input class="input" id="bw" type="number" min="20" max="250" value="70"></label>
+                <label class="field"><span class="field__label">${esc(T.route)}</span><select class="select" id="roa">${doseRoas.map((r, i) => `<option value="${i}">${esc(cap(trRoa(r.name)))}</option>`).join("")}</select></label>
+                <label class="field"><span class="field__label">${esc(T.dose)}</span><input class="input" id="doseVal" type="number" min="0" step="any" inputmode="decimal" required></label>
+                <label class="field"><span class="field__label">${esc(T.unit)}</span><select class="select" id="doseUnit"></select></label>
+                <label class="field" id="bwField" hidden><span class="field__label">${esc(T.bodyWeight)}</span><input class="input" id="bw" type="number" min="20" max="250" value="70"></label>
                 <button class="btn" type="submit">${esc(T.classify)}</button>
               </form>
               <div id="doseOut" class="dose-result" aria-live="polite"></div>
               <div id="doseTable"></div>
               <p class="src-line" id="doseSrc"></p>` : `<p>${esc(d.medical || d.herbal?.posology ? T.seeMedical : T.noDose)}</p>`}
             ${d.tolerance || (d.kinds || []).includes("psychoactive") ? `<div id="tolBox"></div>` : ""}
-          </section>
+          </div></section>
 
-          ${durRoas.length || d.tripsitTiming ? `<section class="card" id="sec-timeline"><h2>${esc(T.timeline)}</h2>
+          ${durRoas.length || d.tripsitTiming ? `<section class="section" id="sec-timeline"><h2 class="section__title">${esc(T.timeline)}</h2><div class="card">
             ${durRoas.map((r) => `<h3>${esc(cap(trRoa(r.name)))}</h3>${renderTimeline(r.duration)}${r.bioavailability ? `<p class="small muted">${esc(T.bioavailability)}: ${fmt(r.bioavailability.min)}–${fmt(r.bioavailability.max)}%</p>` : ""}`).join("")}
             ${!durRoas.length && d.tripsitTiming ? `<dl class="kv">${[["onset", d.tripsitTiming.onset], ["total", d.tripsitTiming.duration], ["afterglow", d.tripsitTiming.afterEffects]].filter((x) => x[1]).map(([k, v]) => `<dt>${esc(T[k])}</dt><dd>${esc(v)}</dd>`).join("")}</dl><p class="src-line">TripSit</p>` : `<p class="src-line">PsychonautWiki</p>`}
-          </section>` : ""}
+          </div></section>` : ""}
 
-          <section class="card" id="sec-effects"><h2>${esc(T.effects)}</h2>${effectsHTML(d)}</section>
+          <section class="section" id="sec-effects"><h2 class="section__title">${esc(T.effects)}</h2><div class="card">${effectsHTML(d)}</div></section>
 
-          ${hasRisks ? `<section class="card" id="sec-risks"><h2>${esc(T.risks)}</h2>${risksHTML(d)}</section>` : ""}
+          ${hasRisks ? `<section class="section" id="sec-risks"><h2 class="section__title">${esc(T.risks)}</h2><div class="card">${risksHTML(d)}</div></section>` : ""}
 
-          ${d.medical ? `<section class="card" id="sec-medical"><h2>${esc(T.medTitle)}</h2>${medicalHTML(d)}</section>` : ""}
-          ${d.herbal ? `<section class="card" id="sec-herbal"><h2>${esc(T.herbTitle)}</h2>${herbalHTML(d)}</section>` : ""}
+          ${d.medical ? `<section class="section" id="sec-medical"><h2 class="section__title">${esc(T.medTitle)}</h2><div class="card">${medicalHTML(d)}</div></section>` : ""}
+          ${d.herbal ? `<section class="section" id="sec-herbal"><h2 class="section__title">${esc(T.herbTitle)}</h2><div class="card">${herbalHTML(d)}</div></section>` : ""}
 
-          <section class="card" id="sec-interactions"><h2>${esc(T.interactions)}</h2>
+          <section class="section" id="sec-interactions"><h2 class="section__title">${esc(T.interactions)}</h2><div class="card">
             <div class="search-row"><div class="picker" id="ixPick"></div></div>
             <div id="ixOut" class="combo-result"></div>
             ${hasPwIx ? `<h3>${esc(T.pwInteractions)}</h3><div class="pw-ix">${["dangerous", "unsafe", "uncertain"].filter((k) => ix[k]?.length).map((k) => `<div>${sevBadge(k, T.sev[k])}<ul class="refs-list" style="margin-top:6px">${ix[k].map((n) => `<li>${esc(trGroup(n))}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
             ${tsCombos ? `<h3>${esc(T.tsInteractions)}${d.tripsitCombos ? "" : ` <span class="muted small">(${esc(T.viaGroup)}: ${esc(trGroup(S.combos.labels[d.tripsitGroup]))})</span>`}</h3>${tsTableHTML(tsCombos)}` : ""}
             ${d.ddinter?.length ? `<h3>${esc(T.ddiTitle)}</h3><div id="ddiBox"></div>` : ""}
             ${!hasPwIx && !tsCombos && !d.ddinter?.length ? `<p class="muted">${esc(T.noInteractions)}</p>` : ""}
-          </section>
+          </div></section>
 
-          ${d.pubchem ? `<section class="card" id="sec-chemistry"><h2>${esc(T.chemistry)}</h2><dl class="kv">
+          ${d.pubchem ? `<section class="section" id="sec-chemistry"><h2 class="section__title">${esc(T.chemistry)}</h2><div class="card"><dl class="kv">
             ${d.pubchem.formula ? `<dt>${esc(T.formula)}</dt><dd>${esc(d.pubchem.formula)}</dd>` : ""}
             ${d.pubchem.mw ? `<dt>${esc(T.mw)}</dt><dd>${esc(d.pubchem.mw)} g/mol</dd>` : ""}
             ${d.pubchem.iupac ? `<dt>${esc(T.iupac)}</dt><dd>${esc(d.pubchem.iupac)}</dd>` : ""}
             ${d.pubchem.xlogp != null ? `<dt>${esc(T.logp)}</dt><dd>${esc(d.pubchem.xlogp)}</dd>` : ""}
             <dt>PubChem CID</dt><dd><a href="${esc(d.links.pubchem)}" target="_blank" rel="noopener">${esc(d.pubchem.cid)}</a></dd></dl>
-            <p class="src-line">PubChem (NIH). ${S.lang === "pl" ? "Dopasowanie po nazwie – zweryfikuj dla mieszanin i roślin." : "Matched by name – verify for mixtures and plants."}</p></section>` : ""}
+            <p class="src-line">PubChem (NIH). ${S.lang === "pl" ? "Dopasowanie po nazwie – zweryfikuj dla mieszanin i roślin." : "Matched by name – verify for mixtures and plants."}</p></div></section>` : ""}
 
-          <section class="card" id="sec-research"><h2>${esc(T.research)}</h2>${researchHTML(d)}</section>
+          <section class="section" id="sec-research"><h2 class="section__title">${esc(T.research)}</h2><div class="card">${researchHTML(d)}</div></section>
 
-          <section class="card" id="sec-erowid"><h2>Erowid</h2>${erowidHTML(d)}</section>
+          <section class="section" id="sec-erowid"><h2 class="section__title">Erowid</h2><div class="card">${erowidHTML(d)}</div></section>
 
-          <section class="card" id="sec-links"><h2>${esc(T.links)}</h2><ul class="links">${linksHTML(d)}</ul></section>
+          <section class="section" id="sec-links"><h2 class="section__title">${esc(T.links)}</h2><div class="card"><ul class="links">${linksHTML(d)}</ul></div></section>
         </div>
       </div>`;
 
@@ -577,8 +604,9 @@
         const r = classifyDose(d0, x);
         S.curDose = { x, units: u, dose: d0 };
         document.dispatchEvent(new CustomEvent("wrota:dose"));
-        out.innerHTML = `<div><span class="level-badge" style="background:${LV_COLOR(r.level)}">${esc(T.level[r.level])}</span>
-          <span class="muted small" style="margin-left:8px">${fmt(x)} ${esc(u)} · ${esc(cap(trRoa(doseRoas[+roaSel.value].name)))}</span></div>
+        const lvSev = { heavy: "dangerous", extreme: "dangerous", strong: "caution" }[r.level] || "low";
+        out.innerHTML = `<div class="level-row">${sevBadge(lvSev, T.level[r.level])}
+          <span class="card__meta">${fmt(x)} ${esc(u)} · ${esc(cap(trRoa(doseRoas[+roaSel.value].name)))}</span></div>
           <p>${esc(T.levelDesc[r.level])}${r.gap ? ` <span class="muted small">${esc(T.gapNote)}</span>` : ""}</p>
           ${(r.level === "heavy" || r.level === "extreme") ? `<p class="small" style="color:var(--sev-dangerous);font-weight:600">${esc(T.emergency)}</p>` : ""}`;
         document.getElementById("doseTable").innerHTML = renderScale(d0, x) + doseTable(d0);
@@ -619,13 +647,13 @@
     const actLink = (L && L.source) || null;
     if (!L) return `<p>${esc(T.legalNone)}</p><p class="src-line">${esc(T.legalDisclaimer)}</p>`;
     if (L.generic) {
-      return `<p>${legalTag([L.generic])} <b>${esc(T.genericNames[L.generic] || L.generic)}</b></p><p>${esc(T.legalGeneric(L.generic))}</p>
+      return `<ul class="tags">${legalTag([L.generic])}<li><b>${esc(T.genericNames[L.generic] || L.generic)}</b></li></ul><p>${esc(T.legalGeneric(L.generic))}</p>
         <p class="small">${esc(T.legalPossession)}</p>
         <p class="src-line">${esc(T.legalDisclaimer)}${actLink ? ` · <a href="${esc(actLink)}" target="_blank" rel="noopener">${esc(T.legalAct)} (${esc(L.act)}) ↗</a>` : ""}</p>`;
     }
-    const rows = (L.groups || []).map((g) => `<li><span class="sev ${/^(I-P|IV-N|I-N)$/.test(g) ? "sev-dangerous" : g === "NSP" ? "sev-unsafe" : "sev-caution"}">${esc(g)}</span> <b>${esc(T.legalGroup(g))}</b><div class="muted small">${esc(T.legalGroupDesc[g] || "")}</div></li>`).join("");
+    const rows = (L.groups || []).map((g) => `<li class="interaction"><span class="interaction__name">${esc(T.legalGroup(g))}</span><span class="risk ${/^(I-P|IV-N|I-N|NSP)$/.test(g) ? "risk--danger" : "risk--caution"}">${/^(I-P|IV-N|I-N|NSP)$/.test(g) ? ICON.danger : ICON.caution}${esc(g)}</span><p class="interaction__note">${esc(T.legalGroupDesc[g] || "")}</p></li>`).join("");
     const names = (L.entries || []).map((e) => [e.inn, ...(e.names || [])].filter(Boolean).join(" / ")).filter(Boolean);
-    return `<ul class="ix-list legal-list">${rows}</ul>
+    return `<ul class="interactions">${rows}</ul>
       ${names.length ? `<p class="small"><span class="muted">${esc(T.legalNameInAct)}:</span> ${esc([...new Set(names)].join("; "))}</p>` : ""}
       <p class="small">${esc(T.legalPossession)}</p>
       <p class="src-line">${esc(T.legalDisclaimer)} · <a href="${esc(actLink)}" target="_blank" rel="noopener">${esc(T.legalAct)} (${esc(L.act)}) ↗</a></p>`;
@@ -633,7 +661,7 @@
 
   function medicalHTML(d) {
     const T = t(), M = d.medical;
-    const en = S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "";
+    const en = S.lang === "pl" ? ` <span class="en-tag">${T.enOnly}</span>` : "";
     const order = ["boxed_warning", "indications_and_usage", "dosage_and_administration", "contraindications", "warnings_and_cautions", "warnings", "drug_interactions", "overdosage", "drug_abuse_and_dependence", "use_in_specific_populations", "pregnancy"];
     const block = (k, open) => M[k] ? `<details class="med-field${k === "boxed_warning" ? " boxed" : ""}" ${open ? "open" : ""}><summary>${esc(T.medFields[k])}${en}</summary><p>${esc(M[k])}</p></details>` : "";
     return `<p class="small muted">${esc(T.medNote)}</p>
@@ -648,7 +676,7 @@
 
   function herbalHTML(d) {
     const T = t(), H = d.herbal;
-    const en = S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "";
+    const en = S.lang === "pl" ? ` <span class="en-tag">${T.enOnly}</span>` : "";
     const order = ["indications", "posology", "contraindications", "warnings", "interactions", "pregnancy", "adverse", "overdose"];
     const any = order.some((k) => H[k]);
     return `<p class="small muted">${esc(T.herbNote)}</p>
@@ -671,8 +699,8 @@
       const nq = norm(q);
       const items = all.filter((x) => !nq || norm(x[0]).includes(nq));
       document.getElementById("ddiList").innerHTML = items.slice(0, limit).map(([pn, lv, rid]) =>
-        `<li><span class="sev ${lv === "Ma" ? "sev-unsafe" : "sev-caution"}">${esc(T.ddiLevel[lv])}</span> ${rid ? `<a href="#/s/${encodeURIComponent(rid)}">${esc(pn)}</a>` : esc(pn)}</li>`).join("");
-      document.getElementById("ddiMore").innerHTML = items.length > limit ? `<button class="btn ghost" id="ddiMoreBtn">${esc(T.showAll(items.length))}</button>` : "";
+        `<li>${sevBadge(lv === "Ma" ? "unsafe" : "caution", T.ddiLevel[lv])} ${rid ? `<a href="#/s/${encodeURIComponent(rid)}">${esc(pn)}</a>` : esc(pn)}</li>`).join("");
+      document.getElementById("ddiMore").innerHTML = items.length > limit ? `<button class="btn btn--blue" id="ddiMoreBtn">${esc(T.showAll(items.length))}</button>` : "";
       const b = document.getElementById("ddiMoreBtn");
       if (b) b.onclick = () => { limit = 100000; draw(); };
     };
@@ -694,18 +722,18 @@
     let html = "";
     if (order.length) {
       html += `<p class="small muted">${esc(T.effectsNote)}</p>`;
-      html += order.map((g) => `<div class="eff-group"><h3>${esc(S.lang === "pl" ? PL.effectCat[g] : g)} (${groups[g].length})</h3><div class="chips">${groups[g]
+      html += order.map((g) => `<div class="eff-group"><h3 class="eff-group__title">${esc(S.lang === "pl" ? PL.effectCat[g] : g)} <span class="card__meta">(${groups[g].length})</span></h3><ul class="chips">${groups[g]
         .sort((a, b) => (b.bad - a.bad) || trEffect(a.name).localeCompare(trEffect(b.name)))
-        .map((e) => `<a class="chip${e.bad ? " bad" : ""}" href="${esc(e.url || "#")}" target="_blank" rel="noopener" title="PsychonautWiki: ${esc(e.name)}">${e.bad ? "⚠ " : ""}${esc(trEffect(e.name))}</a>`).join("")}</div></div>`).join("");
+        .map((e) => `<li class="chip${e.bad ? " chip--warn" : ""}"><a href="${esc(e.url || "#")}" target="_blank" rel="noopener" title="PsychonautWiki: ${esc(e.name)}">${e.bad ? ICON.caution.replace("risk__icon", "chip__icon") + `<span class="visually-hidden">${S.lang === "pl" ? "Ostrzeżenie: " : "Warning: "}</span>` : ""}${esc(trEffect(e.name))}</a></li>`).join("")}</ul></div>`).join("");
       html += `<p class="src-line">PsychonautWiki · CC BY-SA 4.0</p>`;
     }
-    if (d.tripsitEffects) html += `<h3>TripSit${S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : ""}</h3><p>${esc(d.tripsitEffects)}</p>`;
+    if (d.tripsitEffects) html += `<h3>TripSit${S.lang === "pl" ? ` <span class="en-tag">${T.enOnly}</span>` : ""}</h3><p>${esc(d.tripsitEffects)}</p>`;
     return html || `<p class="muted">${esc(T.noEffects)}</p>`;
   }
 
   function risksHTML(d) {
     const T = t();
-    const en = S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "";
+    const en = S.lang === "pl" ? ` <span class="en-tag">${T.enOnly}</span>` : "";
     const rows = [];
     if (d.toxicity?.length) rows.push([T.toxicity, d.toxicity.map(esc).join("; ") + en]);
     if (d.addictionPotential) rows.push([T.addiction, esc(d.addictionPotential) + en]);
@@ -726,8 +754,8 @@
     const T = t();
     const entries = Object.entries(combos).map(([g, v]) => ({ g, ...v, sev: TS_SEV[v.status] || "caution" }))
       .sort((a, b) => SEV_RANK[b.sev] - SEV_RANK[a.sev] || a.g.localeCompare(b.g));
-    return `<ul class="ix-list">${entries.map((e) => `<li><div><div class="ix-name">${esc(trGroup(S.combos.labels[e.g] || e.g))}</div>${sevBadge(e.sev, T.tsStatus[e.status] || e.status)}</div>
-      <div class="ix-note">${e.note ? esc(e.note) + (S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "") : ""}
+    return `<ul class="interactions">${entries.map((e) => `<li class="interaction"><span class="interaction__name">${esc(trGroup(S.combos.labels[e.g] || e.g))}</span>${sevBadge(e.sev, T.tsStatus[e.status] || e.status)}
+      <div class="interaction__note">${e.note ? esc(e.note) + (S.lang === "pl" ? ` <span class="en-tag">${T.enOnly}</span>` : "") : ""}
       ${e.sources?.length ? `<details><summary>${esc(T.tsRefs)} (${e.sources.length})</summary>${renderSources(e.sources)}</details>` : ""}</div></li>`).join("")}</ul>
       <p class="src-line">TripSit combo chart · <a href="https://combo.tripsit.me" target="_blank" rel="noopener">combo.tripsit.me</a></p>`;
   }
@@ -784,11 +812,10 @@
   // ------------------------------------------------------------------ combo page
   function renderCombo(aId, bId) {
     const T = t();
-    $main.innerHTML = `<h1>${esc(T.checker)}</h1><p class="lede">${esc(T.checkerHelp)}</p>
-      <div class="notice" role="note">${esc(T.noComboData)}</div>
-      <div class="card"><div class="search-row">
-        <label class="field" style="flex:1 1 260px">${esc(T.substA)}<div class="picker" id="pa"></div></label>
-        <label class="field" style="flex:1 1 260px">${esc(T.substB)}<div class="picker" id="pb"></div></label>
+    $main.innerHTML = `${pageHeader(T.checker, { sticker: T.checkerSticker, lede: T.checkerHelp, blue: true })}
+      <div class="card"><div class="grid grid--2">
+        <div class="field"><span class="field__label">${esc(T.substA)}</span><div class="picker" id="pa"></div></div>
+        <div class="field"><span class="field__label">${esc(T.substB)}</span><div class="picker" id="pb"></div></div>
       </div><div id="comboOut" class="combo-result" aria-live="polite"></div></div>`;
     const all = [...groupEntries(), ...S.index];
     const find = (id) => all.find((x) => x.id === id);
@@ -812,9 +839,9 @@
     const pl = S.lang === "pl";
     const c = S.meta?.counts || {};
     $main.innerHTML = `<div class="about">
-      <h1>${esc(t().navAbout)}</h1>
-      <div class="notice" role="note"><strong>${esc(t().disclaimerTitle)}</strong>${esc(t().disclaimer)}</div>
-      <section class="card"><h2>${pl ? "Jak to działa" : "How it works"}</h2>
+      ${pageHeader(t().navAbout, { sticker: t().aboutSticker, blue: true })}
+      <article class="card card--blue notice" role="note"><h3 class="card__title">${esc(t().disclaimerTitle)}</h3><p>${esc(t().disclaimer)}</p></article>
+      <section class="section"><h2 class="section__title">${pl ? "Jak to działa" : "How it works"}</h2><div class="card">
         <p>${pl
           ? "Aplikacja nie korzysta z AI. Skrypt w Pythonie pobiera dane z publicznych API, łączy rekordy tej samej substancji z różnych źródeł i zapisuje je jako statyczne pliki JSON. Strona działa w całości w przeglądarce, bez serwera i bez śledzenia. Dane są odświeżane automatycznie raz w tygodniu."
           : "The app uses no AI. A Python script downloads data from public APIs, merges records for the same substance across sources and writes static JSON files. The site runs entirely in your browser, with no server and no tracking. Data is refreshed automatically once a week."}</p>
@@ -824,8 +851,8 @@
         <p>${pl
           ? "Sprawdzanie interakcji łączy tabelę TripSit (31 grup substancji) z listami PsychonautWiki. Substancje są przypisywane do grup automatycznie (np. wszystkie benzodiazepiny do grupy „Benzodiazepiny”), co jest uproszczeniem."
           : "The interaction checker combines the TripSit chart (31 substance groups) with PsychonautWiki lists. Substances are assigned to groups automatically (e.g. every benzodiazepine to “Benzodiazepines”), which is a simplification."}</p>
-      </section>
-      <section class="card"><h2>${pl ? "Źródła danych" : "Data sources"}</h2>
+      </div></section>
+      <section class="section"><h2 class="section__title">${pl ? "Źródła danych" : "Data sources"}</h2><div class="card">
         <table><thead><tr><th>${pl ? "Źródło" : "Source"}</th><th>${pl ? "Zakres" : "Used for"}</th><th>${pl ? "Licencja" : "License"}</th></tr></thead><tbody>
           <tr><td><a href="https://psychonautwiki.org" target="_blank" rel="noopener">PsychonautWiki</a></td><td>${pl ? "dawki, czas działania, tolerancja, efekty, toksyczność, interakcje" : "doses, durations, tolerance, effects, toxicity, interactions"} (${c.psychonautwiki ?? "–"})</td><td>CC BY-SA 4.0</td></tr>
           <tr><td><a href="https://github.com/TripSit/drugs" target="_blank" rel="noopener">TripSit</a></td><td>${pl ? "dawki, tabela łączeń z przypisami, wykrywalność, odczynniki" : "doses, combo chart with citations, detection, reagents"} (${c.tripsit ?? "–"})</td><td>CC BY-SA 4.0</td></tr>
@@ -839,25 +866,25 @@
           <tr><td><a href="https://api.sejm.gov.pl/eli/acts/${esc(c.plAct || "DU/2026/1419")}/text.pdf" target="_blank" rel="noopener">Dziennik Ustaw ${esc(c.plAct || "")}</a></td><td>${pl ? "wykaz substancji psychotropowych, środków odurzających i NSP (status prawny w Polsce)" : "Polish list of psychotropic substances, narcotic drugs and NPS (legal status in Poland)"} (${c.legalPL ?? "–"})</td><td>${pl ? "akt prawny (domena publiczna)" : "legal act (public domain)"}</td></tr>
           <tr><td><a href="https://www.erowid.org" target="_blank" rel="noopener">Erowid</a></td><td>${pl ? "odnośniki do działów vault (podstawy, efekty, dawkowanie, zdrowie, prawo, chemia), relacji użytkowników i PiHKAL/TiHKAL – treści Erowid nie są kopiowane" : "links to vault sections (basics, effects, dose, health, law, chemistry), experience reports and PiHKAL/TiHKAL – Erowid content is not copied"} (${c.erowid ?? "–"})</td><td>–</td></tr>
         </tbody></table>
-      </section>
-      <section class="card"><h2>${pl ? "Profil i szacowanie tolerancji" : "Profile and tolerance estimates"}</h2>
+      </div></section>
+      <section class="section"><h2 class="section__title">${pl ? "Profil i szacowanie tolerancji" : "Profile and tolerance estimates"}</h2><div class="card">
         <p>${pl
           ? "Profil (wiek, masa ciała, stan zdrowia, leki, opcjonalnie substancje) jest przechowywany wyłącznie w Twojej przeglądarce i może być zaszyfrowany hasłem (AES-GCM, klucz z PBKDF2). Na jego podstawie strona substancji pokazuje interakcje z Twoimi lekami i ostrzeżenia zależne od wieku, ciąży i chorób."
           : "Your profile (age, weight, health conditions, medicines, optionally substances) is stored only in your browser and can be encrypted with a password (AES-GCM, PBKDF2-derived key). Substance pages use it to show interactions with your medicines and warnings based on age, pregnancy and conditions."}</p>
         <p>${pl
           ? "Szacowanie tolerancji wykorzystuje czasy z PsychonautWiki (spadek o połowę i powrót do punktu wyjścia) oraz heurystyczną tolerancję początkową zależną od częstotliwości używania. Równoważnik dawki jest pokazywany wyłącznie dla klasycznych psychodelików i tylko w bezpiecznym zakresie. Dla opioidów, benzodiazepin, alkoholu, GHB i podobnych depresantów narzędzie nigdy nie sugeruje dawki – zamiast tego ostrzega przed utratą tolerancji."
           : "Tolerance estimates use PsychonautWiki timings (half-time and return to baseline) and a heuristic starting tolerance that depends on how often the substance was used. A dose equivalence is shown only for classic psychedelics and only within a safe range. For opioids, benzodiazepines, alcohol, GHB and similar depressants the tool never suggests a dose – it warns about loss of tolerance instead."}</p>
-      </section>
-      <section class="card"><h2>${pl ? "Ograniczenia" : "Limitations"}</h2><ul>
+      </div></section>
+      <section class="section"><h2 class="section__title">${pl ? "Ograniczenia" : "Limitations"}</h2><div class="card"><ul>
         <li>${pl ? "Dane społecznościowe (PsychonautWiki, TripSit) bywają niekompletne lub nieaktualne i nie są recenzowane naukowo." : "Community data (PsychonautWiki, TripSit) may be incomplete or outdated and is not peer reviewed."}</li>
         <li>${pl ? "Brak danych o interakcji nie oznacza bezpieczeństwa." : "Absence of interaction data does not mean safety."}</li>
         <li>${pl ? "Notatki źródłowe (np. opisy interakcji, toksyczność) są po angielsku; tłumaczone są interfejs, nazwy efektów, klas i dróg podania." : "Source notes (e.g. interaction descriptions, toxicity) are in English; the interface and names of effects, classes and routes are translated."}</li>
         <li>${pl ? "Dawkowanie leków pochodzi z ulotek amerykańskich (FDA); polskie ChPL mogą się różnić. Interakcje DDInter nie obejmują większości substancji rekreacyjnych." : "Medicine dosing comes from US (FDA) labels; Polish SmPCs may differ. DDInter interactions do not cover most recreational substances."}</li>
-      </ul></section>
-      <section class="card"><h2>${pl ? "Pomoc" : "Help"}</h2><ul>
+      </ul></div></section>
+      <section class="section"><h2 class="section__title">${pl ? "Pomoc" : "Help"}</h2><div class="card"><ul>
         <li>${esc(t().emergency)}</li>
         <li>${pl ? "Telefon zaufania dla dzieci i młodzieży: 116 111 · Centrum Wsparcia (kryzys psychiczny): 800 70 2222 · Pomarańczowa Linia (alkohol, narkotyki): 801 140 068" : "Poland: youth helpline 116 111 · crisis line 800 70 2222 · drugs & alcohol line 801 140 068"}</li>
-      </ul></section>
+      </ul></div></section>
     </div>`;
   }
 

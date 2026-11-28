@@ -2,38 +2,99 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wrota: substance information</title>
-  <meta name="description" content="Educational harm-reduction database: doses, effects, risks and interactions of psychoactive substances, compiled from PsychonautWiki, TripSit, Wikipedia, PubChem and PubMed.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#111111">
+  <meta name="color-scheme" content="dark">
+  <title>Wrota</title>
+  <meta name="description" content="Edukacyjna baza wiedzy o substancjach: dawki, efekty, ryzyka, interakcje i status prawny w Polsce. Redukcja szkód.">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23134e4a'/><path d='M9 24V10l7-3 7 3v14' fill='none' stroke='%23ecfdf5' stroke-width='2.4'/><path d='M13 24v-8h6v8' fill='none' stroke='%23ecfdf5' stroke-width='2.4'/></svg>">
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="Wrota">
+  <meta property="og:description" content="Edukacyjna baza wiedzy o substancjach. Redukcja szkód.">
+  <meta property="og:image" content="https://cordissiema.github.io/wrota/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/bowlby-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rubik-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a href="#/" class="brand" aria-label="Wrota">
-        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 24V10l7-3 7 3v14" fill="none" stroke="var(--bg)" stroke-width="2.4"/><path d="M13 24v-8h6v8" fill="none" stroke="var(--bg)" stroke-width="2.4"/></svg>
-        <span data-i="appName">Wrota</span>
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#/" data-nav="home" data-i="navSearch"></a>
-        <a href="#/combo" data-nav="combo" data-i="navCombo"></a>
-        <a href="#/profile" data-nav="profile" data-i="navProfile"></a>
-        <a href="#/about" data-nav="about" data-i="navAbout"></a>
+  <a class="skip-link" href="#main" data-i="skip"></a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="logo" href="#/" translate="no">Wrota</a>
+      <nav class="nav nav--desktop" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#/" data-nav="home" data-i="navSearch"></a></li>
+          <li><a class="nav__link" href="#/combo" data-nav="combo" data-i="navCombo"></a></li>
+          <li><a class="nav__link" href="#/profile" data-nav="profile" data-i="navProfile"></a></li>
+          <li><a class="nav__link" href="#/about" data-nav="about" data-i="navAbout"></a></li>
+        </ul>
       </nav>
-      <button id="langBtn" class="lang" type="button" aria-label="Change language / Zmień język"></button>
+      <div class="lang-switch" role="group" aria-label="Język / Language">
+        <button class="lang-switch__btn" type="button" lang="pl" aria-pressed="true" data-set-lang="pl">PL</button>
+        <button class="lang-switch__btn" type="button" lang="en" aria-pressed="false" data-set-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="wrap nav-mobile">
+      <nav class="nav nav--scroll" aria-label="Main (mobile)">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#/" data-nav="home" data-i="navSearch"></a></li>
+          <li><a class="nav__link" href="#/combo" data-nav="combo" data-i="navCombo"></a></li>
+          <li><a class="nav__link" href="#/profile" data-nav="profile" data-i="navProfile"></a></li>
+          <li><a class="nav__link" href="#/about" data-nav="about" data-i="navAbout"></a></li>
+        </ul>
+      </nav>
     </div>
   </header>
-  <div class="emergency"><div class="wrap" id="emergency"></div></div>
-  <main id="main" class="wrap" tabindex="-1"></main>
-  <footer class="foot">
-    <div class="wrap">
-      <p id="attribution"></p>
-      <p id="built"></p>
+
+  <div class="alert-bar" role="note">
+    <div class="wrap alert-bar__inner">
+      <svg class="alert-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21z" fill="#111"/><path d="M12 9v5.5M12 17.5v.5" stroke="#FF3B4E" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <p id="emergency"></p>
+    </div>
+  </div>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <main id="main" class="main wrap" tabindex="-1"></main>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div>
+        <p class="site-footer__brand" translate="no">Wrota</p>
+        <p style="margin-top:var(--sp-4)" data-i="footerTagline"></p>
+      </div>
+      <nav class="site-footer__nav" aria-labelledby="f-db">
+        <h2 id="f-db" class="site-footer__heading" data-i="footerDb"></h2>
+        <ul>
+          <li><a href="#/" data-i="navSearch"></a></li>
+          <li><a href="#/combo" data-i="navCombo"></a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer__nav" aria-labelledby="f-info">
+        <h2 id="f-info" class="site-footer__heading" data-i="footerInfo"></h2>
+        <ul>
+          <li><a href="#/profile" data-i="navProfile"></a></li>
+          <li><a href="#/about" data-i="navAbout"></a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__legal">
+        <p id="attribution"></p>
+        <p id="built"></p>
+      </div>
     </div>
   </footer>
+
   <script src="i18n.js"></script>
   <script src="app.js"></script>
   <script src="profile.js"></script>
