@@ -205,3 +205,6 @@ label.btn { cursor: pointer; }
 
 /* footer legal paragraphs */
 .site-footer__legal p + p { margin-top: var(--sp-2); }
+
+/* Units must keep their case: uppercase "µg" renders as "MG" (1000× misread). */
+.dose-scale__marker-label, .dose-scale__value { text-transform: none; }
