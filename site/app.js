@@ -8,7 +8,7 @@
     index: null, combos: null, effects: null, meta: null,
     cache: new Map(),
     listLimit: 120,
-    query: "", cls: "", onlyDose: false,
+    query: "", cls: "", onlyDose: false, kind: "",
   };
   const $main = document.getElementById("main");
   const t = () => window.I18N[S.lang];
@@ -99,6 +99,7 @@
       if (page === "s" && arg) { setNav("home"); await renderSubstance(arg); }
       else if (page === "combo") { setNav("combo"); renderCombo(arg, arg2); }
       else if (page === "about") { setNav("about"); renderAbout(); }
+      else if (page === "profile" && window.WrotaProfile) { setNav("profile"); window.WrotaProfile.renderPage($main); }
       else { setNav("home"); renderHome(); }
     } catch (e) {
       console.error(e);
@@ -108,11 +109,12 @@
   window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 
   // ------------------------------------------------------------------ search
-  function searchIndex(q, cls, onlyDose) {
+  function searchIndex(q, cls, onlyDose, kind) {
     const nq = norm(q);
     const res = [];
     for (const s of S.index) {
       if (onlyDose && !s.dose) continue;
+      if (kind && !(kind === "c" ? (s.lg && s.lg.length && !s.lg[0].endsWith("NPS")) : s.k.includes(kind))) continue;
       if (cls && !canonClasses(s.classes).includes(cls)) continue;
       if (!nq) { res.push([0, s]); continue; }
       const nn = norm(s.name);
@@ -123,10 +125,22 @@
       else if (nn.includes(nq)) score = 50;
       else if (s.aliases.some((a) => norm(a).startsWith(nq))) score = 40;
       else if (nq.length >= 3 && s.aliases.some((a) => norm(a).includes(nq))) score = 20;
-      if (score >= 0) res.push([score + (s.dose ? 2 : 0) + (s.src.length), s]);
+      if (score >= 0) res.push([score + (s.dose ? 2 : 0) + (s.k.includes("p") ? 3 : 0) + (s.src.length), s]);
     }
     if (nq) res.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
     return res.map((r) => r[1]);
+  }
+
+  function kindTags(s) {
+    const T = t();
+    const m = { m: "medicine", h: "herbal", c: "controlled" };
+    return [...(s.k || "")].filter((k) => m[k]).map((k) => `<span class="tag kind-${k}">${esc(T.kindTag[m[k]])}</span>`).join("");
+  }
+  function legalTag(lg) {
+    if (!lg || !lg.length) return "";
+    const g = lg.find((x) => !x.endsWith("NPS")) || lg[0];
+    const generic = g.endsWith("NPS");
+    return `<span class="tag legal${generic ? " generic" : ""}" title="${esc(t().legalTitle)}">⚖ ${esc(generic ? "~" + g : lg.filter((x) => !x.endsWith("NPS")).join(", "))}</span>`;
   }
 
   function renderHome() {
@@ -142,6 +156,7 @@
       <div class="notice" role="note"><strong>${esc(T.disclaimerTitle)}</strong>${esc(T.disclaimer)}</div>
       <div class="search-row">
         <input id="q" class="input" type="search" autocomplete="off" placeholder="${esc(T.searchPh)}" value="${esc(S.query)}" aria-label="${esc(T.searchPh)}">
+        <select id="kind" aria-label="${esc(T.kindAll)}"><option value="">${esc(T.kindAll)}</option>${["p", "m", "h", "c"].map((k) => `<option value="${k}" ${S.kind === k ? "selected" : ""}>${esc(T.kind[k])}</option>`).join("")}</select>
         <select id="cls" aria-label="${esc(T.classes)}"><option value="">${esc(T.filterAll)}</option>${clsOpts}</select>
         <label class="check"><input id="od" type="checkbox" ${S.onlyDose ? "checked" : ""}> ${esc(T.onlyDose)}</label>
       </div>
@@ -150,13 +165,13 @@
       <div class="more" id="more"></div>`;
     const q = document.getElementById("q");
     const draw = () => {
-      const res = searchIndex(S.query, S.cls, S.onlyDose);
+      const res = searchIndex(S.query, S.cls, S.onlyDose, S.kind);
       document.getElementById("count").textContent = res.length ? T.results(res.length) : T.noResults;
       document.getElementById("list").innerHTML = res.slice(0, S.listLimit).map((s) => {
         const cls = canonClasses(s.classes).filter((c) => !META_CLASSES.has(c)).slice(0, 3);
         return `<li><a href="#/s/${encodeURIComponent(s.id)}"><div class="nm">${esc(s.name)}</div>
           ${s.aliases.length ? `<div class="al">${esc(s.aliases.slice(0, 4).join(", "))}</div>` : ""}
-          <div class="tags">${cls.map((c) => `<span class="tag">${esc(trClass(c))}</span>`).join("")}${s.dose ? "" : `<span class="tag grey">${S.lang === "pl" ? "brak dawek" : "no dose data"}</span>`}</div></a></li>`;
+          <div class="tags">${kindTags(s)}${cls.map((c) => `<span class="tag">${esc(trClass(c))}</span>`).join("")}${!cls.length && s.acls && s.acls[0] ? `<span class="tag">${esc(trGroup(s.acls[0]))}</span>` : ""}${legalTag(s.lg)}</div></a></li>`;
       }).join("");
       document.getElementById("more").innerHTML = res.length > S.listLimit
         ? `<button class="btn ghost" id="moreBtn">${S.lang === "pl" ? "Pokaż więcej" : "Show more"} (${res.length - S.listLimit})</button>` : "";
@@ -165,9 +180,10 @@
     };
     q.addEventListener("input", () => { S.query = q.value; S.listLimit = 120; draw(); });
     q.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { const r = searchIndex(S.query, S.cls, S.onlyDose); if (r[0]) location.hash = `#/s/${r[0].id}`; }
+      if (e.key === "Enter") { const r = searchIndex(S.query, S.cls, S.onlyDose, S.kind); if (r[0]) location.hash = `#/s/${r[0].id}`; }
     });
     document.getElementById("cls").addEventListener("change", (e) => { S.cls = e.target.value; S.listLimit = 120; draw(); });
+    document.getElementById("kind").addEventListener("change", (e) => { S.kind = e.target.value; S.listLimit = 120; draw(); });
     document.getElementById("od").addEventListener("change", (e) => { S.onlyDose = e.target.checked; draw(); });
     draw();
     q.focus();
@@ -274,7 +290,7 @@
     const add = (s) => { if (!s) return; const n = norm(s); if (n.length >= 2) { keys.add(n); keys.add(n.replace(/s$/, "")); keys.add(n + "s"); } };
     add(sub.name);
     (sub.aliases || []).forEach((a) => { if (norm(a).length >= 4) add(a); });
-    const cls = sub.classes ? [...(sub.classes.psychoactive || []), ...(sub.classes.chemical || [])] : (sub.classesFlat || []);
+    const cls = sub.classes ? [...(sub.classes.psychoactive || []), ...(sub.classes.chemical || []), ...(sub.classes.atc || [])] : (sub.classesFlat || []);
     cls.forEach(add);
     if (sub.tripsitGroup && S.combos.labels[sub.tripsitGroup]) add(S.combos.labels[sub.tripsitGroup]);
     if (sub.tripsitGroup === "ssris") add("SSRIs");
@@ -302,6 +318,15 @@
     return null;
   }
 
+  function ddiHit(a, b) {
+    if (!a.ddinter || !b.name) return null;
+    const keys = new Set([norm(b.name), ...(b.aliases || []).slice(0, 8).map(norm)]);
+    for (const [pn, lv, rid] of a.ddinter) {
+      if ((rid && rid === b.id) || keys.has(norm(pn))) return { a: a.name, b: pn, lv };
+    }
+    return null;
+  }
+
   // pseudo substances for medication groups (for the checker)
   function groupEntries() {
     return Object.entries(S.combos.labels).map(([k, label]) => ({
@@ -320,17 +345,26 @@
     return `<div class="refs">${sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc((s.author || "").split(",")[0])} – ${esc(s.title)}</a>`).join("<br>")}</div>`;
   }
 
-  async function comboHTML(a, b) {
+  function comboHits(a, b) {
     const T = t();
     const hits = [];
     const ts = tsHit(a, b) || tsHit(b, a);
     if (ts) hits.push({ src: "TripSit", sev: TS_SEV[ts.status] || "caution", label: T.tsStatus[ts.status] || ts.status, note: ts.note, sources: ts.sources, via: [ts.ga, ts.gb], a: a.name, b: b.name });
+    const dd = ddiHit(a, b) || ddiHit(b, a);
+    if (dd) hits.push({ src: "DDInter", sev: dd.lv === "Ma" ? "unsafe" : "caution", label: T.ddiLevel[dd.lv], note: `${dd.a} + ${dd.b}` });
     for (const h of pwHits(a, b)) hits.push({ src: "PsychonautWiki", sev: h.sev, label: T.sev[h.sev], note: `${a.name} → ${h.label}` });
     for (const h of pwHits(b, a)) hits.push({ src: "PsychonautWiki", sev: h.sev, label: T.sev[h.sev], note: `${b.name} → ${h.label}` });
-    if (!hits.length) return `<div class="verdict" style="background:var(--muted)">?</div><p>${esc(T.noComboData)}</p>`;
     hits.sort((x, y) => SEV_RANK[y.sev] - SEV_RANK[x.sev]);
+    return hits;
+  }
+  const SEV_COLOR = { dangerous: "var(--sev-dangerous)", unsafe: "var(--sev-unsafe)", caution: "var(--sev-caution)", uncertain: "var(--sev-caution)", low: "var(--sev-low)", lowdec: "var(--sev-lowdec)" };
+
+  async function comboHTML(a, b) {
+    const T = t();
+    const hits = comboHits(a, b);
+    if (!hits.length) return `<div class="verdict" style="background:var(--muted)">?</div><p>${esc(T.noComboData)}</p>`;
     const top = hits[0];
-    const color = { dangerous: "var(--sev-dangerous)", unsafe: "var(--sev-unsafe)", caution: "var(--sev-caution)", uncertain: "var(--sev-caution)", low: "var(--sev-low)", lowdec: "var(--sev-lowdec)" }[top.sev];
+    const color = SEV_COLOR[top.sev];
     const viaTxt = (h) => {
       if (!h.via) return "";
       const own = new Set([norm(h.a), norm(h.b)]);
@@ -397,10 +431,13 @@
 
     const sections = [
       ["overview", T.overview, true],
+      ["legal", T.legalTitle, true],
       ["dose", T.doseTitle, true],
       ["timeline", T.timeline, durRoas.length || d.tripsitTiming],
       ["effects", T.effects, true],
       ["risks", T.risks, hasRisks],
+      ["medical", T.medTitle, d.medical],
+      ["herbal", T.herbTitle, d.herbal],
       ["interactions", T.interactions, true],
       ["chemistry", T.chemistry, d.pubchem],
       ["research", T.research, true],
@@ -423,19 +460,25 @@
       <div class="subhead">
         <a class="back" href="#/">${esc(T.back)}</a>
         <h1>${esc(d.name)}</h1>
+        <div class="tags">${(d.kinds || []).filter((k) => k !== "psychoactive").map((k) => `<span class="tag kind-${k[0]}">${esc(T.kindTag[k])}</span>`).join("")}${legalTag((d.legal && (d.legal.groups || [d.legal.generic])) || [])}</div>
         <dl class="meta-grid">
           ${d.aliases.length ? `<dt>${esc(T.aliases)}</dt><dd>${esc(d.aliases.slice(0, 18).join(", "))}</dd>` : ""}
           ${mainCls.length || metaCls.length ? `<dt>${esc(T.classes)}</dt><dd class="tags">${mainCls.map((c) => `<span class="tag">${esc(trClass(c))}</span>`).join("")}${metaCls.map((c) => `<span class="tag grey">${esc(trClass(c))}</span>`).join("")}</dd>` : ""}
           ${d.classes.chemical?.length ? `<dt>${esc(T.chemClass)}</dt><dd>${esc(d.classes.chemical.join(", "))}</dd>` : ""}
+          ${d.atc?.length ? `<dt>${esc(T.atcLbl)}</dt><dd>${d.atc.map((a) => `<span title="${esc(atc1(a))}">${esc(a)}</span>`).join(", ")} <span class="muted small">· ${esc(atc1(d.atc[0]))}${d.classes.atc?.length ? " · " + esc(d.classes.atc.slice(0, 2).map(trGroup).join(", ")) : ""}</span></dd>` : ""}
+          ${d.plChem ? `<dt>${esc(T.legalChem)}</dt><dd>${esc(d.plChem)}</dd>` : ""}
           <dt>${esc(T.sourcesAvail)}</dt><dd class="tags">${Object.entries(d.sources).filter(([, v]) => v).map(([k]) => `<span class="tag grey">${esc({ psychonautwiki: "PsychonautWiki", tripsit: "TripSit", wikipedia: "Wikipedia", erowid: "Erowid", pubchem: "PubChem", pubmed: "PubMed" }[k])}</span>`).join("")}</dd>
         </dl>
       </div>
+      <div id="profilePanel"></div>
       <div class="layout">
         <nav class="toc" aria-label="${esc(T.sectionNav)}"><div class="label">${esc(T.sectionNav)}</div>${sections.map(([k, l]) => `<a href="javascript:void(0)" data-jump="${k}">${esc(l)}</a>`).join("")}</nav>
         <div>
           <section class="card" id="sec-overview"><h2>${esc(T.overview)}</h2>
             ${sums.length ? `<div class="tabs" role="tablist">${sums.map((s, i) => `<button role="tab" aria-selected="${i === 0}" data-sum="${i}">${esc(s.label)}</button>`).join("")}</div><div id="sumBody"></div>` : `<p class="muted">–</p>`}
           </section>
+
+          <section class="card" id="sec-legal"><h2>${esc(T.legalTitle)}</h2>${legalHTML(d)}</section>
 
           <section class="card" id="sec-dose"><h2>${esc(T.doseTitle)}</h2>
             ${doseRoas.length ? `<p class="muted small">${esc(T.doseHelp)}</p>
@@ -448,7 +491,8 @@
               </form>
               <div id="doseOut" class="dose-result" aria-live="polite"></div>
               <div id="doseTable"></div>
-              <p class="src-line" id="doseSrc"></p>` : `<p>${esc(T.noDose)}</p>`}
+              <p class="src-line" id="doseSrc"></p>` : `<p>${esc(d.medical || d.herbal?.posology ? T.seeMedical : T.noDose)}</p>`}
+            ${d.tolerance || (d.kinds || []).includes("psychoactive") ? `<div id="tolBox"></div>` : ""}
           </section>
 
           ${durRoas.length || d.tripsitTiming ? `<section class="card" id="sec-timeline"><h2>${esc(T.timeline)}</h2>
@@ -460,12 +504,16 @@
 
           ${hasRisks ? `<section class="card" id="sec-risks"><h2>${esc(T.risks)}</h2>${risksHTML(d)}</section>` : ""}
 
+          ${d.medical ? `<section class="card" id="sec-medical"><h2>${esc(T.medTitle)}</h2>${medicalHTML(d)}</section>` : ""}
+          ${d.herbal ? `<section class="card" id="sec-herbal"><h2>${esc(T.herbTitle)}</h2>${herbalHTML(d)}</section>` : ""}
+
           <section class="card" id="sec-interactions"><h2>${esc(T.interactions)}</h2>
             <div class="search-row"><div class="picker" id="ixPick"></div></div>
             <div id="ixOut" class="combo-result"></div>
             ${hasPwIx ? `<h3>${esc(T.pwInteractions)}</h3><div class="pw-ix">${["dangerous", "unsafe", "uncertain"].filter((k) => ix[k]?.length).map((k) => `<div>${sevBadge(k, T.sev[k])}<ul class="refs-list" style="margin-top:6px">${ix[k].map((n) => `<li>${esc(trGroup(n))}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
             ${tsCombos ? `<h3>${esc(T.tsInteractions)}${d.tripsitCombos ? "" : ` <span class="muted small">(${esc(T.viaGroup)}: ${esc(trGroup(S.combos.labels[d.tripsitGroup]))})</span>`}</h3>${tsTableHTML(tsCombos)}` : ""}
-            ${!hasPwIx && !tsCombos ? `<p class="muted">${esc(T.noInteractions)}</p>` : ""}
+            ${d.ddinter?.length ? `<h3>${esc(T.ddiTitle)}</h3><div id="ddiBox"></div>` : ""}
+            ${!hasPwIx && !tsCombos && !d.ddinter?.length ? `<p class="muted">${esc(T.noInteractions)}</p>` : ""}
           </section>
 
           ${d.pubchem ? `<section class="card" id="sec-chemistry"><h2>${esc(T.chemistry)}</h2><dl class="kv">
@@ -515,6 +563,8 @@
         document.getElementById("doseTable").innerHTML = renderScale({ ...cur(), units: baseUnit() }, null) + doseTable({ ...cur(), units: baseUnit() });
         document.getElementById("doseSrc").textContent = T.doseSrc(doseRoas[+roaSel.value]._src === "tripsit" ? "TripSit" : "PsychonautWiki");
         out.innerHTML = "";
+        S.curDose = null;
+        document.dispatchEvent(new CustomEvent("wrota:dose"));
       };
       const run = () => {
         const raw = parseFloat(String(valIn.value).replace(",", "."));
@@ -525,6 +575,8 @@
         if (isPerKg()) x = x / Math.max(1, parseFloat(bwIn.value) || 70);
         const d0 = { ...cur(), units: u };
         const r = classifyDose(d0, x);
+        S.curDose = { x, units: u, dose: d0 };
+        document.dispatchEvent(new CustomEvent("wrota:dose"));
         out.innerHTML = `<div><span class="level-badge" style="background:${LV_COLOR(r.level)}">${esc(T.level[r.level])}</span>
           <span class="muted small" style="margin-left:8px">${fmt(x)} ${esc(u)} · ${esc(cap(trRoa(doseRoas[+roaSel.value].name)))}</span></div>
           <p>${esc(T.levelDesc[r.level])}${r.gap ? ` <span class="muted small">${esc(T.gapNote)}</span>` : ""}</p>
@@ -537,6 +589,14 @@
       setupUnits();
     }
 
+    if (d.ddinter?.length) renderDdi(d);
+    if (window.WrotaProfile) window.WrotaProfile.renderPanel(d, document.getElementById("profilePanel"));
+    S.curDose = null;
+    if (window.WrotaTolerance) window.WrotaTolerance.render(d, document.getElementById("tolBox"));
+    const pw = window.WrotaProfile?.get()?.weight;
+    const bwIn0 = document.getElementById("bw");
+    if (pw && bwIn0) bwIn0.value = pw;
+
     // wire: interaction picker
     picker(document.getElementById("ixPick"), {
       placeholder: T.checkWith, includeGroups: true,
@@ -547,6 +607,77 @@
         o.innerHTML = await comboHTML(d, other) + `<p class="small"><a href="#/combo/${encodeURIComponent(d.id)}/${encodeURIComponent(entry.id)}">${esc(T.checker)} ↗</a></p>`;
       },
     });
+  }
+
+  function atc1(a) {
+    const k = (a || "")[0];
+    return S.lang === "pl" ? (PL.atc1[k] || "") : ({ A: "Alimentary tract & metabolism", B: "Blood", C: "Cardiovascular system", D: "Dermatologicals", G: "Genito-urinary system & sex hormones", H: "Systemic hormonal preparations", J: "Anti-infectives for systemic use", L: "Antineoplastic & immunomodulating agents", M: "Musculo-skeletal system", N: "Nervous system", P: "Antiparasitic products", R: "Respiratory system", S: "Sensory organs", V: "Various" }[k] || "");
+  }
+
+  function legalHTML(d) {
+    const T = t(), L = d.legal;
+    const actLink = (L && L.source) || null;
+    if (!L) return `<p>${esc(T.legalNone)}</p><p class="src-line">${esc(T.legalDisclaimer)}</p>`;
+    if (L.generic) {
+      return `<p>${legalTag([L.generic])} <b>${esc(T.genericNames[L.generic] || L.generic)}</b></p><p>${esc(T.legalGeneric(L.generic))}</p>
+        <p class="small">${esc(T.legalPossession)}</p>
+        <p class="src-line">${esc(T.legalDisclaimer)}${actLink ? ` · <a href="${esc(actLink)}" target="_blank" rel="noopener">${esc(T.legalAct)} (${esc(L.act)}) ↗</a>` : ""}</p>`;
+    }
+    const rows = (L.groups || []).map((g) => `<li><span class="sev ${/^(I-P|IV-N|I-N)$/.test(g) ? "sev-dangerous" : g === "NSP" ? "sev-unsafe" : "sev-caution"}">${esc(g)}</span> <b>${esc(T.legalGroup(g))}</b><div class="muted small">${esc(T.legalGroupDesc[g] || "")}</div></li>`).join("");
+    const names = (L.entries || []).map((e) => [e.inn, ...(e.names || [])].filter(Boolean).join(" / ")).filter(Boolean);
+    return `<ul class="ix-list legal-list">${rows}</ul>
+      ${names.length ? `<p class="small"><span class="muted">${esc(T.legalNameInAct)}:</span> ${esc([...new Set(names)].join("; "))}</p>` : ""}
+      <p class="small">${esc(T.legalPossession)}</p>
+      <p class="src-line">${esc(T.legalDisclaimer)} · <a href="${esc(actLink)}" target="_blank" rel="noopener">${esc(T.legalAct)} (${esc(L.act)}) ↗</a></p>`;
+  }
+
+  function medicalHTML(d) {
+    const T = t(), M = d.medical;
+    const en = S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "";
+    const order = ["boxed_warning", "indications_and_usage", "dosage_and_administration", "contraindications", "warnings_and_cautions", "warnings", "drug_interactions", "overdosage", "drug_abuse_and_dependence", "use_in_specific_populations", "pregnancy"];
+    const block = (k, open) => M[k] ? `<details class="med-field${k === "boxed_warning" ? " boxed" : ""}" ${open ? "open" : ""}><summary>${esc(T.medFields[k])}${en}</summary><p>${esc(M[k])}</p></details>` : "";
+    return `<p class="small muted">${esc(T.medNote)}</p>
+      <dl class="kv">
+        ${M.brands?.length ? `<dt>${esc(T.brands)}</dt><dd>${esc(M.brands.slice(0, 15).join(", "))}</dd>` : ""}
+        ${M.routes?.length ? `<dt>${esc(T.routesLbl)}</dt><dd>${esc(M.routes.map((r) => trRoa(r.toLowerCase())).join(", "))}</dd>` : ""}
+        ${M.csa ? `<dt>${esc(T.csa)}</dt><dd>${esc(M.csa)}</dd>` : ""}
+      </dl>
+      ${order.map((k) => block(k, k === "boxed_warning" || k === "dosage_and_administration")).join("")}
+      <p class="src-line">openFDA / DailyMed (U.S. National Library of Medicine) · public domain${M.url ? ` · <a href="${esc(M.url)}" target="_blank" rel="noopener">${esc(T.labelLink)} ↗</a>` : ""}${M.updated ? ` · ${esc(M.updated.slice(0, 4))}-${esc(M.updated.slice(4, 6))}` : ""}</p>`;
+  }
+
+  function herbalHTML(d) {
+    const T = t(), H = d.herbal;
+    const en = S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "";
+    const order = ["indications", "posology", "contraindications", "warnings", "interactions", "pregnancy", "adverse", "overdose"];
+    const any = order.some((k) => H[k]);
+    return `<p class="small muted">${esc(T.herbNote)}</p>
+      <dl class="kv"><dt>Latin</dt><dd><i>${esc(H.latin)}</i></dd>${H.botanical ? `<dt>${S.lang === "pl" ? "Roślina" : "Plant"}</dt><dd><i>${esc(H.botanical)}</i></dd>` : ""}
+      ${H.area?.length ? `<dt>${S.lang === "pl" ? "Obszar terapeutyczny" : "Therapeutic area"}</dt><dd>${esc(H.area.join(", "))}${en}</dd>` : ""}
+      ${H.outcome ? `<dt>${esc(T.herbOutcome)}</dt><dd>${esc(H.outcome)}${en}</dd>` : ""}</dl>
+      ${any ? order.map((k) => H[k] ? `<details class="med-field" ${k === "posology" ? "open" : ""}><summary>${esc(T.herbFields[k])}${en}</summary><p>${esc(H[k])}</p></details>` : "").join("") : `<p class="muted">${esc(T.herbNoMono)}</p>`}
+      <p class="src-line">© European Medicines Agency (HMPC) · ${H.url ? `<a href="${esc(H.url)}" target="_blank" rel="noopener">EMA ↗</a>` : ""}${H.monograph ? ` · <a href="${esc(H.monograph)}" target="_blank" rel="noopener">${esc(T.monographLink)} ↗</a>` : ""}</p>`;
+  }
+
+  function renderDdi(d) {
+    const T = t(), box = document.getElementById("ddiBox");
+    const all = d.ddinter;
+    const maj = all.filter((x) => x[1] === "Ma").length, mod = all.length - maj;
+    let limit = 40, q = "";
+    box.innerHTML = `<p class="small muted">${esc(T.ddiNote(maj, mod, d.ddinterMinor || 0))}</p>
+      <input class="input" id="ddiQ" type="search" placeholder="${esc(T.ddiFilter)}" style="width:100%;max-width:360px;margin-bottom:8px">
+      <ul class="ddi-list" id="ddiList"></ul><div id="ddiMore"></div>`;
+    const draw = () => {
+      const nq = norm(q);
+      const items = all.filter((x) => !nq || norm(x[0]).includes(nq));
+      document.getElementById("ddiList").innerHTML = items.slice(0, limit).map(([pn, lv, rid]) =>
+        `<li><span class="sev ${lv === "Ma" ? "sev-unsafe" : "sev-caution"}">${esc(T.ddiLevel[lv])}</span> ${rid ? `<a href="#/s/${encodeURIComponent(rid)}">${esc(pn)}</a>` : esc(pn)}</li>`).join("");
+      document.getElementById("ddiMore").innerHTML = items.length > limit ? `<button class="btn ghost" id="ddiMoreBtn">${esc(T.showAll(items.length))}</button>` : "";
+      const b = document.getElementById("ddiMoreBtn");
+      if (b) b.onclick = () => { limit = 100000; draw(); };
+    };
+    document.getElementById("ddiQ").addEventListener("input", (e) => { q = e.target.value; limit = 40; draw(); });
+    draw();
   }
 
   function effectsHTML(d) {
@@ -701,14 +832,27 @@
           <tr><td><a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> EN/PL</td><td>${pl ? "opisy encyklopedyczne, teksty po polsku" : "encyclopedic summaries, Polish text"} (${c.wikipedia ?? "–"})</td><td>CC BY-SA 4.0</td></tr>
           <tr><td><a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubChem</a></td><td>${pl ? "wzór, masa molowa, nazwa IUPAC" : "formula, molar mass, IUPAC name"} (${c.pubchem ?? "–"})</td><td>${pl ? "domena publiczna" : "public domain"}</td></tr>
           <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a></td><td>${pl ? "liczba publikacji, prace przeglądowe" : "publication counts, review articles"} (${c.pubmed ?? "–"})</td><td>${pl ? "metadane publiczne" : "public metadata"}</td></tr>
+          <tr><td><a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a></td><td>${pl ? "katalog leków z kodami ATC, nazwy polskie" : "medicine catalogue with ATC codes, Polish names"} (${c.medicines ?? "–"})</td><td>CC0</td></tr>
+          <tr><td><a href="https://open.fda.gov" target="_blank" rel="noopener">openFDA</a> / <a href="https://dailymed.nlm.nih.gov" target="_blank" rel="noopener">DailyMed</a></td><td>${pl ? "oficjalne ulotki: wskazania, dawkowanie, ostrzeżenia, interakcje, przedawkowanie" : "official labels: indications, dosing, warnings, interactions, overdose"} (${c.openfda ?? "–"})</td><td>${pl ? "domena publiczna" : "public domain"}</td></tr>
+          <tr><td><a href="https://ddinter2.scbdd.com" target="_blank" rel="noopener">DDInter 2.0</a></td><td>${pl ? "interakcje lek–lek z oceną nasilenia" : "drug–drug interactions with severity"} (${c.ddinter ?? "–"})</td><td>CC BY-NC-SA 4.0</td></tr>
+          <tr><td><a href="https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products" target="_blank" rel="noopener">EMA / HMPC</a></td><td>${pl ? "monografie ziołowe UE: dawkowanie, przeciwwskazania, interakcje" : "EU herbal monographs: posology, contraindications, interactions"} (${c.herbal ?? "–"})</td><td>© EMA, ${pl ? "z podaniem źródła" : "source acknowledged"}</td></tr>
+          <tr><td><a href="https://api.sejm.gov.pl/eli/acts/${esc(c.plAct || "DU/2026/1419")}/text.pdf" target="_blank" rel="noopener">Dziennik Ustaw ${esc(c.plAct || "")}</a></td><td>${pl ? "wykaz substancji psychotropowych, środków odurzających i NSP (status prawny w Polsce)" : "Polish list of psychotropic substances, narcotic drugs and NPS (legal status in Poland)"} (${c.legalPL ?? "–"})</td><td>${pl ? "akt prawny (domena publiczna)" : "legal act (public domain)"}</td></tr>
           <tr><td><a href="https://www.erowid.org" target="_blank" rel="noopener">Erowid</a></td><td>${pl ? "odnośniki do działów vault (podstawy, efekty, dawkowanie, zdrowie, prawo, chemia), relacji użytkowników i PiHKAL/TiHKAL – treści Erowid nie są kopiowane" : "links to vault sections (basics, effects, dose, health, law, chemistry), experience reports and PiHKAL/TiHKAL – Erowid content is not copied"} (${c.erowid ?? "–"})</td><td>–</td></tr>
         </tbody></table>
+      </section>
+      <section class="card"><h2>${pl ? "Profil i szacowanie tolerancji" : "Profile and tolerance estimates"}</h2>
+        <p>${pl
+          ? "Profil (wiek, masa ciała, stan zdrowia, leki, opcjonalnie substancje) jest przechowywany wyłącznie w Twojej przeglądarce i może być zaszyfrowany hasłem (AES-GCM, klucz z PBKDF2). Na jego podstawie strona substancji pokazuje interakcje z Twoimi lekami i ostrzeżenia zależne od wieku, ciąży i chorób."
+          : "Your profile (age, weight, health conditions, medicines, optionally substances) is stored only in your browser and can be encrypted with a password (AES-GCM, PBKDF2-derived key). Substance pages use it to show interactions with your medicines and warnings based on age, pregnancy and conditions."}</p>
+        <p>${pl
+          ? "Szacowanie tolerancji wykorzystuje czasy z PsychonautWiki (spadek o połowę i powrót do punktu wyjścia) oraz heurystyczną tolerancję początkową zależną od częstotliwości używania. Równoważnik dawki jest pokazywany wyłącznie dla klasycznych psychodelików i tylko w bezpiecznym zakresie. Dla opioidów, benzodiazepin, alkoholu, GHB i podobnych depresantów narzędzie nigdy nie sugeruje dawki – zamiast tego ostrzega przed utratą tolerancji."
+          : "Tolerance estimates use PsychonautWiki timings (half-time and return to baseline) and a heuristic starting tolerance that depends on how often the substance was used. A dose equivalence is shown only for classic psychedelics and only within a safe range. For opioids, benzodiazepines, alcohol, GHB and similar depressants the tool never suggests a dose – it warns about loss of tolerance instead."}</p>
       </section>
       <section class="card"><h2>${pl ? "Ograniczenia" : "Limitations"}</h2><ul>
         <li>${pl ? "Dane społecznościowe (PsychonautWiki, TripSit) bywają niekompletne lub nieaktualne i nie są recenzowane naukowo." : "Community data (PsychonautWiki, TripSit) may be incomplete or outdated and is not peer reviewed."}</li>
         <li>${pl ? "Brak danych o interakcji nie oznacza bezpieczeństwa." : "Absence of interaction data does not mean safety."}</li>
         <li>${pl ? "Notatki źródłowe (np. opisy interakcji, toksyczność) są po angielsku; tłumaczone są interfejs, nazwy efektów, klas i dróg podania." : "Source notes (e.g. interaction descriptions, toxicity) are in English; the interface and names of effects, classes and routes are translated."}</li>
-        <li>${pl ? "Leki na receptę są ujęte tylko jako grupy (SSRI, IMAO, opioidy itd.)." : "Prescription drugs are covered only as groups (SSRIs, MAOIs, opioids etc.)."}</li>
+        <li>${pl ? "Dawkowanie leków pochodzi z ulotek amerykańskich (FDA); polskie ChPL mogą się różnić. Interakcje DDInter nie obejmują większości substancji rekreacyjnych." : "Medicine dosing comes from US (FDA) labels; Polish SmPCs may differ. DDInter interactions do not cover most recreational substances."}</li>
       </ul></section>
       <section class="card"><h2>${pl ? "Pomoc" : "Help"}</h2><ul>
         <li>${esc(t().emergency)}</li>
@@ -716,6 +860,12 @@
       </ul></section>
     </div>`;
   }
+
+  // ------------------------------------------------------------------ API for profile.js / tolerance.js
+  window.WrotaAPI = {
+    S, t, esc, norm, cap, fmt, picker, getSub, loadForCheck, comboHits, sevBadge, SEV_COLOR, SEV_RANK,
+    trGroup, trClass, trRoa, canonClasses, groupEntries, route: () => route(),
+  };
 
   // ------------------------------------------------------------------ boot
   (async function boot() {

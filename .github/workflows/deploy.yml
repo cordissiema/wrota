@@ -19,21 +19,33 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Restore download cache
+        if: github.event_name != 'push'
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: wrota-cache-${{ github.run_id }}
+          restore-keys: wrota-cache-
       - name: Refresh data (only on schedule / manual run)
         if: github.event_name != 'push'
         env:
           NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
         run: |
+          mkdir -p .cache
+          # always refresh the core community sources; everything else refreshes on a rolling 30-day basis
+          find .cache -maxdepth 1 \( -name 'https_api_psychonautwiki*' -o -name 'https_psychonautwiki_org*' -o -name 'https_raw_githubusercontent_com_TripSit*' \) -delete
+          find .cache -type f -mtime +30 -delete
           python3 scripts/build_data.py && {
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/data
+            git add site/data scripts/erowid_index.json scripts/wikidata_meds.json
             git diff --cached --quiet || git commit -m "Weekly data refresh"
             git push
           } || echo "::warning::Data refresh failed, deploying previous data"

@@ -1,0 +1,4563 @@
+{
+ "groupNotes": {
+  "III-N": "Grupa III-N obejmuje preparaty: kodeina ≤50 mg/dawkę (≤1,5%), acetylodihydrokodeina, dihydrokodeina, etylomorfina, norkodeina, nikodykodyna, nikokodyna ≤100 mg/dawkę (≤2,5%), difenoksylat ≤2,5 mg z atropiną, difenoksyna ≤0,5 mg z atropiną."
+ },
+ "source": "https://api.sejm.gov.pl/eli/acts/DU/2026/1419/text.pdf",
+ "act": "DU/2026/1419",
+ "title": "Rozporządzenie Ministra Zdrowia w sprawie wykazu substancji psychotropowych, środków odurzających oraz nowych substancji psychoaktywnych (tekst jednolity)",
+ "genericGroups": [
+  "I-NPS",
+  "II-NPS",
+  "III-NPS",
+  "IV-NPS",
+  "V-NPS",
+  "VI-NPS",
+  "VII-NPS"
+ ],
+ "entries": [
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 1,
+   "inn": "2A-I",
+   "names": [
+    "2-indanoamina"
+   ],
+   "chem": "2,3-dihydro-1H-inden-2-amina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 2,
+   "inn": "2-AT",
+   "names": [
+    "2-aminotetralina 2-amino-1,2,3,4-tetrahydronaftalen"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 3,
+   "inn": "2C-I",
+   "names": [],
+   "chem": "2,5-dimetoksy-4-jodofenetyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 4,
+   "inn": "2C-T-2",
+   "names": [],
+   "chem": "2,5-dimetoksy-4-etylotiofenetyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 5,
+   "inn": "2C-T-7",
+   "names": [],
+   "chem": "2,5-dimetoksy-4-n-propylotiofenetyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 9,
+   "inn": "3F-MA",
+   "names": [
+    "3-fluorometamfetamina"
+   ],
+   "chem": "1-(3-fluorofenylo)-N-metylopropano-2-amina oraz nowych substancji psychoaktywnych (Dz. U. poz. 598), które weszło w życie z dniem 22 maja 2025 r."
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 10,
+   "inn": null,
+   "names": [
+    "25B-NBOMe"
+   ],
+   "chem": "2-(4-bromo-2,5-dimetoksyfenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 11,
+   "inn": null,
+   "names": [
+    "25C-NBOMe 2C-C-NBOMe"
+   ],
+   "chem": "2-(4-chloro-2,5-dimetoksyfenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 12,
+   "inn": null,
+   "names": [
+    "25D-NBOMe"
+   ],
+   "chem": "2-(2,5-dimetoksy-4-metylofenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 13,
+   "inn": null,
+   "names": [
+    "25E-NBOMe"
+   ],
+   "chem": "2-(2,5-dimetoksy-4-etylofenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 14,
+   "inn": null,
+   "names": [
+    "25G-NBOMe"
+   ],
+   "chem": "2-(2,5-dimetoksy-3,4-dimetylofenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 15,
+   "inn": null,
+   "names": [
+    "25H-NBOMe"
+   ],
+   "chem": "2-(2,5-dimetoksyfenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 16,
+   "inn": null,
+   "names": [
+    "25I-NBOMe"
+   ],
+   "chem": "2-(2,5-dimetoksy-4-jodofenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 17,
+   "inn": "25I-NBMD NBMD-2C-I",
+   "names": [],
+   "chem": "2-(2,5-dimetoksy-4-jodofenylo)-N-(2,3-metylenodioksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 18,
+   "inn": null,
+   "names": [
+    "25N-NBOMe"
+   ],
+   "chem": "2-(2,5-dimetoksy-4-nitrofenylo)-N-(2-metoksybenzylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 19,
+   "inn": "BREFEDRON",
+   "names": [
+    "4-bromometkatynon",
+    "4-BMC",
+    "4-BMAP"
+   ],
+   "chem": "1-(4-bromofenylo)-2-metylaminopropan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 20,
+   "inn": "BROLAMFETAMINA DOB",
+   "names": [],
+   "chem": "4-bromo-2,5-dimetoksyamfetamina, czyli 1-(4-bromo-2,5-dimetoksyfenylo)propan-2-amina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 21,
+   "inn": "BUFEDRON",
+   "names": [],
+   "chem": "α-(metyloamino) butyrofenon 1-fenylo-2-(metyloamino)butan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 22,
+   "inn": "BUTYLON",
+   "names": [],
+   "chem": "1-(1,3-benzodioksyl-5-ilo)-2-(metyloamino)butan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 23,
+   "inn": "DET",
+   "names": [],
+   "chem": "N,N-dietylotryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 24,
+   "inn": "DMA",
+   "names": [],
+   "chem": "(±)-2,5-dimetoksy-α-metylofenetyloamina, czyli 2,5-dimetoksyamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 25,
+   "inn": "DOET",
+   "names": [],
+   "chem": "(±)-2,5-dimetoksy-4-etylo-α-metylofenetyloamina, czyli 2,5-dimetoksy-4-etyloamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 26,
+   "inn": "DMHP",
+   "names": [],
+   "chem": "3-(1,2-dimetyloheptylo)-1-hydroksy-7,8,9,10-tetrahydro-6,6,9-trimetylo-6H-dibenzo[b,d]piran"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 27,
+   "inn": "DMT",
+   "names": [],
+   "chem": "N,N-dimetylotryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 28,
+   "inn": "3,4-DMMC",
+   "names": [],
+   "chem": "3,4-dimetylometkatynon 1-(3,4-dimetylofenylo)-2-(metyloamino)propan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 29,
+   "inn": "D2PM",
+   "names": [],
+   "chem": "Difenyloprolinol difenylo(pirolidyn-2-ylo)metanol"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 30,
+   "inn": "2-DPMP",
+   "names": [
+    "Dezoksypipradrol 2-difenylometylopiperydyna"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 31,
+   "inn": "DIBUTYLON",
+   "names": [],
+   "chem": "2-dimetylamino-1-(3,4-metylenodioksyfenylo)butan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 33,
+   "inn": "ETRYPTAMINA",
+   "names": [],
+   "chem": "3-(2-aminobutylo)indol"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 34,
+   "inn": null,
+   "names": [
+    "N-Etylo-MDA",
+    "MDEA"
+   ],
+   "chem": "(±)-N-etylo-α-metylo-3,4-(metylenodioksy)-fenetyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 35,
+   "inn": null,
+   "names": [
+    "N-Hydroksy-MDA"
+   ],
+   "chem": "(±)-N-[α-metylo-3,4-(metylenodioksy)-fenetylo]hydroksylamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 37,
+   "inn": null,
+   "names": [
+    "4-Metyloaminoreks"
+   ],
+   "chem": "(±)-cis-2-amino-4-metylo-5-fenylo-2-oksazolina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 38,
+   "inn": "4-MTA",
+   "names": [],
+   "chem": "α-metylo-4-metylotiofenetyloamina, czyli 4-metylotioamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 40,
+   "inn": null,
+   "names": [
+    "4-AcO-DiPT"
+   ],
+   "chem": "4-acetoksy-N,N-diizopropylotryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 41,
+   "inn": null,
+   "names": [
+    "4-AcO-DMT"
+   ],
+   "chem": "4-acetoksy-N,N-dimetylotryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 42,
+   "inn": null,
+   "names": [
+    "4-AcO-MET 4-acetoksy-N-etylo-N-metylotryptamina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 43,
+   "inn": "4-EMC",
+   "names": [
+    "4-etylometkatynon 2-etylamino-1-p-tolylopropan-1-on"
+   ],
+   "chem": "2-metyloamino-1-(4-etylofenylo)propan-1-on 1-(4-etylofenylo)-2-metyloaminopropan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 44,
+   "inn": "3-FMC",
+   "names": [
+    "3-fluorometkatynon"
+   ],
+   "chem": "1-(3-fluorofenylo)-2-(metyloamino)propan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 45,
+   "inn": "4-FMC",
+   "names": [
+    "4-fluorometkatynon"
+   ],
+   "chem": "2-metyloamino-1-(4-fluorofenylo)propan-1-on, czyli 1-(4-fluorofenylo)-2-metyloaminopropan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 46,
+   "inn": null,
+   "names": [
+    "4-HO-DiPT"
+   ],
+   "chem": "4-hydroksy-N,N-diizopropylotryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 47,
+   "inn": "4-HO-MET",
+   "names": [
+    "4-hydroksy-N-etylo-N-metylotryptamina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 48,
+   "inn": "5-IT",
+   "names": [],
+   "chem": "5-(2-aminopropylo)indol"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 50,
+   "inn": "5-MAPB",
+   "names": [],
+   "chem": "1-(benzofuran-5-ylo)-N-metylopropano-2-amina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 52,
+   "inn": null,
+   "names": [
+    "5-MeO-DALT"
+   ],
+   "chem": "5-metoksy-N,N-diallilo-tryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 53,
+   "inn": null,
+   "names": [
+    "5-MeO-DMT"
+   ],
+   "chem": "5-metoksy-N,N-dimetylotryptamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 54,
+   "inn": null,
+   "names": [
+    "5-MeO-MiPT 5-metoksy-N-metylo-N-izopropylotryptamina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 55,
+   "inn": "5-APB",
+   "names": [],
+   "chem": "1-(benzofuran-5-ylo)propano-2-amina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 56,
+   "inn": "6-APB",
+   "names": [],
+   "chem": "1-(benzofuran-6-ylo)propano-2-amina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 57,
+   "inn": "6-APDB",
+   "names": [],
+   "chem": "1-(2,3-dihydro-1-benzofuran-6-ylo)propano-2-amina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 58,
+   "inn": "ETKATYNON",
+   "names": [
+    "N-etylokatynon"
+   ],
+   "chem": "2-(etyloamino)-1-fenylopropan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 59,
+   "inn": "ETYCYKLIDYNA PCE",
+   "names": [
+    "N-etylo-1-fenylocykloheksyloamina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 61,
+   "inn": "HEKSEDRON",
+   "names": [],
+   "chem": "1-fenylo-2-(metyloamino)heksan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 62,
+   "inn": null,
+   "names": [
+    "Izo-pentedron 1-metyloamino-1-fenylo-pentan-2-on"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 63,
+   "inn": "KATYNON",
+   "names": [],
+   "chem": "(-)-α-aminopropiofenon"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 64,
+   "inn": null,
+   "names": [
+    "(+)-LIZERGID LSD",
+    "LSD-25"
+   ],
+   "chem": "dietyloamid kwasu 9,10-didehydro-6-metyloergolino-8β-karboksylowego"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 65,
+   "inn": "MDMA",
+   "names": [],
+   "chem": "(±)-3,4-metylenodioksy-N,α-dimetylofenetyloamina, czyli 3,4-metylenodioksymetamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 66,
+   "inn": "MDPBP",
+   "names": [],
+   "chem": "1-(3,4-metylenodioksyfenylo)-2-(pirolidyn-1-ylo)butan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 67,
+   "inn": "MDPPP",
+   "names": [],
+   "chem": "1-(3,4-metylenodioksyfenylo)-2-(1-pirolidynylo)-1-propanon"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 68,
+   "inn": "MMDA",
+   "names": [],
+   "chem": "(±)-5-metoksy-3,4-metylenodioksy-α-metylofenetyloamina, czyli 5-metoksy-3,4-metylenodioksyamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 69,
+   "inn": null,
+   "names": [
+    "Meskalina"
+   ],
+   "chem": "3,4,5-trimetoksyfenetyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 70,
+   "inn": "MPBP",
+   "names": [],
+   "chem": "1-(4-metylofenylo)-2-(pirolidyn-1-ylo)butan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 71,
+   "inn": null,
+   "names": [
+    "pMPPP"
+   ],
+   "chem": "1-(4-metylofenylo)-2-(pirolidyn-1-ylo)-propan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 72,
+   "inn": null,
+   "names": [
+    "Paraheksyl"
+   ],
+   "chem": "3-heksylo-1-hydroksy-7,8,9,10-tetrahydro-6,6,9-trimetylo-6H-dibenzo[b,d]piran"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 73,
+   "inn": "PBP",
+   "names": [
+    "Alfa-PBP α-PBP"
+   ],
+   "chem": "1-fenylo-2-(pirolidyn-1-ylo)butan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 74,
+   "inn": "PMA",
+   "names": [],
+   "chem": "4-metoksy-α-metylofenetyloamina, czyli para-metoksyamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 75,
+   "inn": "PMMA",
+   "names": [],
+   "chem": "4-metoksy-N,α-dimetylofenetyloamina, czyli p-metoksymetamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 76,
+   "inn": null,
+   "names": [
+    "Psylocyna 4-HO-DMT"
+   ],
+   "chem": "3-(2-dimetyloaminoetylo)-4-hydroksyindol"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 78,
+   "inn": "METAMFEPRAMON",
+   "names": [],
+   "chem": "Dimetylokatynon Dimethylpropion Dimepropion (RS)-2-dimetylamino-1-fenylpropan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 79,
+   "inn": "METEDRON",
+   "names": [
+    "4-metoksymetkatynon bk-PMMA PMMC"
+   ],
+   "chem": "1-(4-metoksyfenylo)-2-(metyloamino)propan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 83,
+   "inn": "NAFYRON 0-2482",
+   "names": [
+    "1-naftalen-2-ylo-2-pirolidyn-1-ylopentan-1-on"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 85,
+   "inn": "PENTYLON",
+   "names": [
+    "bk-Metyl-K",
+    "bk-MBDP"
+   ],
+   "chem": "1-(3,4-metylenodioksyfenylo)-2-(metyloamino)pentan-1-on"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 86,
+   "inn": "PSYLOCYBINA",
+   "names": [],
+   "chem": "diwodorofosforan-3-(2-dimetyloaminoetylo)-4-indolilu"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 87,
+   "inn": null,
+   "names": [
+    "Proskalina"
+   ],
+   "chem": "2-(3,5-dimetoksy-4-propoksyfenylo)etyloamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 88,
+   "inn": "RH-34",
+   "names": [],
+   "chem": "3-[2-[(2-metoksyfenylo)metyloamino]etylo]-1H-chinazolino-2,4-dion"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 89,
+   "inn": "ROLICYKLIDYNA PHP PCPY",
+   "names": [],
+   "chem": "1-(1-fenylocykloheksylo)pirolidyna"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 90,
+   "inn": "STP DOM",
+   "names": [],
+   "chem": "2-amino-1-(2,5-dimetoksy-4-metylofenylo)propan"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 91,
+   "inn": "TENAMFETAMINA MDA",
+   "names": [],
+   "chem": "3,4-metylenodioksyamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 92,
+   "inn": "TENOCYKLIDYNA TCP",
+   "names": [],
+   "chem": "1-[1-(2-tienylo)cykloheksylo]piperydyna"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 93,
+   "inn": "TMA",
+   "names": [],
+   "chem": "(±)-3,4,5-trimetoksy-α-metylofenetyloamina, czyli 3,4,5-trimetoksyamfetamina"
+  },
+  {
+   "group": "I-P",
+   "kind": "psychotropic",
+   "lp": 94,
+   "inn": "TMA-2",
+   "names": [],
+   "chem": "2,4,5-trimetoksyamfetamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 1,
+   "inn": "4-BEC",
+   "names": [
+    "4-bromoetkatynon"
+   ],
+   "chem": "1-(4-bromofenylo)-2-etylaminopropan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 2,
+   "inn": "2C-B",
+   "names": [],
+   "chem": "4-bromo-2,5-dimetoksyfenetyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 3,
+   "inn": "2C-C",
+   "names": [],
+   "chem": "2-(4-chlorofenylo-2,5-dimetoksy)etyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 4,
+   "inn": "2C-D",
+   "names": [],
+   "chem": "2-(2,5-dimetoksy-4-metylofenylo)etyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 5,
+   "inn": "2C-G",
+   "names": [],
+   "chem": "2-(2,5-dimetoksy-3,4-dimetylofenylo)etyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 6,
+   "inn": "2C-N",
+   "names": [],
+   "chem": "2-(2,5-dimetoksy-4-nitrofenylo)etyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 7,
+   "inn": "2C-P",
+   "names": [],
+   "chem": "2-(2,5-dimetoksy-4-propylofenylo)etyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 8,
+   "inn": null,
+   "names": [
+    "3-MeO-PCE 3-Metoksyetycyklidyna"
+   ],
+   "chem": "N-etylo-1-(3-metoksyfenylo) cykloheksyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 9,
+   "inn": null,
+   "names": [
+    "3-MeO-PCP 3-Metoksyfencyklidyna"
+   ],
+   "chem": "1-[1-(metoksyfenylo)cykloheksylo]piperydyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 10,
+   "inn": "AMFETAMINA",
+   "names": [
+    "Psychedryna"
+   ],
+   "chem": "(±)-2-amino-1-fenylopropan"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 11,
+   "inn": "AMINEPTYNA",
+   "names": [
+    "kwas"
+   ],
+   "chem": "7-[(10,11-dihydro-5H-dibenzo[a,d]cyklohepten-5-ylo)amino]-heptanowy"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 12,
+   "inn": "BENZYLOPIPERAZYNA BZP",
+   "names": [
+    "1-benzylopiperazyna"
+   ],
+   "chem": "1-benzylo-1,4-diazacykloheksan"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 13,
+   "inn": "DBZP",
+   "names": [],
+   "chem": "Dibenzylopiperazyna 1,4-dibenzylopiperazyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 14,
+   "inn": "DEKSAMFETAMINA",
+   "names": [],
+   "chem": "(+)-2-amino-1-fenylopropan"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 15,
+   "inn": "ETYLOFENIDAT",
+   "names": [],
+   "chem": "2-fenylo-2-(piperydyn-2-ylo)octan etylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 16,
+   "inn": "FENCYKLIDYNA PCP",
+   "names": [],
+   "chem": "1-(1-fenylocykloheksylo)piperydyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 17,
+   "inn": "FENETYLINA",
+   "names": [],
+   "chem": "(±)-3,7-dihydro-1,3-dimetylo-7-[2-[(1-metylo-2-fenetylo)-amino]-etylo]-1H-puryno-2,6-dion"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 18,
+   "inn": "FENMETRAZYNA",
+   "names": [
+    "2-fenylo-3-metylomorfolina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 19,
+   "inn": "KETAMINA",
+   "names": [],
+   "chem": "2-(2-chlorofenylo)-2-(metyloamino)-cykloheksanon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 20,
+   "inn": null,
+   "names": [
+    "kwas gamma-hydroksymasłowy GHB kwas 4-hydroksybutanowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 21,
+   "inn": "LEWAMFETAMINA",
+   "names": [],
+   "chem": "(-)-α-metylofenetyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 22,
+   "inn": "LEWOMETAMFETAMINA",
+   "names": [],
+   "chem": "(-)-1-N,α-dimetylofenetyloamina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 23,
+   "inn": null,
+   "names": [
+    "4-metyloamfetamina 4-MA"
+   ],
+   "chem": "1-(4-metylofenylo)propano-2-amina, czyli 1-(4-metylofenylo)-2-aminopropan"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 24,
+   "inn": "MBZP",
+   "names": [
+    "1-benzylo-4-metylopiperazyna"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 25,
+   "inn": null,
+   "names": [
+    "mCPP"
+   ],
+   "chem": "1-(3-chlorofenylo)piperazyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 26,
+   "inn": "MEKLOKWALON",
+   "names": [],
+   "chem": "3-(o-chlorofenylo)-2-metylo-4(3H)-chinazolinon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 27,
+   "inn": null,
+   "names": [
+    "MeOPP pMPP",
+    "4-MPP",
+    "Paraperazyna"
+   ],
+   "chem": "1-(4-metoksyfenylo)piperazyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 28,
+   "inn": "METAKWALON",
+   "names": [],
+   "chem": "2-metylo-3-(o-tolilo)-4(3H)-chinazolinon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 29,
+   "inn": "METAMFETAMINA",
+   "names": [],
+   "chem": "Metamfetamina racemiczna (+)-2-metyloamino-1-fenylopropan (±)-2-metyloamino-1-fenylopropan"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 30,
+   "inn": "METIOPROPAMINA MPA",
+   "names": [],
+   "chem": "N-metylo-1-(tiofen-2-ylo)propan-2-amina"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 31,
+   "inn": "METOKSETAMINA MXE",
+   "names": [],
+   "chem": "2-(3-metoksyfenylo)-2-(etyloamino)cykloheksanon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 32,
+   "inn": "METYLOFENIDAT",
+   "names": [
+    "Rytalina ester"
+   ],
+   "chem": "metylowy kwasu α-fenylo-(2-piperydyno)-octowego"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 33,
+   "inn": "PENTAZOCYNA",
+   "names": [
+    "Fortral"
+   ],
+   "chem": "(2R*,6R*,11R-1,2,3,4,5,6-heksahydro-8-hydroksy-6,11-dimetylo-3-(3-metylo-2-butenylo)-2,6-metano-3-benzazocyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 34,
+   "inn": null,
+   "names": [
+    "pFPP 4-fluorofenylopiperazyna"
+   ],
+   "chem": "1-(4-fluorofenylo)piperazyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 35,
+   "inn": "SALWINORYNA",
+   "names": [
+    "A"
+   ],
+   "chem": "9-acetoksy-2-(furan-3-ylo)-6a,10b-dimetylo-4,10-dioksododekahydro-1H-benzo[f]izochromeno-7-karboksylan metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 36,
+   "inn": "SEKOBARBITAL",
+   "names": [
+    "kwas"
+   ],
+   "chem": "5-allilo-5-(1-metylobutylo)barbiturowy"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 37,
+   "inn": null,
+   "names": [
+    "Δ9-tetrahydrokannabinol i jego warianty stereochemiczne"
+   ],
+   "chem": "(6aR,10aR)-6a,7,8,10a-tetrahydro-6,6,9-trimetylo-3-pentylo-6H-dibenzo[b,d]piran-1-ol"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 38,
+   "inn": "TFMPP",
+   "names": [
+    "3-trifluorometylofenylopipe- razyna"
+   ],
+   "chem": "1-[3-(trifluorometylo)fenylo]piperazyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 39,
+   "inn": "ZIPEPROL",
+   "names": [],
+   "chem": "α-(α-metoksybenzylo-4-β-metoksyfenylo)-1-piperazynoetanol"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 40,
+   "inn": "ETYLON",
+   "names": [],
+   "chem": "2-etyloamino-1-(3,4-metylenodioksyfenylo)propan- 1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 41,
+   "inn": "4-MEC",
+   "names": [
+    "4-metylo-N-etylokatynon"
+   ],
+   "chem": "2-etyloamino-1-(4-metylo-fenylo)propan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 42,
+   "inn": "4-FLUOROAMFETAMINA 4-FMP 4-FA",
+   "names": [],
+   "chem": "1-(4-fluorofenylo)-2-aminopropan"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 43,
+   "inn": "PENTEDRON",
+   "names": [],
+   "chem": "α-metyloaminowalerofenon 1-fenylo-2-(metyloamino)pentan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 44,
+   "inn": "AB-PINACA",
+   "names": [],
+   "chem": "N-(1-amino-3-metylo-1-oksobutan-2-ylo)-1-pentylo-1H-indazolo-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 45,
+   "inn": "AB-CHMINACA",
+   "names": [],
+   "chem": "N-[(1S)-1-(aminokarbonylo)-2-metylopropylo]-1-(cykloheksylometylo)-1H-indazolo-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 46,
+   "inn": "5F-PB-22",
+   "names": [
+    "ester chinolin-8-ylowy kwasu"
+   ],
+   "chem": "1-(5-fluoropentylo)-1H-indol-3-karboksylowego"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 47,
+   "inn": "UR-144",
+   "names": [],
+   "chem": "(1-pentylo-1H-indol-3-ilo)(2,2,3,3-tetrametylocyklopropylo)metanon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 48,
+   "inn": "MDMB-CHMICA",
+   "names": [],
+   "chem": "2-[[1-(cykloheksylometylo)-1H-indolo-3-karbonylo]amino]-3,3-dimetylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 49,
+   "inn": "5F-AKB-48",
+   "names": [],
+   "chem": "N-(1-adamantylo)-1-(5-fluoropentylo)-1H-indazol-3-karboksyamid, czyli 1-(5-fluoropentylo)-N-tricyklo[3.3.1.133,7]dekan-1-ylo-1H-indazol-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 50,
+   "inn": "XLR-11 5-FUR-144",
+   "names": [],
+   "chem": "[1-(5-fluoropentylo)-1H-indol-3-ilo](2,2,3,3-tetrametylocyklopropylo) metanon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 51,
+   "inn": "5F-MDMB-PINACA 5F-ADB",
+   "names": [],
+   "chem": "(S)-2-[1-(5-fluoropentylo)-1H-indazolo-3-karboksyamido]-3,3-dimetylobutanian metylu 2-{[1-(5-fluoropentylo)-1H-indazolo-3-karbonylo]amino}-3,3-dimetylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 53,
+   "inn": "N-ETYLOPENTYLON N-ETYLNORPENTYLON",
+   "names": [
+    "Efylon",
+    "BK-EBDP"
+   ],
+   "chem": "1-(2H-1,3-benzodioksol-5-ylo)-2-(etyloamino)pentan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 54,
+   "inn": "CUMYL-4CN-BINACA",
+   "names": [],
+   "chem": "1-(4-cyjanobutylo)-N-(1-metylo-1-fenyloetylo)-1H-indazolo-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 55,
+   "inn": "ADB-CHMINACA MAB-CHMINACA",
+   "names": [],
+   "chem": "N-(1-amino-3,3-dimetylo-1-oksobutan-2-ylo)-1-(cykloheksylmetylo)-1H-indazolo-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 56,
+   "inn": "FUB-AMB AMB-FUBINACA",
+   "names": [],
+   "chem": "2-({1-[(4-fluorofenylo)metylo]-1H-indazol-3-karbonylo}amino)-3-metylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 57,
+   "inn": null,
+   "names": [
+    "Alfa-PVP α-PVP"
+   ],
+   "chem": "1-fenylo-2-(pirolidyn-1-ylo)pentan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 58,
+   "inn": "MEFEDRON",
+   "names": [
+    "4-metylometkatynon"
+   ],
+   "chem": "(±)-2-metyloamino-1-(4-metylofenylo)propan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 59,
+   "inn": "JWH-018",
+   "names": [],
+   "chem": "1-pentylo-3-(1-naftoilo)indol naftalen-1-ylo(1-pentyloindol-3-ilo)metanon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 60,
+   "inn": "AM-2201",
+   "names": [],
+   "chem": "1-[(5-fluoropentylo)-1H-indol-3-ilo]-1-naftylometanon"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 61,
+   "inn": "MDPV",
+   "names": [
+    "MDαPVP MDPK"
+   ],
+   "chem": "1-(1,3-benzodioksylo-5-yl)-2-pirolidyno-1-ylopentan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 62,
+   "inn": "METYLON",
+   "names": [],
+   "chem": "3,4-metylenodioksymet- katynon bk-MDMA 1-(1,3-benzodioksol-5-ylo)-2-(metyloamino)propan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 63,
+   "inn": "ADB-FUBINACA",
+   "names": [],
+   "chem": "N-[(1S)-1-(aminokarbonylo)-2,2-dimetylopropylo]-1-[(4-fluorofenylo)metylo]-1H-indazolo-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 64,
+   "inn": "AB-FUBINACA",
+   "names": [],
+   "chem": "N-(1-amino-3-metylo-1-oksobutan-2-ylo)-1-(4-fluoro- benzylo)-1H-indazol-3-karboksyamid"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 65,
+   "inn": "5F-AMB 5F-AMB-PINACA",
+   "names": [],
+   "chem": "2-N-(([1-(5-fluoropentylo)-1H-indazol-3-ilo]kar- bonylo)amino)-3-metylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 66,
+   "inn": "5F-MDMB-PICA",
+   "names": [],
+   "chem": "2-(([1-(5-fluoropentylo)-1H-indol-3-ilo]karbo- nylo)amino-3,3-dimetylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 67,
+   "inn": "4F-MDMB-BINACA",
+   "names": [],
+   "chem": "2-(1-[(4-fluorobutylo)-1H-indazol-3-ilo]karboksyamid) -3,3-dimetylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 68,
+   "inn": "4-CMC",
+   "names": [
+    "4-chlorometkatynon"
+   ],
+   "chem": "klefedron 1-(4-chlorofenylo)-2-(metyloamino)propan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 69,
+   "inn": "HEX-EN",
+   "names": [
+    "N-etyloheksedron",
+    "alfa-etyloaminoheksanofenon"
+   ],
+   "chem": "2(etyloamino)-1-fenyloheksan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 70,
+   "inn": null,
+   "names": [
+    "Alfa-PHP",
+    "α-PHP"
+   ],
+   "chem": "1-fenylo-2-(pirolidyn-1-ylo)heksan-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 71,
+   "inn": "CUMYL-PEGACLONE SGT-151",
+   "names": [],
+   "chem": "2,5-dihydro-2-(2-fenylopropan-2-ylo)-5-pentylo-1H-pirydo[4,3-b]indol-1-on"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 72,
+   "inn": null,
+   "names": [
+    "MDMB-4en-PINACA"
+   ],
+   "chem": "3,3-dimetylo-2-(1-(pent-4-en-1-ylo)-1H-indazolo-3- karboksyamido)butanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 73,
+   "inn": "DIFENIDYNA",
+   "names": [],
+   "chem": "1-(1,2-difenyloetylo)piperydyna"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 74,
+   "inn": "4F-MDMB-BICA",
+   "names": [],
+   "chem": "2-[1-(4-fluorobutylo)-1H-indolo-3-karbonylo]amino]- 3,3-dimetylobutanian metylu"
+  },
+  {
+   "group": "II-P",
+   "kind": "psychotropic",
+   "lp": 75,
+   "inn": "EUTYLON",
+   "names": [
+    "bk-EBDB"
+   ],
+   "chem": "1-(l,3-benzodioksol-5-ilo)-2-(etyloamino)butan-1-on 767) α-PHiP α-pirolidynoizoheksanofenon, α-PiHP 1-fenylo-4-metylo-2-(pirolidyn-1-ylo)pentan-1-on 77 3-MMC 3-metylometkatynon 1-(3-metylofenylo)-2-(metyloamino)propan-1-on 78 ADB-BUTINACA N-[1-(aminokarbonylo)-2,2-dimetylopropylo]-1-butylo-1H-indazolo-3-karboksyamid 798) 3-CMC 3-chlorometkatynon, klofedron 1-(3-chlorofenylo)-2-(metyloamino)propan-1-on 808) DIPENTYLON N,N-dimetylopentylon 1-(1,3-benzodioksol-5-ilo)-2-(dimetyloamino)pentan-1-on 818) 2-FDCK 2-fluorodeschloroketamina 2-(2-fluorofenylo)-2-(metyloamino)-cykloheksan-1-on 828) LISDEKSAMFETAMINA (2S)-2,6-diamino-N-[(2S)-1-fenylopropan-2-ylo]heksanamid 839) HHC Heksahydrokannabinol 6a,7,8,9,10,10a-heksahydro-6,6,9-trimetylo-3-pentylo-6H-dibenzo[b,d]piran-1-ol 849) 2-MMC 2-metylometkatynon 2-(metyloamino)-1-(2-metylofenylo)propan-1-on 859) NEP alfaetyloaminopentiofenon, N-etylonorpentedron, alfaetyloaminowalerofenon, alfa-EAPP 2-(etyloamino)-1-fenylopentan-1-on 7) W brzmieniu ustalonym przez § 1 pkt 1 lit. b tiret pierwsze rozporządzenia, o którym mowa w odnośniku 4. 8) Dodana przez § 1 pkt 1 lit. b tiret drugie rozporządzenia, o którym mowa w odnośniku 4. 9) Dodana przez § 1 pkt 2 lit. b rozporządzenia, o którym mowa w odnośniku 5. 7) W brzmieniu ustalonym przez § 1 pkt 1 lit. b tiret pierwsze rozporządzenia, o którym mowa w odnośniku 4. 8) Dodana przez § 1 pkt 1 lit. b tiret drugie rozporządzenia, o którym mowa w odnośniku 4. 9) Dodana przez § 1 pkt 2 lit. b rozporządzenia, o którym mowa w odnośniku 5."
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 1,
+   "inn": "AMOBARBITAL",
+   "names": [
+    "Amytal kwas 5-etylo-5-izopentylobarbiturowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 2,
+   "inn": "BUPRENORFINA",
+   "names": [],
+   "chem": "21-cyklopropylo-7--[(S)-1-hydroksy-1,2,2-trimetylopropylo]-6,14-endo-etano-6,7,8,14-tetrahydrooripawina"
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 3,
+   "inn": "BUTALBITAL",
+   "names": [
+    "kwas 5-allilo-5-izobutylobarbiturowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 4,
+   "inn": "CYKLOBARBITAL",
+   "names": [
+    "kwas"
+   ],
+   "chem": "5-(1-cykloheksen-1-ylo)-5-etylobarbiturowy"
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 5,
+   "inn": "FLUNITRAZEPAM",
+   "names": [],
+   "chem": "5-(o-fluorofenylo)-1,3-dihydro-1-metylo-7-nitro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 6,
+   "inn": "GLUTETIMID",
+   "names": [
+    "Glimid"
+   ],
+   "chem": "3-etylo-3-fenylo-2,6-dioksopiperydyna"
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 7,
+   "inn": "KATYNA",
+   "names": [],
+   "chem": "(+)-treo-2-amino-1-hydroksy-1-fenylopropan"
+  },
+  {
+   "group": "III-P",
+   "kind": "psychotropic",
+   "lp": 8,
+   "inn": "PENTOBARBITAL",
+   "names": [
+    "Nembutal kwas"
+   ],
+   "chem": "5-etylo-5-(1-metylobutylo)-barbiturowy oraz sole substancji zamieszczonych w tej grupie w każdym przypadku, gdy istnienie takich soli jest możliwe"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 2,
+   "inn": null,
+   "names": [
+    "Alfa-PPP α-PPP"
+   ],
+   "chem": "1-fenylo-2-(pirolidyn-1-ylo)propan-1-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 4,
+   "inn": "ALLOBARBITAL",
+   "names": [
+    "kwas"
+   ],
+   "chem": "5,5-diallilobarbiturowy"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 5,
+   "inn": "ALPRAZOLAM",
+   "names": [],
+   "chem": "8-chloro-6-fenylo-1-metylo-4H-s-triazolo[4,3-a][1,4]benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 6,
+   "inn": "AMFEPRAMON",
+   "names": [],
+   "chem": "Dietylopropion 2-dietyloamino-1-fenylo-1-propanon"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 7,
+   "inn": "AMINOREKS",
+   "names": [
+    "2-amino-5-fenylo-2-oksazolina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 8,
+   "inn": "BARBITAL",
+   "names": [
+    "Veronalum kwas"
+   ],
+   "chem": "5,5-dietylobarbiturowy"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 9,
+   "inn": "BENZFETAMINA",
+   "names": [],
+   "chem": "N-benzylo-N-α-dimetylo-fenetyloamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 10,
+   "inn": "BROMAZEPAM",
+   "names": [],
+   "chem": "7-bromo-1,3-dihydro-5-(2-pirydylo)-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 11,
+   "inn": "BROTIZOLAM",
+   "names": [],
+   "chem": "2-bromo-4-(o-chlorofenylo)-9-metylo-6H-tieno[3,2-f]-s-triazolo[4,3-a][1,4]diazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 12,
+   "inn": "BUTOBARBITAL",
+   "names": [
+    "kwas 5-butylo-5-etylobarbiturowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 13,
+   "inn": "2C-E",
+   "names": [],
+   "chem": "2,5-dimetoksy-etylofenyloetyloamina 1-(2,5-dimetoksy-4-etylofenylo)-2-aminoetan"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 14,
+   "inn": null,
+   "names": [
+    "4-Cl-α-PPP 4-chloro-alfa-PPP"
+   ],
+   "chem": "1-(4-chlorofenylo)-2-(pirolidyn-1-ylo)propan-1-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 15,
+   "inn": "CHLORDIAZEPOKSYD",
+   "names": [
+    "Elenium"
+   ],
+   "chem": "4-tlenek-7-chloro-5-fenylo-2-(metyloamino)-3H-1,4-benzodiazepiny"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 16,
+   "inn": "DELORAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-(o-chlorofenylo)-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 17,
+   "inn": "DIAZEPAM",
+   "names": [
+    "Relanium"
+   ],
+   "chem": "7-chloro-5-fenylo-1,3-dihydro-1-metylo-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 18,
+   "inn": "ESTAZOLAM",
+   "names": [],
+   "chem": "8-chloro-6-fenylo-4H-s-triazolo[4,3-a][1,4] benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 19,
+   "inn": "ETCHLORWYNOL",
+   "names": [
+    "1-chloro-3-etylo-1-penten-4-in-3-ol"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 20,
+   "inn": "ETYLAMFETAMINA",
+   "names": [],
+   "chem": "(±)-N-etylo-α-metylofenetyloamina, czyli N-etyloamfetamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 21,
+   "inn": "ETYNAMAT",
+   "names": [
+    "ester 1-etynylocykloheksylowy kwasu karbaminowego"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 22,
+   "inn": "FENDIMETRAZYNA",
+   "names": [],
+   "chem": "(+)-3,4-dimetylo-2-fenylomorfolina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 23,
+   "inn": "FENKAMFAMINA",
+   "names": [],
+   "chem": "(±)-N-etylo-3-fenylobicyklo[2.2.1]heptano-2-amina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 24,
+   "inn": "FENOBARBITAL",
+   "names": [
+    "Luminalum kwas 5-etylo-5-fenylobarbiturowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 25,
+   "inn": "FENPROPOREKS",
+   "names": [],
+   "chem": "(±)-3-[(α-metylofenetylo)amino]propionitryl"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 26,
+   "inn": "FENTERMINA",
+   "names": [],
+   "chem": "α,α-dimetylofenetyloamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 27,
+   "inn": "FLUDIAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-(o-fluorofenylo)-1,3-dihydro-1-metylo-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 28,
+   "inn": "FLURAZEPAM",
+   "names": [],
+   "chem": "7-chloro-1-[2-(dietyloamino)etylo]-5-(o-fluorofenylo)-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 29,
+   "inn": "HALAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-fenylo-1,3-dihydro-1-(2,2,2-trifluoroetylo)-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 30,
+   "inn": "HALOKSAZOLAM",
+   "names": [],
+   "chem": "10-bromo-11b-(o-fluorofenylo)-2,3,7,11b-tetrahydrooksazolo[3,2-d][1,4]-benzodiazepin-6(5H)-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 31,
+   "inn": "KAMAZEPAM",
+   "names": [],
+   "chem": "dimetylokarbaminian 7-chloro-5-fenylo-1,3-dihydro-3-hydroksy-1-metylo-2H-1,4-benzodiazepin-2-onu"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 32,
+   "inn": "KETAZOLAM",
+   "names": [],
+   "chem": "11-chloro-12b-fenylo-8,12b-dihydro-2,8-dimetylo-4H-[1,3]-oksazyno-[3,2-d] [1,4]benzodiazepino-4,7(6H)-dion"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 33,
+   "inn": "KLOBAZAM",
+   "names": [],
+   "chem": "7-chloro-5-fenylo-1-metylo-1H-1,5-benzodiazepino-2,4(3H,5H)-dion"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 34,
+   "inn": "KLOKSAZOLAM",
+   "names": [],
+   "chem": "10-chloro-11b-(o-chlorofenylo)-2,3,7,11b-tetrahydrooksazolo-[3,2-d][1,4]benzodiazepin-6(5H)-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 35,
+   "inn": "KLONAZEPAM",
+   "names": [
+    "Rivotril"
+   ],
+   "chem": "5-(o-chlorofenylo)-1,3-dihydro-7-nitro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 36,
+   "inn": "KLORAZEPAT",
+   "names": [
+    "kwas"
+   ],
+   "chem": "7-chloro-5-fenylo-2,3-dihydro-2-okso-1H-1,4-benzodiazepino-3-karboksylowy"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 37,
+   "inn": "KLOTIAZEPAM",
+   "names": [],
+   "chem": "5-(o-chlorofenylo)-7-etylo-1,3-dihydro-1-metylo-2H-tieno[2,3-e]-1,4-diazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 38,
+   "inn": "LEFETAMINA SPA",
+   "names": [],
+   "chem": "(-)-1-dimetyloamino-1,2-difenyloetan, czyli (-)-N,N-dimetylo-1,2-difenyloetyloamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 39,
+   "inn": "LOFLAZEPINIAN ETYLOWY",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "7-chloro-5-(o-fluorofenylo)-2,3-dihydro-2-okso-1H-1,4-benzodiazepino-3-karboksylowego"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 40,
+   "inn": "LOPRAZOLAM",
+   "names": [],
+   "chem": "6-(o-chlorofenylo)-2,4-dihydro-2-[(4-metylo-1-piperazynylo)metyleno]-8-nitro-1H-imidazo[1,2-a][1,4] benzodiazepin-1-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 41,
+   "inn": "LORAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-(o-chlorofenylo)-1,3-dihydro-3-hydroksy-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 42,
+   "inn": "LORMETAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-(o-chlorofenylo)-1,3-dihydro-3-hydroksy-1-metylo-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 43,
+   "inn": "MAZINDOL",
+   "names": [],
+   "chem": "5-(p-chlorofenylo)-2,5-dihydro-3R-imidazo[2,1-a]-izoindol-5-ol"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 44,
+   "inn": "MDPEA",
+   "names": [],
+   "chem": "3,4-metylenodioksyfenyloety- loamina Metylenodioksyfenyloety- loamina homopiperonyloamina 3,4-metylenodioksy-2-fenyloetyloamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 46,
+   "inn": "MEDAZEPAM",
+   "names": [
+    "Rudotel"
+   ],
+   "chem": "7-chloro-5-fenylo-2,3-dihydro-1-metylo-1H-1,4-benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 47,
+   "inn": "MEFENOREKS",
+   "names": [],
+   "chem": "(±)-N-(3-chloropropylo)-α-metylofenetyloamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 48,
+   "inn": "MEPROBAMAT",
+   "names": [],
+   "chem": "2,2-di(karbamoiloksymetylo)pentan, czyli dikarbaminian 2-metylo-2-propylo-1,3-propanodiolu"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 49,
+   "inn": "METYLOFENOBARBITAL",
+   "names": [
+    "Prominalum kwas 5-etylo-5-fenylo-N-metylobarbiturowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 50,
+   "inn": "METYPRYLON",
+   "names": [],
+   "chem": "3,3-dietylo-5-metylo-2,4-piperydynodion"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 51,
+   "inn": "MEZOKARB",
+   "names": [],
+   "chem": "3-(α-metylofenylo)-N-(fenylokarbamoilo)-sydnonimina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 52,
+   "inn": "MIDAZOLAM",
+   "names": [],
+   "chem": "8-chloro-6-(o-fluorofenylo)-1-metylo-4H-imidazo[1,5-a][1,4]benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 53,
+   "inn": "MMDPEA",
+   "names": [
+    "5-Metoksy-MDPEA"
+   ],
+   "chem": "2-(7-metoksy-1,3-benzodioksol-5-ylo)etyloamina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 54,
+   "inn": "NIMETAZEPAM",
+   "names": [],
+   "chem": "5-fenylo-1,3-dihydro-1-metylo-7-nitro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 55,
+   "inn": "NITRAZEPAM",
+   "names": [],
+   "chem": "5-fenylo-1,3-dihydro-7-nitro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 56,
+   "inn": "NORDAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-fenylo-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 57,
+   "inn": "OKSAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-fenylo-1,3-dihydro-3-hydroksy-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 58,
+   "inn": "OKSAZOLAM",
+   "names": [],
+   "chem": "10-chloro-11b-fenylo-2,3,7,11b-tetrahydro-2-metylooksazolo[3,2-d][1,4] benzodiazepin-6(5H)-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 59,
+   "inn": "PEMOLINA",
+   "names": [
+    "2-amino-5-fenylo-2-oksazolin-4-on",
+    "czyli 5-fenylo-2-imino-4-oksazolidynon"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 60,
+   "inn": "PINAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-fenylo-1,3-dihydro-1-(2-propionylo)-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 61,
+   "inn": "PIPRADROL",
+   "names": [],
+   "chem": "1,1-difenylo-1-(2-piperydylo)metanol"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 62,
+   "inn": "PIROWALERON",
+   "names": [],
+   "chem": "(±)-1-(4-metylofenylo)-2-(1-pirolidynylo)-1-pentanon"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 63,
+   "inn": "PRAZEPAM",
+   "names": [],
+   "chem": "7-chloro-1-(cyklopropylometylo)-5-fenylo-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 64,
+   "inn": "SEKBUTABARBITAL",
+   "names": [
+    "kwas 5-sec-butylo-5-etylobarbiturowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 65,
+   "inn": "TAPENTADOL",
+   "names": [],
+   "chem": "3-[3-(dimetyloamino)-1-etylo-2-metylopropylo]fenol"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 66,
+   "inn": "TEMAZEPAM",
+   "names": [
+    "Signopam"
+   ],
+   "chem": "7-chloro-5-fenylo-1,3-dihydro-3-hydroksy-1-metylo-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 67,
+   "inn": "TETRAZEPAM",
+   "names": [],
+   "chem": "7-chloro-5-(cykloheksen-1-ylo)-1,3-dihydro-1-metylo-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 68,
+   "inn": "TRIAZOLAM",
+   "names": [],
+   "chem": "8-chloro-6-(o-chlorofenylo)-1-metylo-4H-s-triazolo[4,3-a][1,4]benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 69,
+   "inn": "WINYLBITAL",
+   "names": [
+    "kwas"
+   ],
+   "chem": "5-(1-metylobutylo)-5-winylobarbiturowy"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 70,
+   "inn": "ZALEPLON",
+   "names": [],
+   "chem": "N-(3-(3-cyjanopirazolo[1,5-a] pirymidyn-7-ylo)fenylo)-N-etylacetamid"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 71,
+   "inn": "ZOLPIDEM",
+   "names": [],
+   "chem": "N,N,6-trimetylo-2-(4-metylofenylo)imidazo[1,2-a] pirydyno-3-acetamid"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 72,
+   "inn": "ZOPIKLON",
+   "names": [
+    "4-metylpiperazyno-1-karboksylan"
+   ],
+   "chem": "6-(5-chloropirydyn-2-ylo)-7-okso-6,7-dihydro-5H-pirolo[3,4-b]irazyn-5-ylu"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 73,
+   "inn": "FENAZEPAM",
+   "names": [],
+   "chem": "7-bromo-5-(2-chlorofenylo)-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 74,
+   "inn": "FLUALPRAZOLAM",
+   "names": [],
+   "chem": "8-chloro-6-(2-fluorofenylo)-1-metylo-4H-[1,2,4] triazolo[4,3-a][1,4]benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 75,
+   "inn": "ETIZOLAM",
+   "names": [
+    "4"
+   ],
+   "chem": "-(2 -chlorofenylo) -2 -etylo -9 -metylo -6H- tieno[3,2-f][1,2,4]triazolo[4,3-a][1,4]diazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 76,
+   "inn": "KLONAZOLAM",
+   "names": [
+    "Clonitrazolam"
+   ],
+   "chem": "6-(2-chlorofenylo)-1-metylo-8-nitro-4H- [1,2,4]triazolo[4,3a][1,4]-benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 77,
+   "inn": "FLUBROMAZOLAM",
+   "names": [],
+   "chem": "8-bromo-6-(2-fluorofenylo)-1-metylo-4H- [1,2,4]triazolo[4,3a][1,4]-benzodiazepina"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 78,
+   "inn": "DIKLAZEPAM",
+   "names": [
+    "2-Chlorodiazepam",
+    "Ro 5-3448"
+   ],
+   "chem": "7-chloro-5-(2-chlorofenylo)-1-metylo-1,3-dihydro- 2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "IV-P",
+   "kind": "psychotropic",
+   "lp": 79,
+   "inn": "ESZOPIKLON S-ZOPIKLON",
+   "names": [],
+   "chem": "(S)-(+)-4-metylo-1-piperazynokarboksylan 6-(5-chloro-2-pirydynylo)-7-okso-6,7-dihydro-5H-pirolo[3,4-b]pirazyn-5-ylu 8010) BROMAZOLAM 8-bromo-6-fenylo-1-metylo-4H-[1,2,4]triazolo[4,3-a][1,4]benzodiazepina 10) Dodana przez § 1 pkt 1 lit. c rozporządzenia, o którym mowa w odnośniku 4. 10) Dodana przez § 1 pkt 1 lit. c rozporządzenia, o którym mowa w odnośniku 4. 8111) KARYZOPRODOL 1-metyloetylokarbaminian (RS)-2-[(karbamoiloksy)metylo]-2-metylopentylu oraz sole substancji zamieszczonych w tej grupie w każdym przypadku, gdy istnienie takich soli jest możliwe 11) Dodana przez § 1 pkt 2 lit. c rozporządzenia, o którym mowa w odnośniku 5. 11) Dodana przez § 1 pkt 2 lit. c rozporządzenia, o którym mowa w odnośniku 5. Załącznik nr 212) WYKAZ ŚRODKÓW ODURZAJĄCYCH Z PODZIAŁEM NA GRUPY, O KTÓRYCH MOWA W ART. 31 USTAWY Z DNIA 29 LIPCA 2005 R. O PRZECIWDZIAŁANIU NARKOMANII, ORAZ ZE WSKAZANIEM ŚRODKÓW ODURZAJĄCYCH GRUPY IV-N DOPUSZCZONYCH DO STOSOWANIA W LECZNICTWIE ZWIERZĄT ZGODNIE Z ART. 33 UST. 2 TEJ USTAWY 12) Ze zmianami wprowadzonymi przez § 1 pkt 2 rozporządzenia, o którym mowa w odnośniku 4, oraz przez § 1 pkt 3 rozporządzenia, o którym mowa w odnośniku 5. Załącznik nr 212) WYKAZ ŚRODKÓW ODURZAJĄCYCH Z PODZIAŁEM NA GRUPY, O KTÓRYCH MOWA W ART. 31 USTAWY Z DNIA 29 LIPCA 2005 R. O PRZECIWDZIAŁANIU NARKOMANII, ORAZ ZE WSKAZANIEM ŚRODKÓW ODURZAJĄCYCH GRUPY IV-N DOPUSZCZONYCH DO STOSOWANIA W LECZNICTWIE ZWIERZĄT ZGODNIE Z ART. 33 UST. 2 TEJ USTAWY"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 4,
+   "inn": "A-834,735",
+   "names": [],
+   "chem": "1-[(tetrahydropiran-4-ylo)metylo]-1H-indol-3-ilo-(2,2,3,3-tetrametylocyklopropylo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 5,
+   "inn": "AB-001",
+   "names": [],
+   "chem": "(1-adamant-1-ylo)(1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 7,
+   "inn": "ACETORFINA",
+   "names": [],
+   "chem": "3-O-acetylo-6,7,8,14-tetrahydro-7α-(1-hydroksy-1-metylobutylo)-6,14-endo-etenooripawina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 9,
+   "inn": "ACETYLOMETADOL",
+   "names": [],
+   "chem": "3-acetoksy-6-dimetyloamino-4,4-difenyloheptan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 11,
+   "inn": "AH-7921",
+   "names": [],
+   "chem": "3,4-dichloro-N-[(1-dimetylamino)cykloheksylo-metylo]benzamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 12,
+   "inn": "AKRYLOFENTANYL",
+   "names": [],
+   "chem": "N-(1-fenetylopiperydyn-4-ylo)-N-fenyloakrylamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 13,
+   "inn": "ALFAACETYLOMETADOL",
+   "names": [],
+   "chem": "α-3-acetoksy-6-dimetyloamino-4,4-difenyloheptan, czyli (3R,6R)-3-acetoksy-6-dimetyloamino-4,4-difenyloheptan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 14,
+   "inn": "ALFAMEPRODYNA",
+   "names": [],
+   "chem": "α-3-etylo-4-fenylo-l-metylo-4-propionyloksypiperydyna, czyli cis-3-etylo-4-fenylo-l-metylo-4-propionyloksypiperydyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 15,
+   "inn": "ALFAMETADOL",
+   "names": [],
+   "chem": "α-6-dimetyloamino-4,4-difenylo-3-heptanol, czyli (3R,6R)-6-dimetyloamino-4,4-difenylo-3-heptanol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 18,
+   "inn": "ALFAPRODYNA",
+   "names": [],
+   "chem": "α-4-fenylo-1,3-dimetylo-4-propionyloksypiperydyna, czyli cis-(±)-4-fenylo-l,3-dimetylo-4-propionyloksypiperydyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 19,
+   "inn": "ALFENTANYL",
+   "names": [],
+   "chem": "N-[1-[2-(4-etylo-4,5-dihydro-5-okso-1H-tetrazol-1-ilo)etylo]-4-(metoksymetylo)-4-piperydynylo]-N-fenylopropanamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 20,
+   "inn": "ALLILOPRODYNA",
+   "names": [
+    "3-allilo-4-fenylo-1-metylo-4-propionyloksypiperydyna"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 21,
+   "inn": "AM-694",
+   "names": [],
+   "chem": "l-[(5-fluoropentylo)-lH-indol-3-ilo](2-jodofenylo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 22,
+   "inn": "AM-1220",
+   "names": [],
+   "chem": "1-[(1-metylopiperydyn-2-ylo)metylo]-1H-indol-3-ylo-(naftalen-1-ylo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 23,
+   "inn": "AM-1248",
+   "names": [],
+   "chem": "1-{[(N-metylopiperydyn-2-ylo)metylo]-1H-indol-3-ilo}(1-adamantylo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 25,
+   "inn": "AM-2233",
+   "names": [],
+   "chem": "1-{[(N-metylopiperydyn-2-ylo)metylo]-1H-indol-3-ilo}-2-jodobenzylometanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 26,
+   "inn": "ANILERYDYNA",
+   "names": [
+    "ester etylowy kwasu 1-p-aminofenetylo-4-fenylo-4-piperydynokarboksylowego"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 27,
+   "inn": "APICA SDB-001 2NE1",
+   "names": [],
+   "chem": "N-(1-adamantylo)-1-pentylo-1H-indol-3-ilokarboksyamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 28,
+   "inn": "APINACA AKB-48",
+   "names": [],
+   "chem": "N-(1-adamantylo)-1-pentylo-1H-indazol-3-ilokarboksyamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 29,
+   "inn": "ARGYREIA NERVOSA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 30,
+   "inn": "BANISTERIOPSIS CAAPI",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 31,
+   "inn": "BENZETYDYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "1-(2-benzyloksyetylo)-4-fenylo-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 32,
+   "inn": "BENZYLOMORFINA",
+   "names": [
+    "3-benzylomorfina"
+   ],
+   "chem": "3-benzyloksy-7,8-didehydro-4,5-α-epoksy-17-metylomorfinan-6α-ol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 33,
+   "inn": "BETACETYLOMETADOL",
+   "names": [],
+   "chem": "β-3-acetoksy-6-dimetyloamino-4,4-difenyloheptan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 34,
+   "inn": null,
+   "names": [
+    "β-Hydroksyfentanyl"
+   ],
+   "chem": "N-[1-(β-hydroksyfenetylo)-4-piperydylo]propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 36,
+   "inn": "BETAMEPRODYNA",
+   "names": [],
+   "chem": "β-3-etylo-4-fenylo-1-metylo-4-propionyloksypiperydyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 37,
+   "inn": "BETAMETADOL",
+   "names": [],
+   "chem": "β-6-dimetyloamino-4,4-difenylo-3-heptanol, czyli (3S,6R)-6-dimetyloamino-4,4-difenylo-3-heptanol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 38,
+   "inn": "BETAPRODYNA",
+   "names": [],
+   "chem": "β-4-fenylo-1,3-dimetylo-4-propionyloksypiperydyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 39,
+   "inn": "BEZYTRAMID",
+   "names": [],
+   "chem": "1-(3-cyjano-3,3-difenylopropylo)-4-(2-okso-3-propionylo-1-benzimidazolinylo)piperydyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 40,
+   "inn": null,
+   "names": [
+    "Butyrfentanyl"
+   ],
+   "chem": "N-fenylo-N-[l-(2-fenyloetylo)piperydyn-4-ylo]butanoamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 41,
+   "inn": null,
+   "names": [
+    "4-Fluoro-butyrfentanyl"
+   ],
+   "chem": "N-(4-fluorofenylo)-N-[1-(2-fenyloetylo)piperydyn-4-ylo]butanoamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 42,
+   "inn": "CALEA ZACATECHICHI",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 43,
+   "inn": "CATHA EDULIS",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 44,
+   "inn": null,
+   "names": [
+    "CP 47,497"
+   ],
+   "chem": "5-(1,1-dimetyloheptylo)-2-[(1RS,3SR)-3-hydroksycykloheksylo]-fenol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 45,
+   "inn": null,
+   "names": [
+    "CP 47,497-C6-Homolog"
+   ],
+   "chem": "5-(1,1-dimetyloheksylo)-2-[(1RS,3SR)-3-hydroksycykloheksylo]-fenol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 46,
+   "inn": null,
+   "names": [
+    "CP 47,497-C8-Homolog"
+   ],
+   "chem": "5-(1,1-dimetylooktylo)-2-[(1RS,3SR)-3-hydroksycykloheksylo]-fenol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 47,
+   "inn": null,
+   "names": [
+    "CP 47,497-C9-Homolog"
+   ],
+   "chem": "5-(1,1-dimetylononylo)-2-[(1RS,3SR)-3-hydroksycykloheksylo]-fenol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 48,
+   "inn": "CYKLOPROPYLOFENTANYL",
+   "names": [],
+   "chem": "N-fenylo-N-[1-(2-fenyloetylo)piperydyn-4-ylo]cyklopropylokarboksyamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 49,
+   "inn": "DEKSTROMORAMID",
+   "names": [
+    "Palfium"
+   ],
+   "chem": "(+)-4-[3,3-difenylo-2-metylo-4-okso-4-(1-pirolidynylo)-butylo]-morfolina, czyli (+)-1-(2,2-difenylo-3-metylo-4-morfolinobutyrylo)pirolidyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 50,
+   "inn": "DEZOMORFINA",
+   "names": [],
+   "chem": "dihydrodeoksymorfina, czyli 4,5-epoksy-3-hydroksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 51,
+   "inn": "DIAMPROMID",
+   "names": [],
+   "chem": "N-[2-N-metylo-(N-fenetyloamino)-propylo]propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 52,
+   "inn": "DIETYLOTIAMBUTEN",
+   "names": [],
+   "chem": "3-dietyloamino-1,1-bis(2'-tienylo)but-1-en"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 53,
+   "inn": "DIFENOKSYLAT",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "1-(3-cyjano-3,3-difenylopropylo)-4-fenylo-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 54,
+   "inn": "DIFENOKSYNA",
+   "names": [
+    "kwas"
+   ],
+   "chem": "1-(3-cyjano-3,3-difenylopropylo)-4-fenylo-4-piperydynokarboksylowy"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 55,
+   "inn": "DIHYDROETORFINA",
+   "names": [],
+   "chem": "7,8-dihydro-7-α-[1-(R)-hydroksy-1-metylobutylo]-6,14-endo-etanotetrahydrooripawina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 56,
+   "inn": "DIHYDROMORFINA",
+   "names": [],
+   "chem": "4,5α-epoksy-17-metylomorfinan-3,6α-diol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 57,
+   "inn": "DIMEFEPTANOL",
+   "names": [],
+   "chem": "6-dimetyloamino-4,4-difenylo-3-heptanol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 58,
+   "inn": "DIMENOKSADOL",
+   "names": [
+    "ester 2-dimetyloaminoetylowy kwasu"
+   ],
+   "chem": "1-etoksy-1,1-difenylooctowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 59,
+   "inn": "DIMETOKAINA",
+   "names": [
+    "Larokaina"
+   ],
+   "chem": "4-aminobenzoesan-3-(dietyloamino)-2,2-dimetylopropylu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 60,
+   "inn": "DIMETYLOTIAMBUTEN",
+   "names": [],
+   "chem": "3-dimetyloamino-1,1-bis(2'-tienylo)but-1-en"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 61,
+   "inn": "DIPIPANON",
+   "names": [],
+   "chem": "4,4-difenylo-6-piperydyno-3-heptanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 62,
+   "inn": "DROTEBANOL",
+   "names": [],
+   "chem": "3,4-dimetoksy-17-metylomorfinan-6β,14-diol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 63,
+   "inn": "EAM-2201",
+   "names": [
+    "5-fluoro-JWH-210 4-etylo-AM-2201"
+   ],
+   "chem": "4-etylonaftalen-1-ylo-[1-(5- fluoropentylo)indol-3-ilo]metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 64,
+   "inn": "ECHINOPSIS PACHANOI",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 65,
+   "inn": "EKGONINA",
+   "names": [],
+   "chem": "kwas[1R-(egzo)]-3-hydroksy-8-metylo-8-azabicyklo[3.2.1]oktano-2-karboksylowy"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 66,
+   "inn": "ETOKSERYDYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "1-[2-(2-hydroksyetoksy)etylo]-4-fenylo-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 67,
+   "inn": "ETONITAZEN",
+   "names": [],
+   "chem": "1-(2-dietyloaminoetylo)-2-(p-etoksybenzylo)-5-nitrobenzimidazol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 68,
+   "inn": "ETORFINA",
+   "names": [],
+   "chem": "6,7,8,14-tetrahydro-7α-(1-hydroksy-1-metylobutylo)-6,14-endoetenooripawina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 69,
+   "inn": "ETYLOMETYLOTIAMBUTEN",
+   "names": [],
+   "chem": "3-etylometyloamino-1,1-bis(2'-tienylo)but-1-en"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 70,
+   "inn": "FENADOKSON",
+   "names": [],
+   "chem": "4,4-difenylo-6-morfolinoheptan-3-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 71,
+   "inn": "FENAMPROMID",
+   "names": [],
+   "chem": "N-(1-metylo-2-piperydynoetylo) propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 72,
+   "inn": "FENAZOCYNA",
+   "names": [],
+   "chem": "2'-hydroksy-5,9-dimetylo-2-fenetylo-6,7-benzomorfan, czyli 3-fenetylo-1,2,3,4,5,6-heksahydro-6,11-dimetylo-2,6-metano-3-benzazocyn-8-ol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 73,
+   "inn": "FENOMORFAN",
+   "names": [
+    "3-hydroksy-17-fenetylomorfinan"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 74,
+   "inn": "FENOPERYDYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "1-(3-fenylo-3-hydroksypropylo)-4-fenylo-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 75,
+   "inn": "FENTANYL",
+   "names": [],
+   "chem": "1-fenetylo-4-(N-propionyloanilino)piperydyna, czyli N-(1-fenetylo-4-piperydylo)propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 76,
+   "inn": "FLUOROTROPAKOKAINA",
+   "names": [
+    "p-FBT p-fluorobenzoiloksytropan"
+   ],
+   "chem": "4-fluorobenzoesan-8-metyl-8-azabicyklo[3.2.1]okt-3-ylu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 77,
+   "inn": "FURETYDYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "4-fenylo-1-(2-tetrahydrofurfuryloksyetylo)-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 78,
+   "inn": "HEROINA",
+   "names": [],
+   "chem": "diacetylomorfina, czyli 3,6α-diacetoksy-7,8-didehydro-4,5α-epoksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 79,
+   "inn": "HU-210",
+   "names": [],
+   "chem": "(6aR,10aR)-9-(hydroksymetylo)-6,6-dimetylo-3-(2-metylooctan-2-yl)-6a,7,10,10a-tetrahydrobenzo[c]chromen-1-ol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 80,
+   "inn": "HYDROKODON",
+   "names": [
+    "dihydrokodeinon"
+   ],
+   "chem": "4,5α-epoksy-3-metoksy-17-metylomorfinan-6-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 82,
+   "inn": "HYDROKSYPETYDYNA",
+   "names": [
+    "ester etylowy kwasu 4-m-hydroksyfenylo-1-metylo-4-piperydynokarboksylowego"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 83,
+   "inn": "HYDROMORFINOL",
+   "names": [
+    "14-hydroksy-7,8-dihydromorfina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 84,
+   "inn": "HYDROMORFON",
+   "names": [
+    "dihydromorfinon"
+   ],
+   "chem": "4,5α-epoksy-3-hydroksy-17-metylomorfinan-6-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 85,
+   "inn": "IZOMETADON",
+   "names": [],
+   "chem": "6-dimetyloamino-4,4-difenylo-5-metylo-3-heksanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 86,
+   "inn": "JWH-007",
+   "names": [],
+   "chem": "2-metylo-1-pentylo-3-(1-naftoilo)indol 1-pentylo-2-metylo-3-(1-naftoilo)indol, czyli (2-metylo-1-pentylo-1H-indol-3-ilo)-naftalen-1-ylometanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 87,
+   "inn": "JWH-015",
+   "names": [],
+   "chem": "(2-metylo-1-propylo-1H-indol-3-ilo)-1-naftylometanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 89,
+   "inn": "JWH-019",
+   "names": [],
+   "chem": "1-heksylo-3-(1-naftoilo)indol naftalen-1-ylo(1-heksyloindol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 90,
+   "inn": "JWH-073",
+   "names": [],
+   "chem": "1-butylo-3-(1-naftoilo)indol naftalen-1-ylo(1-butyloindol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 91,
+   "inn": "JWH-081",
+   "names": [],
+   "chem": "(4-metoksynaftalen-1-ylo)(1-pentyloindol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 92,
+   "inn": "JWH-098",
+   "names": [],
+   "chem": "(4-metylonaftalen-1-ylo)(2-metylo-1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 93,
+   "inn": "JWH-122",
+   "names": [],
+   "chem": "1-pentylo-3-(4-metylo-1-naftoilo)indol (4-metylonaftalen-1-ylo)(1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 94,
+   "inn": "JWH-166",
+   "names": [],
+   "chem": "(6-metoksynaftalen-1-ylo)(1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 95,
+   "inn": "JWH-200",
+   "names": [],
+   "chem": "(1-(2-morfolin-4-yloetylo)indol-3-ilo)naftalen-1-ylometanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 96,
+   "inn": "JWH-201",
+   "names": [],
+   "chem": "2-(4-metoksyfenylo)-1-(1-pentylo-1H-indol-3-ilo)etanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 97,
+   "inn": "JWH-203",
+   "names": [],
+   "chem": "2-(2-chloro-fenylo)-1-(1-pentylo-1H-indol-3-yl)-etanon 2-(2-chlorofenylo)-1-(1-pentyloindol-3-ilo)etanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 98,
+   "inn": "JWH-208",
+   "names": [],
+   "chem": "(1-propylo-1H-indol-3-ilo)(4-propylonaftalen-1-ylo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 99,
+   "inn": "JWH-210",
+   "names": [],
+   "chem": "(4-etylonaftalen-1-ylo)(1-pentyloindol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 100,
+   "inn": "JWH-250",
+   "names": [
+    "1-pentylo-"
+   ],
+   "chem": "3-(2-metoksyfenyloacety- lo)indol 2-(2-metoksyfenylo)-1-(1-pentyloindol-3-ilo)etanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 101,
+   "inn": "JWH-251",
+   "names": [],
+   "chem": "2-(2-metylofenylo)-1-(1-pentylo-1H-indol-3-ilo)etanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 102,
+   "inn": "JWH-302",
+   "names": [],
+   "chem": "2-(3-metoksyfenylo)-1-(1-pentylo-1H-indol-3-ilo)etanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 103,
+   "inn": "JWH-307",
+   "names": [],
+   "chem": "[5-(2-fluorofenylo)-1-pentylo-1H-pirol-3-ilo]naftalen-1-ylometanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 104,
+   "inn": "JWH-368",
+   "names": [],
+   "chem": "[5-(3-fluorofenylo)-1-pentylo-1H-pirol-3-ilo]-1-naftalenylometanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 105,
+   "inn": "JWH-398",
+   "names": [],
+   "chem": "1-pentylo-3-(4-chloro-1-naftoilo)indol (4-chloronaftalen-1-ylo)(1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 107,
+   "inn": "KARFENTANYL",
+   "names": [
+    "4-karbometoksyfentanyl"
+   ],
+   "chem": "1-(2-fenyloetylo)-4-(N-fenylo-N-propionyloamino)-piperydyno-4-karboksylan metylu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 108,
+   "inn": "KETOBEMIDON",
+   "names": [],
+   "chem": "Cliradon 4-(m-hydroksyfenylo)-1-metylo-4-propionylopiperydyna, czyli 1-[4-(3-hydroksyfenylo)-1-metylo-4-piperydylo]propan-1-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 109,
+   "inn": "KLONITAZEN",
+   "names": [],
+   "chem": "2-(p-chlorobenzylo)-1-(2-dietyloaminoetylo)-5-nitrobenzimidazol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 110,
+   "inn": "KODOKSYM",
+   "names": [],
+   "chem": "O-(karboksymetylo)oksymdihydrokodeinonu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 111,
+   "inn": "KOKA LIŚCIE",
+   "names": [],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 112,
+   "inn": "KOKAINA",
+   "names": [
+    "ester"
+   ],
+   "chem": "metylowy benzoiloekgoniny, czyli ester metylowy kwasu [1R-(egzo, egzo)]-3-benzoiloksy-8-metylo-8-azabicyklo[3.2.1]oktano-2-karboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 113,
+   "inn": "KONOPI ZIELE",
+   "names": [
+    "innych niż włókniste oraz wyciągi",
+    "nalewki farmaceutyczne",
+    "a także wszystkie inne wyciągi z konopi innych niż włókniste"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 114,
+   "inn": "LEONOTIS LEONURUS",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 115,
+   "inn": "LEWOMETORFAN",
+   "names": [],
+   "chem": "(-)-3-metoksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 116,
+   "inn": "LEWOMORAMID",
+   "names": [],
+   "chem": "(-)-4-[2-metylo-4-okso-3,3-difenylo-4-(1-pirolidynylo)butylo]morfolina, czyli (-)-1-(2,2-difenylo-3-metylo-4-morfolinobutyrylo)pirolidyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 117,
+   "inn": "LEWORFANOL",
+   "names": [],
+   "chem": "(-)-3-hydroksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 118,
+   "inn": "LEWOTENACYLOMORFAN",
+   "names": [],
+   "chem": "(-)-3-hydroksy-17-fenacylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 119,
+   "inn": "MAKOWEJ SŁOMY KONCENTRATY",
+   "names": [
+    "– produkty powstające w procesie otrzymywania alkaloidów ze słomy makowej",
+    "jeżeli produkty te są wprowadzone do obrotu"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 120,
+   "inn": "MAKOWEJ SŁOMY WYCIĄGI",
+   "names": [
+    "– inne niż koncentraty produkty otrzymywane ze słomy makowej przy jej ekstrakcji wodą lub jakimkolwiek innym rozpuszczalnikiem",
+    "a także inne produkty otrzymywane przez przerób mleczka makowego"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 121,
+   "inn": "MAM-2201",
+   "names": [],
+   "chem": "[1-(5-fluoropentylo)-1H-indol-3-ilo](4-metylo-1-naftylo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 122,
+   "inn": "METADON",
+   "names": [],
+   "chem": "6-dimetyloamino-4,4-difenylo-3-heptanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 123,
+   "inn": "METADONU PÓŁPRODUKT",
+   "names": [],
+   "chem": "4-cyjano-2-dimetyloamino-4,4-difenylobutan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 124,
+   "inn": "METAZOCYNA",
+   "names": [],
+   "chem": "2'-hydroksy-2,5,9-trimetylo-6,7-benzomorfan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 125,
+   "inn": "METOPON",
+   "names": [
+    "5-metylodihydromorfinon"
+   ],
+   "chem": "4,5-epoksy-3-hydroksy-5,17-dimetylomorfinan-6-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 126,
+   "inn": "METYLODEZORFINA",
+   "names": [],
+   "chem": "6-metylo-Δ6-deoksymorfina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 127,
+   "inn": "METYLODIHYDROMORFINA",
+   "names": [
+    "6-metylodihydromorfina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 128,
+   "inn": null,
+   "names": [
+    "3-Metylofentanyl"
+   ],
+   "chem": "N-(1-fenetylo-3-metylo-4-piperydylo)propionanilid (forma cis- i forma trans-)"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 129,
+   "inn": null,
+   "names": [
+    "3-Metylotiofentanyl"
+   ],
+   "chem": "N-[3-metylo-1-[2-(2-tienylo)etylo]-4-piperydylo]propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 130,
+   "inn": "MIMOSA TENUIFLORA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty MIMOSA HOSTILIS"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 131,
+   "inn": "MIROFINA",
+   "names": [],
+   "chem": "mirystylobenzylomorfina, czyli 3-benzyloksy-7,8-didehydro-4,5α-epoksy-6α-mirystoiloksy-17-metylomorfinan tetradekanianu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 132,
+   "inn": "MITRAGYNA SPECIOSA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 133,
+   "inn": "MITRAGYNINA",
+   "names": [
+    "ester"
+   ],
+   "chem": "metylowy kwasu (E)-2-[(2S,3S)-3-etylo-8-metoksy-1,2,3,4,6,7,12,12b-oktahydroindolo[3,2-h]chinolizyn-2-ylo]-3-metoksyprop-2-enowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 134,
+   "inn": "MORAMIDU PÓŁPRODUKT",
+   "names": [
+    "kwas"
+   ],
+   "chem": "1,1-difenylo-2-metylo-3-morfolinomasłowy"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 135,
+   "inn": "MORFERYDYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "4-fenylo-1-(2-morfolinoetylo)-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 136,
+   "inn": "MORFINA",
+   "names": [],
+   "chem": "7,8-didehydro-4,5α-epoksy-17-metylomorfinan-3,6α-diol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 137,
+   "inn": "MORFINY METYLOBROMEK",
+   "names": [
+    "oraz inne pochodne morfiny zawierające azot czwartorzędowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 138,
+   "inn": "MORFINY N-TLENEK",
+   "names": [],
+   "chem": "N-tlenek-7,8-didehydro-4,5α-epoksy-17-metylomorfinan-3,6α-diolu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 139,
+   "inn": "MPPP",
+   "names": [],
+   "chem": "propionian 4-fenylo-1-metylo-4-piperydynolu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 140,
+   "inn": "MT-45",
+   "names": [],
+   "chem": "(1-cykloheksylo-4-(1,2-difenyloetylo)piperazyna)"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 141,
+   "inn": "NALBUFINA",
+   "names": [],
+   "chem": "3-(cyklobutylometylo)-1,2,4,5,6,7,7-α,13-oktahydro-4,12-metanobenzofuro[3,2-e]-izochinolino-4-α,7,9-triol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 142,
+   "inn": "NIKOMORFINA",
+   "names": [],
+   "chem": "3,6-dinikotynoilomorfina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 143,
+   "inn": "NORACYMETADOL",
+   "names": [],
+   "chem": "α-(+)-3-acetoksy-4,4-difenylo-6-metyloaminoheptan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 144,
+   "inn": "NORLEWORFANOL",
+   "names": [],
+   "chem": "(-)-3-hydroksymorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 145,
+   "inn": "NORMETADON",
+   "names": [],
+   "chem": "6-dimetyloamino-4,4-difenylo-3-heksanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 146,
+   "inn": "NORMORFINA",
+   "names": [],
+   "chem": "demetylomorfina, czyli 7,8-didehydro-4,5α-epoksymorfinan-3,6α-diol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 147,
+   "inn": "NORPIPANON",
+   "names": [],
+   "chem": "4,4-difenylo-6-piperydyno-3-heksanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 148,
+   "inn": "NYMPHAEA CAERULEA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 149,
+   "inn": "OPIUM",
+   "names": [
+    "I NALEWKA Z OPIUM"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 150,
+   "inn": "OKSYKODON",
+   "names": [
+    "Eukodal 14-hydroksydihydrokodeinon"
+   ],
+   "chem": "4,5α-epoksy-14-hydroksy-3-metoksy-17-metylomorfinan-6-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 151,
+   "inn": "OKSYMORFON",
+   "names": [
+    "14-hydroksydihydromorfinon"
+   ],
+   "chem": "4,5α-epoksy-3,14-dihydroksy-17-metylomorfinan-6-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 152,
+   "inn": "ORIPAWINA",
+   "names": [],
+   "chem": "6,7,8,14-tetradehydro-4,5α-epoksy-6-metoksy-17-metylomorfinan-3-ol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 153,
+   "inn": "PEGANUM HARMALA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 154,
+   "inn": null,
+   "names": [
+    "Para-fluorofentanyl"
+   ],
+   "chem": "4'-fluoro-N-(1-fenetylo-4-piperydylo)propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 155,
+   "inn": "PEPAP",
+   "names": [],
+   "chem": "octan 1-fenetylo-4-fenylo-4-piperydynolu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 156,
+   "inn": "PETYDYNA",
+   "names": [],
+   "chem": "Dolargan ester etylowy kwasu 4-fenylo-1-metylo-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 157,
+   "inn": "PETYDYNY PÓŁPRODUKT",
+   "names": [
+    "A 4-cyjano-4-fenylo-1-metylopiperydyna"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 158,
+   "inn": "PETYDYNY PÓŁPRODUKT",
+   "names": [
+    "B ester etylowy kwasu 4-fenylo-4-piperydynokarboksylowego"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 159,
+   "inn": "PETYDYNY PÓŁPRODUKT",
+   "names": [
+    "C kwas 4-fenylo-1-metylo-4-piperydynokarboksylowy"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 160,
+   "inn": "PIMINODYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "4-fenylo-1-(3-fenyloaminopropylo)-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 161,
+   "inn": "PIRYTRAMID",
+   "names": [
+    "amid kwasu"
+   ],
+   "chem": "1-(3-cyjano-3,3-difenylopropylo)-4-(1-piperydyno)-4-piperydynokarboksylowego, czyli amid kwasu 1'-(3-cyjano-3,3-difenylopropylo)-(1,4'-bipiperydyno)-4'-karboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 162,
+   "inn": "PROHEPTAZYNA",
+   "names": [],
+   "chem": "4-fenylo-1,3-dimetylo-4-propionyloksyazacykloheptan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 163,
+   "inn": "PROPERYDYNA",
+   "names": [
+    "ester"
+   ],
+   "chem": "izopropylowy kwasu 4-fenylo-1-metylo-4-piperydynokarboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 164,
+   "inn": "PSYCHOTRIA VIRIDIS",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty Chacruna"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 165,
+   "inn": "QUCHIC BB-22",
+   "names": [
+    "ester chinolin-8-ylowy kwasu"
+   ],
+   "chem": "1-(cykloheksylometylo)-1H-indol-3-karboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 166,
+   "inn": "QUPIC PB-22",
+   "names": [
+    "ester chinolin-8-ylowy kwasu 1-pentylo-1H-indol-3-karboksylowego"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 167,
+   "inn": "RACEMETORFAN",
+   "names": [],
+   "chem": "(±)-3-metoksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 168,
+   "inn": "RACEMORAMID",
+   "names": [],
+   "chem": "(±)-4-[3,3-difenylo-2-metylo-4-okso-4-(1-pirolidynylo)butylo]morfolina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 169,
+   "inn": "RACEMORFAN",
+   "names": [],
+   "chem": "(±)-3-hydroksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 170,
+   "inn": "RCS-2",
+   "names": [
+    "oRCS-4",
+    "orto-izomer RCS-4"
+   ],
+   "chem": "(2-metoksyfenylo)(1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 171,
+   "inn": "RCS-4 BTM-4 SR-19 ERIC-4",
+   "names": [],
+   "chem": "(4-metoksyfenylo)(1-pentylo-1H-indol-3-ilo)metanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 172,
+   "inn": "REMIFENTANYL",
+   "names": [
+    "ester"
+   ],
+   "chem": "metylowy kwasu 1-(2-metoksykarbonyloetylo)-4-(fenylopropionyloamino)-piperydyno-4-karboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 173,
+   "inn": "RIVEA CORYMBOSA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 174,
+   "inn": "SALVIA DIVINORUM",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 175,
+   "inn": "STS-135",
+   "names": [],
+   "chem": "N-(1-adamantylo)-1-(5-fluoropentylo)-1H-indol-3- karboksyamidu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 176,
+   "inn": "SUFENTANIL",
+   "names": [],
+   "chem": "N-[4-(metoksymetylo)-1-[2-(2-tienylo)etylo]-4-piperydylo]propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 177,
+   "inn": null,
+   "names": [
+    "Syntekaina"
+   ],
+   "chem": "l-(tiofen-2-ylo)-2-metyloaminopropan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 178,
+   "inn": "TABERNANTHE IBOGA",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 179,
+   "inn": "TEBAINA",
+   "names": [],
+   "chem": "6,7,8,14-tetradehydro-4,5α-epoksy-3,6-dimetoksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 180,
+   "inn": "TEBAKON",
+   "names": [],
+   "chem": "acetylodihydrokodeinon, czyli 6-acetoksy-6,7-didehydro-4,5α-epoksy-3-metoksy-17-metylomorfinan"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 181,
+   "inn": null,
+   "names": [
+    "Tiofentanyl"
+   ],
+   "chem": "N-{1-[2-(2-tienylo)etylo]-4-piperydylo}propionanilid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 182,
+   "inn": "THJ-018",
+   "names": [],
+   "chem": "1-naftalenylo(1-pentylo-1H-indazol-3-ylo)metanolu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 183,
+   "inn": "TRICHOCEREUS PERUVIANUS",
+   "names": [
+    "– rośliny żywe lub susz",
+    "nasiona",
+    "wyciągi oraz ekstrakty"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 184,
+   "inn": "TRIMEPERYDYNA",
+   "names": [],
+   "chem": "4-fenylo-1,2,5-trimetylo-4-propionyloksypiperydyna"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 185,
+   "inn": "TYLIDYNA",
+   "names": [
+    "ester etylowy kwasu"
+   ],
+   "chem": "(+)-trans-2-(dimetyloamino)-1-fenylo-3-cyklohekseno-1-karboksylowego"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 186,
+   "inn": "U-47700",
+   "names": [],
+   "chem": "3,4-dichloro-N-(2-(dimetyloamino)cykloheksylo)-N-metylobenzamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 188,
+   "inn": "ŻYWICA KONOPI",
+   "names": [],
+   "chem": ""
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 189,
+   "inn": null,
+   "names": [
+    "4F-iBF 4-fluoro-izobutyryfentanyl"
+   ],
+   "chem": "N-(4-fluorofenylo)-N-(1-fenyloetylopiperydyn-4-ylo)izobutyroamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 190,
+   "inn": null,
+   "names": [
+    "4CI-iBF 4-chloro-izobutyrylfentanyl"
+   ],
+   "chem": "N-(4-chlorofenylo)-N-(1-fenyloetylopiperydyn-4-ylo)izobutyroamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 192,
+   "inn": "FU-F",
+   "names": [
+    "2-furanylfentanyl"
+   ],
+   "chem": "N-fenylo-N-[1-(2-fenyloetylo)piperydyn-4-ylo]-furano-2-karboksyamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 196,
+   "inn": "THF-F",
+   "names": [
+    "tetrahydrofuranylfentanyl"
+   ],
+   "chem": "N-fenylo-N-[1-(2-fenyloetylo)piperydyn-4-ylo]oksolano-2-karboksyamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 197,
+   "inn": "OKFENTANYL",
+   "names": [],
+   "chem": "N-(2-fluorofenylo)-2-metoksy-N-[1-(2-fenyloetylo)piperydyn-4-ylo]acetamid)"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 198,
+   "inn": "ACETYLOFENTANYL",
+   "names": [],
+   "chem": "N-[1-(2-fenyletylo)-4-piperidylo]-N-fenyloacetamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 199,
+   "inn": "METOKSYACETYLOFENTANYL",
+   "names": [],
+   "chem": "2-metoksy-N-fenylo-N-[1-(2-fenyloetylo)-4-piperydynylo]acetamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 201,
+   "inn": "BUTANIAN DIOKSAFETYLU",
+   "names": [],
+   "chem": "4-morfolin-4-ylo-2,2-difenylobutanian etylu"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 202,
+   "inn": null,
+   "names": [
+    "Ortofluorofentanyl"
+   ],
+   "chem": "N-(2-fluorofenylo)-N-[1-(2-fenyloetylo)-4-piperydynylo]-propanamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 203,
+   "inn": "KROTONYLOFENTANYL",
+   "names": [],
+   "chem": "(2E)-N-fenylo-N-[1-(2-fenyloetylo)-4-piperydynylo]-2-butenamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 204,
+   "inn": "WALERYLOFENTANYL NIH",
+   "names": [
+    "10488"
+   ],
+   "chem": "N-fenylo-N-[1-(2-fenyloetylo)-4-piperydynylo)] pentanamid"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 205,
+   "inn": "IZOTONITAZEN",
+   "names": [],
+   "chem": "N,N-dietylo-2-[[4-(1-metyloetoksy)fenylo]metylo]-5-nitro-1H- benzimidazolo-1-etanoamina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 206,
+   "inn": "METONITAZEN",
+   "names": [],
+   "chem": "N,N-dietylo-2-[2-(4-metoksybenzylo)-5-nitro-1H-benzo[d]imidazol-1-ilo]etano-1-amina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 207,
+   "inn": "BRORFINA",
+   "names": [],
+   "chem": "1-{1-[1-(4-bromofenylo)etylo]piperydyn-4-ylo}-1,3-dihydro-2H-benzimidazol-2-on"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 208,
+   "inn": "ETAZEN",
+   "names": [],
+   "chem": "2-[(4-etoksyfenylo)metylo]-N,N-dietylo-1H-benzimidazolo-1-etanoamina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 209,
+   "inn": "2-METYLO-AP-237 2-MAP",
+   "names": [],
+   "chem": "1-[2-metylo-4-(3-fenylo-2-propen-1-ylo)-1-piperazynylo]-1-butanon"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 210,
+   "inn": "ETONITAZEPINA",
+   "names": [],
+   "chem": "2-[(4-etoksyfenylo)metylo]-5-nitro-1-(2-pirolidyn-1-yloetylo)-1H-benzimidazol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 211,
+   "inn": "BUTONITAZEN",
+   "names": [],
+   "chem": "N,N-dietylo-2-[(4-butoksyfenylo)metylo]-5-nitro-1H-benzimidazolo-1-etanoamina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 212,
+   "inn": "PROTONITAZEN",
+   "names": [],
+   "chem": "N,N-dietylo-5-nitro-2-[(4-propoksyfenylo)metylo]-1H-benzimidazolo-1-etanoamina"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 213,
+   "inn": "PROTONITAZEPINA",
+   "names": [
+    "N-pirolidynoprotonitazen"
+   ],
+   "chem": "5-nitro-2-[(4-propoksyfenylo)metylo]-1-(2-pirolidyn-1-yloetylo)-1H-benzimidazol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 214,
+   "inn": "METONITAZEPINA",
+   "names": [
+    "N-pirolidynometonitazen"
+   ],
+   "chem": "2-[(4-metoksyfenylo)metylo]-5-nitro-1-(2-pirolidyn-1-yloetylo)-1H-benzimidazol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 215,
+   "inn": "ETONITAZEPIPEN",
+   "names": [
+    "N-piperydynoetonitazen"
+   ],
+   "chem": "2-[(4-etoksyfenylo)metylo]-5-nitro-1-(2-piperydyn-1-yloetylo)-1H-benzimidazol"
+  },
+  {
+   "group": "I-N",
+   "kind": "narcotic",
+   "lp": 216,
+   "inn": "N-DESETYLOIZOTONITAZEN",
+   "names": [
+    "Norizotonitazen"
+   ],
+   "chem": "N-etylo-2-[[4-(1-metyloetoksy)fenylo]metylo]-5- nitro-1H-benzimidazolo-1-etanoamina"
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 1,
+   "inn": "ACETYLODIHYDROKODEINA",
+   "names": [],
+   "chem": "6-acetylo-7,8-dihydrokodeina"
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 2,
+   "inn": "KODEINA",
+   "names": [
+    "3-O-metylomorfina"
+   ],
+   "chem": "7,8-didehydro-4,5-epoksy-3-metoksy-17-metylomorfinan-6-ol"
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 3,
+   "inn": "DEKSTROPROPOKSYFEN",
+   "names": [],
+   "chem": "(+)-1,2-difenylo-4-dimetyloamino-3-metylo-2-propionyloksybutan, czyli propionian (2S, 3R)-(+)-1,2-difenylo-4-dimetyloamino-3-metylo-2-butanolu"
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 4,
+   "inn": "DIHYDROKODEINA",
+   "names": [],
+   "chem": "7,8-dihydrokodeina"
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 5,
+   "inn": "ETYLOMORFINA",
+   "names": [
+    "Dionina 3-O-etylomorfina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 6,
+   "inn": "FOLKODYNA",
+   "names": [],
+   "chem": "morfolinyloetylomorfina, czyli 7,8-didehydro-4,5-epoksy-17-metylo-3-(2-morfolinoetoksy)morfinan-6-ol"
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 7,
+   "inn": "NIKODYKODYNA",
+   "names": [
+    "6-nikotynoilo-7,8-dihydrokodeina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 8,
+   "inn": "NIKOKODYNA",
+   "names": [
+    "6-nikotynoilokodeina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 9,
+   "inn": "NORKODEINA",
+   "names": [
+    "N-demetylokodeina"
+   ],
+   "chem": ""
+  },
+  {
+   "group": "II-N",
+   "kind": "narcotic",
+   "lp": 10,
+   "inn": "PROPIRAM",
+   "names": [],
+   "chem": "N-(1-metylo-2-piperydynoetylo)-N-(2-pirydylo)propionamid"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 1,
+   "inn": "ACETORFINA",
+   "names": [],
+   "chem": "3-O-acetylo-6,7,8, 14-tetrahydro-7-(1-hydroksy-1-metylobutylo)-6,14-endo-etenooripawina"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 4,
+   "inn": null,
+   "names": [
+    "3-Metylotiofentanyl"
+   ],
+   "chem": "N-[3-metylo-1-[2-(2-tienylo)etylo]-4-piperydylo]propionanilid"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 5,
+   "inn": null,
+   "names": [
+    "-Hydroksyfentanyl"
+   ],
+   "chem": "N-[1-(-hydroksyfenetylo)-4-piperydylo]propionanilid"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 7,
+   "inn": "DEZOMORFINA",
+   "names": [],
+   "chem": "dihydrodeoksymorfina, czyli 4,5-epoksy-3-hydroksy-17-metylomorfinan"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 8,
+   "inn": "ETORFINA",
+   "names": [],
+   "chem": "6,7,8,14-tetrahydro-7-(1-hydroksy-1-metylobutylo)-6,14-endo-etenooripawina"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 9,
+   "inn": "HEROINA",
+   "names": [],
+   "chem": "diacetylomorfina, czyli 3,6-diacetoksy-7,8-didehydro-4,5-epoksy-17-metylomorfinan"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 10,
+   "inn": "KETOBEMIDON",
+   "names": [],
+   "chem": "Cliradon 4-m-hydroksyfenylo-1-metylo-4-propionylopiperydyna"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 12,
+   "inn": null,
+   "names": [
+    "3-Metylofentanyl"
+   ],
+   "chem": "N-(1-fenetylo-3-metylo-4-piperydylo)propionanilid (forma cis- i forma trans-)"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 13,
+   "inn": "MPPP",
+   "names": [],
+   "chem": "propionian 4-fenylo-1-metylo-4-piperydynolu"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 14,
+   "inn": null,
+   "names": [
+    "Para-fluorofentanyl"
+   ],
+   "chem": "4’-fluoro-N-(1-fenetylo-4-piperydylo)propionanilid"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 15,
+   "inn": "PEPAP",
+   "names": [],
+   "chem": "octan 1-fenetylo-4-fenylo-4-piperydynolu"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 16,
+   "inn": null,
+   "names": [
+    "Tiofentanyl"
+   ],
+   "chem": "N-[1-[2-(2-tienylo)etylo]-4-piperydylo]propionanilid"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 18,
+   "inn": "KARFENTANYL",
+   "names": [
+    "4- karbometoksyfenta- nyl"
+   ],
+   "chem": "1-(2-fenyloetylo)-4-(N-propanoiloamino)piperydyno-4-karboksylan metylu"
+  },
+  {
+   "group": "IV-N",
+   "kind": "narcotic",
+   "lp": 19,
+   "inn": "ACETYLOFENTANYL",
+   "names": [],
+   "chem": "N-[1-(2-fenyletylo)-4-piperidylo]-N-fenyloacetamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 1,
+   "inn": "4-CEC",
+   "names": [
+    "4-chloroetkatynon"
+   ],
+   "chem": "1-(4-chlorofenylo)-2-(etyloamino)propan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 2,
+   "inn": null,
+   "names": [
+    "5-Cl-UR-144"
+   ],
+   "chem": "[1-(5-chloropentylo)-1H-indol-3-ilo](2,2,3,3-tetrametylocyklopropylo)metanon"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 3,
+   "inn": "2-CMC",
+   "names": [
+    "2-chlorometkatynon"
+   ],
+   "chem": "1-(2-chlorofenylo)-2-(metyloamino)propan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 4,
+   "inn": "4-EEC",
+   "names": [
+    "4-etyloetkatynon"
+   ],
+   "chem": "2-(etyloamino)-1-(4-etylofenylo)propan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 5,
+   "inn": "5F-AB-PINACA",
+   "names": [],
+   "chem": "N-(1-amino-3-metylo-1-oksobutan-2-ylo)-1-(5-fluoropentylo)-1H-indazolo-3-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 7,
+   "inn": null,
+   "names": [
+    "3-Me-MAPB"
+   ],
+   "chem": "2-(metyloamino)-1-(3-metylofenylo)butan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 9,
+   "inn": "NM-2201",
+   "names": [],
+   "chem": "naftalen-1-ylo-1-(5-fluoropentylo)-1H-indolo-3-karboksylan"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 10,
+   "inn": "PV8",
+   "names": [
+    "alfa-PEP",
+    "alfa-PHPP"
+   ],
+   "chem": "1-fenylo-2-(pirolidyn-1-ylo)heptan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 11,
+   "inn": "THJ-2201",
+   "names": [],
+   "chem": "1-[(5-fluoropentylo)-1H-indazol-3-ylo]-1-naftylometanon"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 12,
+   "inn": null,
+   "names": [
+    "alfa-PVT α-pirolidynopentiotiofenon"
+   ],
+   "chem": "α-pirolidynowalerotiofenon 2-(pirolidyn-1-ylo)-1-(tiofen-2-ylo)pentan-1-on Załącznik nr 3"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 14,
+   "inn": "5-DBFPV",
+   "names": [
+    "3-deoxy-3,4-MDPV"
+   ],
+   "chem": "1-(2,3-dihydro-1-benzofuran-5-ylo)-2-(pirolidyn-1-ylo)pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 15,
+   "inn": null,
+   "names": [
+    "4-Cl-α-PVP"
+   ],
+   "chem": "1-(4-chlorofenylo)-2-(pirolidyn-1-ylo)pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 16,
+   "inn": "NEMNP",
+   "names": [
+    "4-metylo-N-etylonorpentedron",
+    "4-MEAP",
+    "4-metyl-alfa-etylaminopentiofenon"
+   ],
+   "chem": "2-(etyloamino)-1-(4-metylofenylo)pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 17,
+   "inn": "5F-AMBICA",
+   "names": [],
+   "chem": "N-(1-amino-3-metylo-1-oksobutan-2-ylo)-1-(5-fluoropentylo)-1H-indol-3-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 18,
+   "inn": "TH-PVP",
+   "names": [],
+   "chem": "2-(pirolidyn-1-ylo)-1-(5,6,7,8-tetrahydronaftalen-2-ylo)pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 19,
+   "inn": null,
+   "names": [
+    "N-propylopentedron"
+   ],
+   "chem": "1-fenylo-2-(propyloamino)pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 20,
+   "inn": null,
+   "names": [
+    "N-izopropylopentedron"
+   ],
+   "chem": "1-fenylo-2-[(propan-2-ylo)amino]pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 22,
+   "inn": "3-CEC",
+   "names": [
+    "3-chloroetkatynon"
+   ],
+   "chem": "1-(3-chlorofenylo)-2-(etyloamino)propan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 23,
+   "inn": "AMB-CHMICA MMB-CHMICA",
+   "names": [],
+   "chem": "2-{[1-(cykloheksylometylo)indolo-3-karbonylo]amino}-3-metylobutanian metylu"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 24,
+   "inn": "MDPHP",
+   "names": [],
+   "chem": "1-(1,3-benzodioksol-5-ylo)-2-(1-pirolidyn-1-ylo)heksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 25,
+   "inn": "4-FLUOROPENTEDRON 4-FPD",
+   "names": [],
+   "chem": "1-(4-fluorofenylo)-2-(metyloamino)pentan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 26,
+   "inn": "MPHP",
+   "names": [],
+   "chem": "4-metylo-α-pirolidynoheksofenon 1-(4-metylofenylo)-2-(pirolidyn-1-ylo)heksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 28,
+   "inn": "BENZYLOFENTANYL",
+   "names": [],
+   "chem": "N-(1-benzylopiperidyn-4-ylo)-N-fenylopropanamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 29,
+   "inn": "3-FLUOROFENMETRAZYNA 3-FPM",
+   "names": [
+    "3F-fenmetrazyna",
+    "PAL-593",
+    "3-FPH",
+    "3-FMP"
+   ],
+   "chem": "2-(3-fluorofenylo)-3-metylomorfolina"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 33,
+   "inn": "3-HYDROKSYFENAZEPAM",
+   "names": [
+    "3-hydroxy BD 98 7-bromo-5-"
+   ],
+   "chem": "(2-chlorofenylo) -3-hydroksy-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 34,
+   "inn": null,
+   "names": [
+    "4-HO-MiPT 4-hydroksy-N-metylo-N-izopropylotryptamina"
+   ],
+   "chem": "3-{2-[metylo(propan-2-ylo)amino]etylo}-1H-indol-4-ol"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 35,
+   "inn": "ALD-52",
+   "names": [
+    "N-acetylo-LSD",
+    "ALD 1-Acetylo-N"
+   ],
+   "chem": "N-dietylo-6-metylo-9,10-didehydroergolina-8β-karboksyamid, (6aR, 9R) -4-acetylo-N, N-dietylo-7-metylo-4,6,6a,7,8,9-heksahydroindolo [4,3-fg] chinolino-9-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 36,
+   "inn": "ETH-LAD",
+   "names": [
+    "N-etylnor LSD"
+   ],
+   "chem": "Dietyloamid kwasu 6-etylo-6-norlizergowego (6aR,9R)-N,N-dietylo-7-etylo-4,6,6a,7,8,9-heksahydroindolo-[4,3-fg]chinolino-9-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 37,
+   "inn": null,
+   "names": [
+    "pF-4-METYLOAMINOREKS 4-Fluoro-4-metyloaminoreks para- fluoro-4-metyloaminoreks"
+   ],
+   "chem": "5-(4-fluorofenylo)-4-metylo-4,5-dihydro-1,3-oxazol-2-amina"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 38,
+   "inn": "FLUNITRAZOLAM",
+   "names": [],
+   "chem": "6-(2-fluorofenylo)-1-metylo-8-nitro-4H-[f][1,2,4]triazolo[4,3-a][1,4]ben- zodiazepam"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 39,
+   "inn": "FLUBROMAZEPAM",
+   "names": [],
+   "chem": "7-bromo-5-(2-fluorofenylo)-1,3-dihydro-2H-1,4-benzodiazepin-2-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 40,
+   "inn": "4-HO-DET",
+   "names": [
+    "4-hydroksy-N,N-"
+   ],
+   "chem": "dietylotryptamina 3-[2-(dietyloamino)etylo]-1H-indol-4-ol"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 41,
+   "inn": "DPT",
+   "names": [],
+   "chem": "N,N-dipropylotryptamina 3-[2-(dipropyloamino)etylo]-1H-indol"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 42,
+   "inn": "DCK",
+   "names": [],
+   "chem": "deschloroketamina 2-fenylo-2-(metyloamino)-cykloheksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 43,
+   "inn": "AL-LAD",
+   "names": [],
+   "chem": "6-allilo-N,N-dietylo-9,10 -didehydroergo- lino-8-karboksyamid, 6-allil-6-nor-LSD (6aR,9R)-N,N-dietylo-7-prop-2-enylo-6,6a,8,9-tetrahydro-4H-indolo-[4,3 -fg]chino- lino-9-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 44,
+   "inn": "1P-LSD",
+   "names": [],
+   "chem": "N,N-dietylo-6-metylo-1- propionylo-9,10-di- dehydroergolino-8- karboksyamid, dietyloamid kwasu 1-propionylolizergowego (6aR,9R)-N,N-dietylo-7-metylo-4-propanoilo-6,6a,8,9-tetrahydroindolo-[ 4,3-fg]chino- lino-9-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 46,
+   "inn": null,
+   "names": [
+    "4-AcO-DET 4-acetoksy-N,N-"
+   ],
+   "chem": "dietylotryptamina, 4-acetoksy-DET, etacetyna, etylacybina octan 3-[2-(dietyloamino)etylo]-1H-indol-4-ylu"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 47,
+   "inn": null,
+   "names": [
+    "4-AcO-MiPT"
+   ],
+   "chem": "octan 3-{2-[metylo(propan-2-ylo)amino]etylo}-1H-indol-4-ylu"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 48,
+   "inn": null,
+   "names": [
+    "2-Oxo-PCE"
+   ],
+   "chem": "2-(etyloamino)-2-fenylocykloheksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 49,
+   "inn": "3,4-CFP",
+   "names": [
+    "kleferein"
+   ],
+   "chem": "1-(3-chloro-4-fluorofenylo)piperazyna"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 52,
+   "inn": "NSI-189",
+   "names": [],
+   "chem": "(4-benzylopiperyzyn-1-ylo)-(2-(3-metylobutyloamino)pirydyn-3-ylo)me- tanon"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 53,
+   "inn": "3-HO-PCP",
+   "names": [
+    "3-hydroksyfencyklidyna"
+   ],
+   "chem": "3-[1-(piperydyn-1-ylo)cykloheksylo]fenol"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 54,
+   "inn": null,
+   "names": [
+    "1cP-LSD"
+   ],
+   "chem": "dietyloamid kwasu 1-cyklopropionylo-D-lizergowego (6R,9R)-4-cyklopropionylo-N,N-dietylo-7-metylo-4,6,6a,7,8,9-heksahydroindolo[4,3-fg]chinolino-9-karboksyamid"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 55,
+   "inn": "3D-MXE",
+   "names": [],
+   "chem": "deoksymetoksetamina 2-(etyloamino)-2-(3-metylofenylo)cykloheksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 56,
+   "inn": null,
+   "names": [
+    "MXPr"
+   ],
+   "chem": "metoksypropamina 2-(3-metoksyfenylo)-2-(propyloamino)cykloheksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 57,
+   "inn": null,
+   "names": [
+    "MXiPr"
+   ],
+   "chem": "metoksyizopropamina 2-(izopropyloamino)-2-(3-metoksyfenylo)cykloheksan-1-on"
+  },
+  {
+   "group": "NSP",
+   "kind": "nps",
+   "lp": 58,
+   "inn": "1V-LSD",
+   "names": [],
+   "chem": "Dietyloamid kwasu 1-walerylo-d-lizergowego (6aR,9R)-N,N-dietylo-7-metylo-4-pentanoilo-4,6,6a,7,8,9-heksahydroindolo[4,3-fg]chinolino-9-karboksyamid 5915) Δ9-THCP Δ9-tetrahydrokannabiforol (6aR,10aR)-6a,7,8,10a-tetrahydro-6,6,9-trimetylo-3-heptylo-6H-dibenzo[b,d]piran-1-ol 6015) HHCP heksahydrokannabiforol 6a,7,8,9,10,10a-heksahydro-6,6,9-trimetylo-3-heptylo-6H-dibenzo[b,d]piran-1-ol 6115) GIDAZEPAM 2-(7-bromo-2-okso-5-fenylo-2,3-dihydro-1H-benzo[e][1,4]diazepin-1-ylo)acetohydrazyd 15) Dodana przez § 1 pkt 3 lit. a tiret drugie rozporządzenia, o którym mowa w odnośniku 4. 15) Dodana przez § 1 pkt 3 lit. a tiret drugie rozporządzenia, o którym mowa w odnośniku 4. 6215) MDMB-5Br-INACA (2S)-2-[(5-bromo-1H-indazolo-3-karbonylo)amino]-3,3-dimetylobutanian metylu 6315) ADB-INACA N-[1-(aminokarbonylo)-2,2-dimetylopropylo]-1H-indazolo-3-karboksyamid 6415) ADB-5Br-INACA N-[1-(aminokarbonylo)-2,2-dimetylopropylo]-5-bromo-1H-indazolo-3-karboksyamid 6515) KWAS IBOTENOWY kwas α-amino-3-hydroksy-5-izoksazolooctowy 6615) MUSCYMOL 5-(aminometylo)-3-hydroksyizoksazol 6716) Δ8-THCP Δ8-tetrahydrokannabiforol, JWH-091 (6aR,10aR)-6a,7,10,10a-tetrahydro-6,6,9-trimetylo-3-heptylo-6H-dibenzo[b,d]piran-1-ol 6816) Δ9-THCP-O octan Δ9-tetrahydrokanna- biforolu octan (6aR,10aR)-6a,7,8,10a-tetrahydro-6,6,9-trimetylo-3-heptylo-6H-dibenzo[b,d]piran-1-olu"
+  }
+ ]
+}

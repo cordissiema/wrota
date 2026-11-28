@@ -45,8 +45,8 @@ def _cache_path(key):
     return os.path.join(CACHE, safe + "_" + hashlib.md5(key.encode()).hexdigest()[:10] + ".json")
 
 
-def fetch_json(url, data=None, delay=0.0, retries=6):
-    key = url + (json.dumps(data, sort_keys=True) if data else "")
+def fetch_json(url, data=None, delay=0.0, retries=6, cache_key=None):
+    key = (cache_key or url) + (json.dumps(data, sort_keys=True) if data else "")
     cp = _cache_path(key)
     if USE_CACHE and os.path.exists(cp):
         with open(cp, encoding="utf-8") as f:
@@ -68,7 +68,7 @@ def fetch_json(url, data=None, delay=0.0, retries=6):
             return res
         except urllib.error.HTTPError as e:
             last = e
-            if e.code == 404:
+            if e.code in (400, 404):  # bad query / not found: retrying will not help
                 with open(cp, "w", encoding="utf-8") as f:
                     json.dump(None, f)
                 return None
@@ -80,6 +80,27 @@ def fetch_json(url, data=None, delay=0.0, retries=6):
         except Exception as e:  # noqa
             last = e
             time.sleep(2 ** attempt)
+    print(f"  ! failed {url[:120]}: {last}", file=sys.stderr)
+    return None
+
+
+def fetch_text(url, retries=4):
+    """Download a text file (cached)."""
+    cp = _cache_path(url).replace(".json", ".txt")
+    if USE_CACHE and os.path.exists(cp):
+        with open(cp, encoding="utf-8") as f:
+            return f.read()
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                txt = r.read().decode("utf-8-sig", "replace")
+            with open(cp, "w", encoding="utf-8") as f:
+                f.write(txt)
+            return txt
+        except Exception as e:  # noqa
+            last = e
+            time.sleep(3 * (attempt + 1))
     print(f"  ! failed {url[:120]}: {last}", file=sys.stderr)
     return None
 
@@ -355,11 +376,11 @@ def wiki_batch(lang, titles, with_pl=False):
     return res
 
 
-def load_wikipedia(names):
+def load_wikipedia(names, titles=None):
     log(f"Wikipedia: EN for {len(names)} names …")
     req = {}
     for n in names:
-        req[n] = WIKI_OVERRIDES.get(norm(n), n)
+        req[n] = (titles or {}).get(n) or WIKI_OVERRIDES.get(norm(n), n)
     en = {}
     for batch in chunks(sorted(set(req.values())), 20):
         en.update(wiki_batch("en", batch, with_pl=True))
@@ -385,18 +406,35 @@ def load_wikipedia(names):
 
 # ----------------------------------------------------------------------------- PubChem
 
-def load_pubchem(names):
-    log(f"PubChem: {len(names)} names …")
+def _pubchem_rec(p):
+    return {"cid": p["CID"], "formula": p.get("MolecularFormula"),
+            "mw": p.get("MolecularWeight"), "iupac": p.get("IUPACName"), "xlogp": p.get("XLogP")}
+
+
+def load_pubchem(names, cids=None):
+    cids = cids or {}
     out = {}
+    by_cid = {}
+    for n in names:
+        if cids.get(n):
+            by_cid.setdefault(cids[n], []).append(n)
+    log(f"PubChem: {len(by_cid)} by CID (batched) …")
+    for batch in chunks(sorted(by_cid), 100):
+        url = (f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{','.join(map(str, batch))}/property/"
+               f"MolecularFormula,MolecularWeight,IUPACName,XLogP/JSON")
+        r = fetch_json(url, delay=0.3, retries=3)
+        for p in ((r or {}).get("PropertyTable") or {}).get("Properties") or []:
+            for n in by_cid.get(p["CID"], []):
+                out[n] = _pubchem_rec(p)
+    names = [n for n in names if n not in out]
+    log(f"PubChem: {len(names)} by name …")
     for i, n in enumerate(names):
         q = urllib.parse.quote(n, safe="")
         url = (f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{q}/property/"
                f"MolecularFormula,MolecularWeight,IUPACName,XLogP/JSON")
         r = fetch_json(url, delay=0.22, retries=2)
         try:
-            p = r["PropertyTable"]["Properties"][0]
-            out[n] = {"cid": p["CID"], "formula": p.get("MolecularFormula"),
-                      "mw": p.get("MolecularWeight"), "iupac": p.get("IUPACName"), "xlogp": p.get("XLogP")}
+            out[n] = _pubchem_rec(r["PropertyTable"]["Properties"][0])
         except Exception:  # noqa
             pass
         if i % 100 == 0:
@@ -435,6 +473,9 @@ def load_pubmed(names):
     found = {}
     for i, n in enumerate(names):
         term = f'"{n}"[tiab]'
+        if "--pubmed-cached-only" in ARGS and not os.path.exists(_cache_path(
+                EUTILS + "esearch.fcgi?" + urllib.parse.urlencode({"db": "pubmed", "term": term, "retmax": 0, "retmode": "json"}))):
+            continue  # not downloaded yet – filled in by the next full (weekly) build
         r = _eutils("esearch.fcgi", {"db": "pubmed", "term": term, "retmax": 0, "retmode": "json"})
         total = int(((r or {}).get("esearchresult") or {}).get("count", 0) or 0)
         if total == 0:
@@ -542,7 +583,7 @@ def load_erowid_index():
     if os.path.exists(EROWID_SNAPSHOT):
         with open(EROWID_SNAPSHOT, encoding="utf-8") as f:
             snap = json.load(f)
-    by_sec, fails = {}, 0
+    by_sec, fails = {}, (3 if "--erowid-snapshot-only" in ARGS else 0)
     vault_filter = "&filter=original:.*/[a-z]+/[a-z0-9_]+/[a-z0-9_]+\\.shtml$"
     for sec in EROWID_SECTIONS:
         for ch in "abcdefghijklmnopqrstuvwxyz0123456789":
@@ -604,7 +645,38 @@ def match_erowid(name, aliases, vaults, exps):
 
 # ----------------------------------------------------------------------------- merge
 
-SRC_LETTER = {"psychonautwiki": "p", "tripsit": "t", "wikipedia": "w", "erowid": "e", "pubchem": "c", "pubmed": "m"}
+SRC_LETTER = {"psychonautwiki": "p", "tripsit": "t", "wikipedia": "w", "erowid": "e", "pubchem": "c", "pubmed": "m",
+              "wikidata": "d", "openfda": "f", "ema": "h", "ddinter": "i"}
+
+
+def _load_medlib():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("medlib", os.path.join(ROOT, "scripts", "medlib.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.setup({"fetch_json": fetch_json, "fetch_text": fetch_text, "norm": norm, "log": log, "ROOT": ROOT,
+               "CACHE": CACHE, "_cache_path_fn": _cache_path})
+    return mod
+
+
+def pl_wiki_to_en(titles):
+    """Polish Wikipedia titles -> English Wikipedia titles via language links."""
+    out = {}
+    for batch in chunks(sorted(set(titles)), 40):
+        url = "https://pl.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "query", "prop": "langlinks", "lllang": "en", "lllimit": "max", "redirects": 1,
+            "titles": "|".join(batch), "format": "json"})
+        r = fetch_json(url, delay=1.0)
+        q = (r or {}).get("query", {})
+        back = {}
+        for x in q.get("normalized", []):
+            back[x["to"]] = x["from"]
+        for x in q.get("redirects", []):
+            back[x["to"]] = back.get(x["from"], x["from"])
+        for pg in q.get("pages", {}).values():
+            for ll in pg.get("langlinks", []) or []:
+                out[back.get(pg["title"], pg["title"])] = ll["*"]
+    return out
 
 
 def merge():
@@ -662,9 +734,165 @@ def merge():
         records[rid] = {"id": rid, "name": name, "pw": None, "ts": d}
     log(f"Merged: {len(records)} substances ({len(pw_subs)} PW, {len(unmatched_ts)} TripSit-only)")
 
+    ML = _load_medlib()
+    name_idx = {}  # norm(name) -> rid (strong keys)
+
+    def idx_add(key, rid, strong=True):
+        k = norm(key)
+        if len(k) >= 3 and (strong or k not in name_idx):
+            name_idx.setdefault(k, rid)
+
+    def reindex():
+        name_idx.clear()
+        for rid, r in records.items():
+            idx_add(r["name"], rid)
+            if r.get("ts"):
+                idx_add(r["ts"].get("pretty_name") or "", rid)
+                idx_add(r["ts"].get("name") or "", rid)
+            if r.get("wd"):
+                for k in (r["wd"]["en"], r["wd"]["enwiki"], r["wd"]["pl"]):
+                    if k:
+                        idx_add(k, rid)
+        for rid, r in records.items():  # weaker keys last
+            for a in ((r.get("pw") or {}).get("commonNames") or []):
+                if len(norm(a)) >= 5:
+                    idx_add(a, rid, strong=False)
+
+    reindex()
+
+    # ---- medicines (Wikidata, every medicine with an ATC code)
+    wd_meds = [] if "--skip-meds" in ARGS else ML.load_wikidata_meds()
+    added_meds = 0
+    for m in wd_meds:
+        hit = None
+        for k in (m["name"], m["en"], m["enwiki"]):
+            if k and norm(k) in name_idx:
+                hit = name_idx[norm(k)]
+                break
+        if hit:
+            r = records[hit]
+            if r.get("wd"):
+                r["wd"]["atc"] = sorted(set(r["wd"]["atc"]) | set(m["atc"]))
+            else:
+                r["wd"] = m
+        else:
+            rid = new_record(m["name"])
+            records[rid] = {"id": rid, "name": m["name"], "pw": None, "ts": None, "wd": m}
+            added_meds += 1
+            for k in (m["name"], m["en"], m["enwiki"], m["pl"]):
+                if k:
+                    idx_add(k, rid)
+    log(f"Medicines: {len(wd_meds)} from Wikidata, {added_meds} new records")
+    reindex()
+
+    # ---- herbal monographs (EMA)
+    herbs = ML.load_herbal()
+    for h in herbs:
+        botan = [" ".join(re.sub(r"[^A-Za-z ]", " ", re.sub(r"([a-z])([A-Z])", r"\1 \2", b)).split()[:2])
+                 for b in (h.get("botanical") or "").split(";") if b.strip()]
+        cands = [h["common"]] + ML.HERB_ALIASES.get(h["common"], []) + [h["latin"]] + botan
+        hit = next((name_idx[norm(c)] for c in cands if c and norm(c) in name_idx), None)
+        if hit and not records[hit].get("herb"):
+            records[hit]["herb"] = h
+        else:
+            rid = new_record(h["common"])
+            records[rid] = {"id": rid, "name": h["common"], "pw": None, "ts": None, "herb": h}
+            for c in cands:
+                idx_add(c, rid)
+    log(f"Herbal monographs: {len(herbs)}")
+
+    # ---- Polish legal status
+    plc = ML.load_pl_controlled()
+    legal = {}  # rid -> list of entries
+
+    def attach_legal(rid, e):
+        legal.setdefault(rid, [])
+        if e not in legal[rid]:
+            legal[rid].append(e)
+
+    unmatched = []
+    for e in (plc or {}).get("entries", []):
+        cands = ML.pl_entry_candidates(e)
+        first = ((e.get("inn") or "") or ((e.get("names") or [""])[0])).split(" ")[0]
+        manual = ML.PL_MANUAL.get(first) or ML.PL_MANUAL.get(first.upper())
+        if manual:
+            hits = [name_idx[norm(m)] for m in manual if norm(m) in name_idx]
+            if hits:
+                for h in dict.fromkeys(hits):
+                    attach_legal(h, e)
+                continue
+        hit = None
+        for c in cands:
+            for k in (c, ML.pl_to_en_guess(c)):
+                if norm(k) in name_idx:
+                    hit = name_idx[norm(k)]
+                    break
+            if hit:
+                break
+        if hit:
+            attach_legal(hit, e)
+        else:
+            unmatched.append(e)
+    # second pass: Polish Wikipedia -> English title
+    pl_titles = {}
+    for e in unmatched:
+        base = e.get("inn") or (e.get("names") or [""])[0]
+        base = base.split(" ")[0] if e.get("inn") and len(e["inn"].split(" ")) > 1 and "-" in e["inn"] else base
+        if base:
+            pl_titles[id(e)] = base[:1].upper() + base[1:].lower() if base.isupper() else base
+    en_titles = pl_wiki_to_en(pl_titles.values()) if pl_titles and "--skip-wiki" not in ARGS else {}
+    created_ctl = 0
+    for e in unmatched:
+        t = pl_titles.get(id(e))
+        en = en_titles.get(t)
+        hit = name_idx.get(norm(en)) if en else None
+        if not hit:
+            name = en or ML.display_name(e)
+            hit = name_idx.get(norm(name))
+            if not hit:
+                rid = new_record(name)
+                records[rid] = {"id": rid, "name": name, "pw": None, "ts": None, "ctl": e,
+                                "wikiTitle": en}
+                idx_add(name, rid)
+                hit = rid
+                created_ctl += 1
+        attach_legal(hit, e)
+    log(f"Polish legal list: {len((plc or {}).get('entries', []))} entries -> {len(legal)} records "
+        f"({created_ctl} new controlled-only records)")
+
     names = [r["name"] for r in records.values()]
-    wiki = {} if "--skip-wiki" in ARGS else load_wikipedia(names)
-    pubchem = {} if "--skip-pubchem" in ARGS else load_pubchem(names)
+    wiki_titles = {r["name"]: (r.get("wd") or {}).get("enwiki") or r.get("wikiTitle") for r in records.values()}
+    wiki = {} if "--skip-wiki" in ARGS else load_wikipedia(names, {k: v for k, v in wiki_titles.items() if v})
+    pubchem = {} if "--skip-pubchem" in ARGS else load_pubchem(
+        names, {r["name"]: (r.get("wd") or {}).get("cid") for r in records.values()})
+
+    # openFDA labels for the priority set
+    fda = {}
+    if "--skip-fda" not in ARGS:
+        prio = []
+        for rid, r in records.items():
+            wd = r.get("wd")
+            if not wd:
+                continue
+            if any(a.startswith(ML.DETAIL_ATC) for a in wd["atc"]) or rid in legal or r.get("pw") or r.get("ts"):
+                prio.append(r)
+        log(f"openFDA: {len(prio)} labels (budget {ML._fda_budget['left']} new requests) …")
+        for i, r in enumerate(sorted(prio, key=lambda r: (not any(a.startswith("N") for a in r["wd"]["atc"]), r["name"]))):
+            lab = ML.load_openfda((r["wd"]["en"] or r["name"]).lower())
+            if lab:
+                fda[r["id"]] = lab
+            if i % 100 == 0:
+                log(f"  {i}/{len(prio)}")
+        log(f"  {len(fda)} labels")
+
+    # DDInter interactions
+    ddi_pairs, ddi_names = ({}, {}) if "--skip-ddinter" in ARGS else ML.load_ddinter()
+
+    def ddi_keys(r):
+        ks = [r["name"]] + [x for x in ((r.get("wd") or {}).get("en"), (r.get("wd") or {}).get("enwiki")) if x]
+        if r.get("ts"):
+            ks.append(r["ts"].get("pretty_name") or "")
+        return [norm(k) for k in ks if k]
     pubmed = {} if "--skip-pubmed" in ARGS else load_pubmed(names)
     er_vaults, er_exps = ({}, {}) if "--skip-erowid" in ARGS else load_erowid_index()
 
@@ -704,7 +932,62 @@ def merge():
             "chemical": ((pw or {}).get("class") or {}).get("chemical") or [],
             "tripsit": [c for c in (ts or {}).get("categories") or [] if c != "common"],
         }
-        group = tripsit_group(name, pw, ts)
+        wd, herb, ctl = r.get("wd"), r.get("herb"), r.get("ctl")
+        atc = (wd or {}).get("atc") or []
+        classes["atc"] = ML.atc_classes(atc)
+        group = tripsit_group(name, pw, ts) or ML.atc_ts_group(atc)
+        lab = fda.get(rid)
+        # DDInter partners (Major + Moderate), resolved to our record ids where possible
+        ddi = None
+        for k in ddi_keys(r):
+            if k in ddi_pairs:
+                ddi = ddi_pairs[k]
+                break
+        ddi_list, ddi_minor = None, 0
+        if ddi:
+            lv_rank = {"Major": 0, "Moderate": 1}
+            items = [(pn, lv, name_idx.get(pk)) for pk, (pn, lv) in ddi.items() if lv in lv_rank]
+            ddi_minor = sum(1 for v in ddi.values() if v[1] in ("Minor", "Unknown"))
+            items.sort(key=lambda x: (lv_rank[x[1]], x[0].lower()))
+            ddi_list = [[pn, lv[:2], prid] for pn, lv, prid in items]
+        lg = legal.get(rid)
+        legal_out = None
+        if lg:
+            legal_out = {"groups": sorted({e["group"] for e in lg}),
+                         "entries": [{"group": e["group"], "lp": e["lp"], "inn": e.get("inn"), "names": e.get("names"),
+                                      "chem": e.get("chem")} for e in lg],
+                         "act": plc.get("act"), "source": plc.get("source")}
+        elif pw or ts:
+            ch = classes["chemical"]
+            ps = classes["psychoactive"] + classes["tripsit"]
+            for g, pred in ML.GENERIC_NPS:
+                if pred(ch, ps, name):
+                    legal_out = {"generic": g, "act": (plc or {}).get("act"), "source": (plc or {}).get("source")}
+                    break
+        kinds = []
+        if pw or ts:
+            kinds.append("psychoactive")
+        if wd:
+            kinds.append("medicine")
+        if herb:
+            kinds.append("herbal")
+        if not kinds:
+            kinds.append("controlled")
+        if lab and lab.get("brands"):
+            for b in lab["brands"]:
+                if norm(b) not in seen and len(al) < 40:
+                    seen.add(norm(b))
+                    al.append(b)
+        if wd:
+            for a in [wd.get("pl")] + wd.get("aliases", []):
+                if a and norm(a) not in seen and len(al) < 45:
+                    seen.add(norm(a))
+                    al.append(a)
+        if ctl:
+            for a in ([ctl.get("inn")] if ctl.get("inn") else []) + (ctl.get("names") or []):
+                if a and norm(a) not in seen:
+                    seen.add(norm(a))
+                    al.append(a)
         ts_combos_own = None
         if ts and ts.get("combos"):
             ts_combos_own = ts["combos"]
@@ -737,6 +1020,15 @@ def merge():
                 "uncertain": [x["name"] for x in (pw or {}).get("uncertainInteractions") or []],
             },
             "tripsitCombos": ts_combos_own,
+            "kinds": kinds,
+            "atc": atc,
+            "wikidata": (wd or {}).get("qid"),
+            "medical": lab,
+            "herbal": herb,
+            "legal": legal_out,
+            "ddinter": ddi_list,
+            "ddinterMinor": ddi_minor,
+            "plChem": (ctl or {}).get("chem"),
             "advice": ts_props.get("general-advice"),
             "avoid": ts_props.get("avoid"),
             "detection": ts_props.get("detection"),
@@ -753,10 +1045,16 @@ def merge():
                 "erowidTihkal": ((ts or {}).get("links") or {}).get("tihkal"),
                 "erowidSearch": "https://www.erowid.org/search.php?q=" + urllib.parse.quote(name),
                 "pubchem": f"https://pubchem.ncbi.nlm.nih.gov/compound/{pubchem[name]['cid']}" if name in pubchem else None,
+                "wikidata": f"https://www.wikidata.org/wiki/{wd['qid']}" if wd else None,
+                "dailymed": (lab or {}).get("url"),
+                "ema": (herb or {}).get("url"),
+                "emaMonograph": (herb or {}).get("monograph"),
+                "ddinter": "https://ddinter2.scbdd.com/" if ddi_list else None,
             },
             "sources": {"psychonautwiki": bool(pw), "tripsit": bool(ts), "wikipedia": name in wiki,
                         "erowid": bool(match_erowid(name, al, er_vaults, er_exps)),
-                        "pubchem": name in pubchem, "pubmed": name in pubmed},
+                        "pubchem": name in pubchem, "pubmed": name in pubmed,
+                        "wikidata": bool(wd), "openfda": bool(lab), "ema": bool(herb), "ddinter": bool(ddi_list)},
         }
         if ts and ts.get("sources"):
             detail["tripsitSources"] = ts["sources"]
@@ -776,10 +1074,18 @@ def merge():
             "dose": any(ro.get("dose") and (ro["dose"].get("common") or ro["dose"].get("light")) for ro in roas),
             "pl": bool((wiki.get(name) or {}).get("pl")),
             "src": "".join(SRC_LETTER[k] for k, v in detail["sources"].items() if v),
+            "k": "".join(x[0] for x in kinds),
+            "atc": atc[:3],
+            "lg": (legal_out or {}).get("groups") or ([legal_out["generic"]] if legal_out and legal_out.get("generic") else []),
+            "acls": classes["atc"][:4],
         })
 
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
+    keep = {x["id"] + ".json" for x in index}
+    for fn in os.listdir(os.path.join(OUT, "s")):
+        if fn not in keep:
+            os.remove(os.path.join(OUT, "s", fn))
     with open(os.path.join(OUT, "combos.json"), "w", encoding="utf-8") as f:
         json.dump({"labels": TS_GROUP_LABELS, "combos": ts_combos}, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "effects.json"), "w", encoding="utf-8") as f:
@@ -794,6 +1100,12 @@ def merge():
             "wikipedia": len(wiki), "pubchem": len(pubchem), "pubmed": len(pubmed),
             "erowid": sum(1 for x in index if "e" in x["src"]),
             "effects": len(eff_meta),
+            "medicines": sum(1 for x in index if "m" in x["k"]),
+            "herbal": sum(1 for x in index if "h" in x["k"]),
+            "openfda": len(fda),
+            "ddinter": sum(1 for x in index if "i" in x["src"]),
+            "legalPL": sum(1 for x in index if x["lg"]),
+            "plAct": (plc or {}).get("act"),
         },
     }
     with open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8") as f:
