@@ -27,7 +27,8 @@
       subs: "Substances I use regularly (optional)", subsHelp: "Optional. Used only for interaction warnings and tolerance estimates on this device.",
       showSubs: "Include substances I use regularly",
       add: "Add", remove: "Remove", dose: "Dose", unit: "Unit", freq: "How often", lastUse: "Last use",
-      freqOpts: { daily: "Daily", multi: "Several times a day", weekly: "Weekly", monthly: "Monthly", prn: "As needed / occasionally" },
+      freqOpts: { daily: "Daily", multi: "Several times a day", multiweek: "Several times a week", weekly: "Weekly", monthly: "Monthly", prn: "As needed / occasionally", once: "Once / rarely" },
+      weeks: "For how many weeks", unlockLink: "Unlock profile",
       pickMed: "Search medicine or herb…", pickSub: "Search substance…",
       saved: "Saved in this browser", notSaved: "Not saved yet",
       security: "Password & backup", setPass: "Set password (encrypt profile)", changePass: "Change password",
@@ -78,7 +79,8 @@
       subs: "Substancje używane regularnie (opcjonalnie)", subsHelp: "Opcjonalne. Służy wyłącznie do ostrzeżeń o interakcjach i szacowania tolerancji na tym urządzeniu.",
       showSubs: "Uwzględnij substancje używane regularnie",
       add: "Dodaj", remove: "Usuń", dose: "Dawka", unit: "Jednostka", freq: "Jak często", lastUse: "Ostatnie użycie",
-      freqOpts: { daily: "Codziennie", multi: "Kilka razy dziennie", weekly: "Co tydzień", monthly: "Co miesiąc", prn: "Doraźnie / okazjonalnie" },
+      freqOpts: { daily: "Codziennie", multi: "Kilka razy dziennie", multiweek: "Kilka razy w tygodniu", weekly: "Co tydzień", monthly: "Co miesiąc", prn: "Doraźnie / okazjonalnie", once: "Jednorazowo / rzadko" },
+      weeks: "Od ilu tygodni", unlockLink: "Odblokuj profil",
       pickMed: "Szukaj leku lub zioła…", pickSub: "Szukaj substancji…",
       saved: "Zapisano w tej przeglądarce", notSaved: "Jeszcze nie zapisano",
       security: "Hasło i kopia zapasowa", setPass: "Ustaw hasło (zaszyfruj profil)", changePass: "Zmień hasło",
@@ -149,6 +151,7 @@
     profile.updated = new Date().toISOString();
     const st = passphrase ? await encrypt(profile, passphrase) : { app: "wrota", v: 1, enc: false, data: profile };
     localStorage.setItem(KEY, JSON.stringify(st));
+    document.dispatchEvent(new CustomEvent("wrota:profile"));
     const el = document.getElementById("pfStatus");
     if (el) el.textContent = `✓ ${P().saved}`;
   }
@@ -222,6 +225,7 @@
         <label class="field"><span class="field__label">${esc(T.dose)}</span><input class="input" type="number" min="0" step="any" data-i="${i}" data-k="dose" value="${esc(it.dose ?? "")}"></label>
         <label class="field"><span class="field__label">${esc(T.unit)}</span><select class="select" data-i="${i}" data-k="unit">${["mg", "µg", "g", "mL", "IU", "tabl."].map((u) => `<option ${it.unit === u ? "selected" : ""}>${u}</option>`).join("")}</select></label>
         <label class="field"><span class="field__label">${esc(T.freq)}</span><select class="select" data-i="${i}" data-k="freq">${Object.entries(T.freqOpts).map(([k, l]) => `<option value="${k}" ${it.freq === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+        ${withLast ? `<label class="field"><span class="field__label">${esc(T.weeks)}</span><input class="input" type="number" min="0" max="520" data-i="${i}" data-k="weeks" value="${esc(it.weeks ?? "")}"></label>` : ""}
         ${withLast ? `<label class="field"><span class="field__label">${esc(T.lastUse)}</span><input class="input" type="date" data-i="${i}" data-k="last" value="${esc(it.last || "")}" max="${new Date().toISOString().slice(0, 10)}"></label>` : ""}
         <button class="btn btn--blue small-btn" type="button" data-rm="${i}" aria-label="${esc(T.remove)} ${esc(it.name)}">✕</button></li>`).join("")}</ul>` : "";
       box.querySelectorAll("[data-k]").forEach((el) => el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => { profile[key][+el.dataset.i][el.dataset.k] = el.value; saveSoon(); }));
@@ -265,7 +269,9 @@
     });
     document.getElementById("pfDelete").addEventListener("click", () => {
       if (!confirm(T.confirmDelete)) return;
-      localStorage.removeItem(KEY); profile = null; passphrase = null; locked = false; renderPage(main);
+      localStorage.removeItem(KEY); profile = null; passphrase = null; locked = false;
+      document.dispatchEvent(new CustomEvent("wrota:profile"));
+      renderPage(main);
     });
   }
 
@@ -352,5 +358,14 @@
     </section>`;
   }
 
-  window.WrotaProfile = { renderPage, renderPanel, get: () => { init(); return locked ? null : profile; }, save, isLocked: () => locked };
+  async function upsertSub(entry) {
+    init();
+    if (!profile || locked) return false;
+    const i = profile.subs.findIndex((x) => x.id === entry.id);
+    if (i >= 0) profile.subs[i] = Object.assign(profile.subs[i], entry); else profile.subs.push(entry);
+    profile.showSubs = true;
+    await save();
+    return true;
+  }
+  window.WrotaProfile = { renderPage, renderPanel, renderUnlock, upsertSub, strings: P, get: () => { init(); return locked ? null : profile; }, save, isLocked: () => { init(); return locked; } };
 })();

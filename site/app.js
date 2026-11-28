@@ -8,7 +8,7 @@
     index: null, combos: null, effects: null, meta: null,
     cache: new Map(),
     listLimit: 120,
-    query: "", cls: "", onlyDose: false, kind: "",
+    query: "", cls: "", onlyDose: false, kind: "", showNoDose: false, mode: null, openGroups: null,
   };
   const $main = document.getElementById("main");
   const t = () => window.I18N[S.lang];
@@ -53,10 +53,25 @@
   // effects: clean names, group, translate
   const EFFECT_JUNK = /(effect\d*$|^talk:|states\d$|^physical effect$)/i;
   const CAT_ORDER = ["Physical", "Cognitive", "Visual", "Auditory", "Tactile", "Gustatory", "Olfactory", "Multisensory", "Disconnective", "Transpersonal"];
+  // Duplicates and synonyms merged into one canonical effect (analysis of all 297 PsychonautWiki effect names)
+  const EFFECT_MERGE = {
+    // spelling / case / typos
+    "Increase d libido": "Increased libido", "Motor controll loss": "Motor control loss", "Perfection of bodily lightness": "Perception of bodily lightness",
+    "Delusions": "Delusion", "Internal Hallucination": "Internal hallucination", "Time Distortion": "Time distortion",
+    "Creativity Enhancement": "Creativity enhancement", "Trouble Urinating": "Difficulty urinating", "Depression relief": "Depression reduction",
+    // synonyms
+    "Ringing in ears": "Tinnitus", "Ear ringing": "Tinnitus",
+    "Convulsions": "Seizure", "Muscle tremors": "Tremor", "Muscle cramp": "Muscle contractions", "Stomach cramp": "Stomach pain",
+    "Restless Leg Syndrome": "Restless legs", "Temporary erectile dysfunction": "Erectile dysfunction",
+    "Photosensitivity": "Photophobia", "Emotion enhancement": "Emotion intensification", "Analysis depression": "Analysis suppression",
+    "Dream potentiation": "Vivid dreams", "Color Enhancement and Suppression": "Color enhancement", "Stimulant psychosis": "Psychosis",
+    "8B Geometry - Perceived exposure to inner mechanics of consciousness": "Perceived exposure to inner mechanics of consciousness",
+  };
+
   function cleanEffect(name) {
     if (!name || EFFECT_JUNK.test(name)) return null;
     let n = name.replace(/#.*$/, "").replace(/^Talk:/, "").trim();
-    const fixes = { "Increase d libido": "Increased libido", "Motor controll loss": "Motor control loss", "Perfection of bodily lightness": "Perception of bodily lightness", "Delusions": "Delusion", "Internal Hallucination": "Internal hallucination", "Time Distortion": "Time distortion", "Creativity Enhancement": "Creativity enhancement", "Trouble Urinating": "Difficulty urinating", "Restless Leg Syndrome": "Restless legs", "Ringing in ears": "Tinnitus", "Ear ringing": "Tinnitus", "Depression relief": "Depression reduction" };
+    const fixes = EFFECT_MERGE;
     return fixes[n] || n;
   }
   function effectInfo(raw) {
@@ -97,10 +112,10 @@
   }
   async function route() {
     const h = location.hash.replace(/^#\/?/, "");
-    const [page, arg, arg2] = h.split("/").map(decodeURIComponent);
+    const [page, arg, arg2, ...rest] = h.split("/").map(decodeURIComponent);
     try {
       if (page === "s" && arg) { setNav("home"); await renderSubstance(arg); }
-      else if (page === "combo") { setNav("combo"); renderCombo(arg, arg2); }
+      else if (page === "combo") { setNav("combo"); renderCombo(arg, arg2, ...rest); }
       else if (page === "about") { setNav("about"); renderAbout(); }
       else if (page === "profile" && window.WrotaProfile) { setNav("profile"); window.WrotaProfile.renderPage($main); }
       else { setNav("home"); renderHome(); }
@@ -162,8 +177,36 @@
     return `<li><span class="pill${big ? "" : " pill--sm"} ${generic ? "pill--dashed" : "pill--red"}" title="${esc(t().legalTitle)}">⚖ ${esc(generic ? "~" + g : lg.filter((x) => !x.endsWith("NPS")).join(", "))}</span></li>`;
   }
 
+  // has any dosage information: recreational ranges, FDA label dosing or EMA herbal monograph
+  const hasDosage = (s) => s.dose || s.src.includes("f") || (s.k.includes("h") && s.src.includes("h"));
+
+  // category used by quick search
+  function quickGroup(s) {
+    const T = t();
+    if (s.k.includes("p")) {
+      const c = canonClasses(s.classes).find((x) => !META_CLASSES.has(x));
+      return c ? ["c:" + c, cap(trClass(c))] : ["c:other", T.groupOther];
+    }
+    if (s.k.includes("h") && !s.k.includes("m")) return ["h", T.groupHerbs];
+    if (s.k.includes("m")) {
+      if (s.acls && s.acls[0]) return ["a:" + s.acls[0], trGroup(s.acls[0])];
+      if (s.atc && s.atc[0]) return ["l:" + s.atc[0][0], atc1(s.atc[0])];
+      return ["m", T.kind.m];
+    }
+    const g = (s.lg || []).find((x) => !x.endsWith("NPS"));
+    return g ? ["g:" + g, `${T.groupControlled} · ${g}`] : ["x", T.groupOther];
+  }
+
+  function tileHTML(s) {
+    const cls = canonClasses(s.classes).filter((c) => !META_CLASSES.has(c)).slice(0, 3);
+    return `<li><a class="tile" href="#/s/${encodeURIComponent(s.id)}"><span class="tile__name">${esc(s.name)}</span>
+      ${s.aliases.length ? `<span class="tile__aliases">${esc(s.aliases.slice(0, 4).join(", "))}</span>` : ""}
+      <ul class="tags">${kindTags(s)}${cls.map((c) => `<li><span class="pill pill--sm">${esc(trClass(c))}</span></li>`).join("")}${!cls.length && s.acls && s.acls[0] ? `<li><span class="pill pill--sm">${esc(trGroup(s.acls[0]))}</span></li>` : ""}${legalTag(s.lg)}${hasDosage(s) ? "" : `<li><span class="pill pill--sm pill--dashed-ink">${esc(t().noDoseTag)}</span></li>`}</ul></a></li>`;
+  }
+
   function renderHome() {
     const T = t();
+    if (!S.mode) S.mode = localStorage.getItem("searchMode") || "quick";
     const allCls = new Map();
     for (const s of S.index) for (const c of canonClasses(s.classes)) if (!META_CLASSES.has(c)) allCls.set(c, (allCls.get(c) || 0) + 1);
     const clsOpts = [...allCls.entries()].sort((a, b) => b[1] - a[1])
@@ -175,43 +218,81 @@
         <li><span class="pill pill--blue">${esc(T.statMeds(c.medicines))}</span></li>
         <li><span class="pill">${esc(T.statHerbs(c.herbal))}</span></li>
         <li><span class="pill pill--outline">⚖ ${esc(T.statLegal(c.legalPL))}</span></li></ul>` : "" })}
+      <article class="card card--blue notice" role="note"><h3 class="card__title">${esc(T.disclaimerTitle)}</h3><p>${esc(T.disclaimer)}</p></article>
       <div class="card search-card">
+        <div class="mode-switch" role="tablist" aria-label="${esc(T.navSearch)}">
+          <button type="button" role="tab" data-mode="quick" aria-selected="${S.mode === "quick"}">${esc(T.modeQuick)}</button>
+          <button type="button" role="tab" data-mode="full" aria-selected="${S.mode === "full"}">${esc(T.modeFull)}</button>
+        </div>
+        <p class="field__hint" id="modeHint">${esc(S.mode === "quick" ? T.modeQuickHint : T.modeFullHint)}</p>
         <div class="field">
           <label class="field__label" for="q">${esc(T.navSearch)}</label>
           <input id="q" class="input input--big" type="search" autocomplete="off" enterkeyhint="search" placeholder="${esc(T.searchPh)}" value="${esc(S.query)}">
         </div>
         <div class="filter-row">
-          <div class="field"><label class="field__label" for="kind">${esc(T.kindAll)}</label><select class="select" id="kind" class="select"><option value="">${esc(T.kindAll)}</option>${["p", "m", "h", "c"].map((k) => `<option value="${k}" ${S.kind === k ? "selected" : ""}>${esc(T.kind[k])}</option>`).join("")}</select></div>
-          <div class="field"><label class="field__label" for="cls">${esc(T.classes)}</label><select class="select" id="cls" class="select"><option value="">${esc(T.filterAll)}</option>${clsOpts}</select></div>
-          <label class="check-row"><input id="od" type="checkbox" ${S.onlyDose ? "checked" : ""}> ${esc(T.onlyDose)}</label>
+          <div class="field"><label class="field__label" for="kind">${esc(T.kindAll)}</label><select class="select" id="kind"><option value="">${esc(T.kindAll)}</option>${["p", "m", "h", "c"].map((k) => `<option value="${k}" ${S.kind === k ? "selected" : ""}>${esc(T.kind[k])}</option>`).join("")}</select></div>
+          <div class="field"><label class="field__label" for="cls">${esc(T.classes)}</label><select class="select" id="cls"><option value="">${esc(T.filterAll)}</option>${clsOpts}</select></div>
+          <label class="check-row"><input id="snd" type="checkbox" ${S.showNoDose ? "checked" : ""}> ${esc(T.showNoDose)}</label>
         </div>
       </div>
-      <article class="card card--blue notice" role="note"><h3 class="card__title">${esc(T.disclaimerTitle)}</h3><p>${esc(T.disclaimer)}</p></article>
       <p id="count" class="count" aria-live="polite"></p>
-      <ul id="list" class="tile-list"></ul>
+      <div id="results"></div>
       <div class="more" id="more"></div>`;
     const q = document.getElementById("q");
     const draw = () => {
-      const res = searchIndex(S.query, S.cls, S.onlyDose, S.kind);
-      document.getElementById("count").textContent = res.length ? T.results(res.length) : T.noResults;
-      document.getElementById("list").innerHTML = res.slice(0, S.listLimit).map((s) => {
-        const cls = canonClasses(s.classes).filter((c) => !META_CLASSES.has(c)).slice(0, 3);
-        return `<li><a class="tile" href="#/s/${encodeURIComponent(s.id)}"><span class="tile__name">${esc(s.name)}</span>
-          ${s.aliases.length ? `<span class="tile__aliases">${esc(s.aliases.slice(0, 4).join(", "))}</span>` : ""}
-          <ul class="tags">${kindTags(s)}${cls.map((c) => `<li><span class="pill pill--sm">${esc(trClass(c))}</span></li>`).join("")}${!cls.length && s.acls && s.acls[0] ? `<li><span class="pill pill--sm">${esc(trGroup(s.acls[0]))}</span></li>` : ""}${legalTag(s.lg)}</ul></a></li>`;
-      }).join("");
-      document.getElementById("more").innerHTML = res.length > S.listLimit
-        ? `<button class="btn btn--ghost" id="moreBtn">${S.lang === "pl" ? "Pokaż więcej" : "Show more"} (${res.length - S.listLimit})</button>` : "";
-      const mb = document.getElementById("moreBtn");
-      if (mb) mb.onclick = () => { S.listLimit += 240; draw(); };
+      const all = searchIndex(S.query, S.cls, false, S.kind);
+      const res = S.showNoDose ? all : all.filter(hasDosage);
+      const hidden = all.length - res.length;
+      document.getElementById("count").innerHTML = (res.length ? esc(T.results(res.length)) : esc(T.noResults)) +
+        (hidden ? ` · ${esc(T.hiddenNoDose(hidden))} <button type="button" class="linklike" id="showHidden">${esc(T.showThem)}</button>` : "");
+      const sh = document.getElementById("showHidden");
+      if (sh) sh.onclick = () => { S.showNoDose = true; document.getElementById("snd").checked = true; draw(); };
+      const box = document.getElementById("results"), more = document.getElementById("more");
+      if (S.mode === "full") {
+        box.innerHTML = `<ul class="tile-list">${res.slice(0, S.listLimit).map(tileHTML).join("")}</ul>`;
+        more.innerHTML = res.length > S.listLimit ? `<button class="btn btn--ghost" id="moreBtn">${esc(T.showMore)} (${res.length - S.listLimit})</button>` : "";
+        const mb = document.getElementById("moreBtn");
+        if (mb) mb.onclick = () => { S.listLimit += 240; draw(); };
+        return;
+      }
+      // quick search: combine results by category (order = best match first, then size)
+      const groups = new Map();
+      res.forEach((s, i) => {
+        const [key, label] = quickGroup(s);
+        if (!groups.has(key)) groups.set(key, { key, label, items: [], first: i });
+        groups.get(key).items.push(s);
+      });
+      const list = [...groups.values()].sort((a, b) => S.query ? a.first - b.first : b.items.length - a.items.length);
+      S.openGroups ||= new Set();
+      box.innerHTML = `<div class="group-list">${list.map((g) => {
+        const open = S.openGroups.has(g.key) || list.length === 1;
+        const shown = open ? g.items : g.items.slice(0, 6);
+        return `<article class="card group-card">
+          <h3 class="card__title group-card__title">${esc(g.label)} <span class="pill pill--sm">${g.items.length}</span></h3>
+          <ul class="group-card__items">${shown.map((s) => `<li><a href="#/s/${encodeURIComponent(s.id)}">${esc(s.name)}</a>${(s.lg || []).filter((x) => !x.endsWith("NPS")).length ? ` <span class="group-card__legal">⚖ ${esc(s.lg.filter((x) => !x.endsWith("NPS")).join(", "))}</span>` : ""}</li>`).join("")}</ul>
+          ${g.items.length > 6 && list.length > 1 ? `<button type="button" class="btn btn--blue small-btn" data-group="${esc(g.key)}">${esc(open ? T.groupLess : T.groupMore(g.items.length))}</button>` : ""}
+        </article>`;
+      }).join("")}</div>`;
+      more.innerHTML = "";
+      box.querySelectorAll("[data-group]").forEach((b) => b.addEventListener("click", () => {
+        const k = b.dataset.group;
+        if (S.openGroups.has(k)) S.openGroups.delete(k); else S.openGroups.add(k);
+        draw();
+      }));
     };
-    q.addEventListener("input", () => { S.query = q.value; S.listLimit = 120; draw(); });
+    document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      S.mode = b.dataset.mode; localStorage.setItem("searchMode", S.mode);
+      document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.mode === S.mode)));
+      document.getElementById("modeHint").textContent = S.mode === "quick" ? T.modeQuickHint : T.modeFullHint;
+      S.listLimit = 120; draw();
+    }));
+    q.addEventListener("input", () => { S.query = q.value; S.listLimit = 120; S.openGroups = new Set(); draw(); });
     q.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { const r = searchIndex(S.query, S.cls, S.onlyDose, S.kind); if (r[0]) location.hash = `#/s/${r[0].id}`; }
+      if (e.key === "Enter") { const r = searchIndex(S.query, S.cls, false, S.kind).filter((s) => S.showNoDose || hasDosage(s)); if (r[0]) location.hash = `#/s/${r[0].id}`; }
     });
     document.getElementById("cls").addEventListener("change", (e) => { S.cls = e.target.value; S.listLimit = 120; draw(); });
     document.getElementById("kind").addEventListener("change", (e) => { S.kind = e.target.value; S.listLimit = 120; draw(); });
-    document.getElementById("od").addEventListener("change", (e) => { S.onlyDose = e.target.checked; draw(); });
+    document.getElementById("snd").addEventListener("change", (e) => { S.showNoDose = e.target.checked; S.listLimit = 120; draw(); });
     draw();
     q.focus();
   }
@@ -810,27 +891,55 @@
   }
 
   // ------------------------------------------------------------------ combo page
-  function renderCombo(aId, bId) {
+  function renderCombo(...ids) {
     const T = t();
-    $main.innerHTML = `${pageHeader(T.checker, { sticker: T.checkerSticker, lede: T.checkerHelp, blue: true })}
-      <div class="card"><div class="grid grid--2">
-        <div class="field"><span class="field__label">${esc(T.substA)}</span><div class="picker" id="pa"></div></div>
-        <div class="field"><span class="field__label">${esc(T.substB)}</span><div class="picker" id="pb"></div></div>
-      </div><div id="comboOut" class="combo-result" aria-live="polite"></div></div>`;
     const all = [...groupEntries(), ...S.index];
     const find = (id) => all.find((x) => x.id === id);
-    let A = aId ? find(aId) : null, B = bId ? find(bId) : null;
-    const run = async () => {
-      if (!A || !B) return;
-      history.replaceState(null, "", `#/combo/${encodeURIComponent(A.id)}/${encodeURIComponent(B.id)}`);
-      const o = document.getElementById("comboOut");
-      o.innerHTML = `<p class="muted">${esc(T.loading)}</p>`;
-      const [a, b] = await Promise.all([loadForCheck(A), loadForCheck(B)]);
-      o.innerHTML = await comboHTML(a, b);
-    };
+    const MAX = 8;
+    let picked = ids.filter(Boolean).map(find).filter(Boolean).slice(0, MAX);
+    while (picked.length < 2) picked.push(null);
+    $main.innerHTML = `${pageHeader(T.checker, { sticker: T.checkerSticker, lede: T.checkerHelp, blue: true })}
+      <div class="card"><ol class="combo-slots" id="slots"></ol>
+        <div class="combo-actions"><button type="button" class="btn btn--blue" id="addSlot">＋ ${esc(T.addSubstance)}</button></div>
+        <div id="comboOut" class="combo-result" aria-live="polite"></div></div>`;
     const dispName = (e) => e && (e.isGroup ? { name: trGroup(e.name) } : e);
-    picker(document.getElementById("pa"), { placeholder: T.pickPh, includeGroups: true, initial: dispName(A), onPick: (s) => { A = s; run(); } });
-    picker(document.getElementById("pb"), { placeholder: T.pickPh, includeGroups: true, initial: dispName(B), onPick: (s) => { B = s; run(); } });
+    const drawSlots = () => {
+      const ol = document.getElementById("slots");
+      ol.innerHTML = picked.map((_, i) => `<li class="combo-slot"><span class="combo-slot__n" aria-hidden="true">${i + 1}</span>
+        <div class="field"><span class="field__label">${esc(T.substN(i + 1))}</span><div class="picker" id="slot${i}"></div></div>
+        ${picked.length > 2 ? `<button type="button" class="btn btn--blue small-btn" data-rm="${i}" aria-label="${esc(T.removeSubstance)} ${i + 1}">✕</button>` : ""}</li>`).join("");
+      picked.forEach((p, i) => picker(document.getElementById("slot" + i), { placeholder: T.pickPh, includeGroups: true, initial: dispName(p), onPick: (s) => { picked[i] = s; run(); } }));
+      ol.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => { picked.splice(+b.dataset.rm, 1); drawSlots(); run(); }));
+      document.getElementById("addSlot").hidden = picked.length >= MAX;
+    };
+    document.getElementById("addSlot").addEventListener("click", () => {
+      picked.push(null); drawSlots();
+      document.querySelector(`#slot${picked.length - 1} input`)?.focus();
+    });
+    const run = async () => {
+      const chosen = picked.filter(Boolean);
+      history.replaceState(null, "", "#/combo/" + chosen.map((x) => encodeURIComponent(x.id)).join("/"));
+      const o = document.getElementById("comboOut");
+      if (chosen.length < 2) { o.innerHTML = ""; return; }
+      o.innerHTML = `<p class="muted">${esc(T.loading)}</p>`;
+      const data = await Promise.all(chosen.map(loadForCheck));
+      if (chosen.length === 2) { o.innerHTML = await comboHTML(data[0], data[1]); return; }
+      const dn = (x) => x.isGroup ? trGroup(x.name) : x.name;
+      const pairs = [];
+      for (let i = 0; i < data.length; i++) for (let j = i + 1; j < data.length; j++) {
+        pairs.push({ a: data[i], b: data[j], hits: comboHits(data[i], data[j]) });
+      }
+      const withData = pairs.filter((p) => p.hits.length).sort((x, y) => SEV_RANK[y.hits[0].sev] - SEV_RANK[x.hits[0].sev]);
+      const noData = pairs.filter((p) => !p.hits.length);
+      const worst = withData[0]?.hits[0];
+      o.innerHTML = `<p class="verdict">${worst ? sevBadge(worst.sev, worst.label) : `<span class="risk risk--low">?</span>`} <span class="verdict__pair">${esc(T.comboOverall(chosen.length, pairs.length))}</span></p>
+        ${withData.length ? `<ul class="interactions">${withData.map((p) => `<li class="interaction"><span class="interaction__name">${esc(dn(p.a))} + ${esc(dn(p.b))}</span>${sevBadge(p.hits[0].sev, p.hits[0].label)}
+          <div class="interaction__note">${p.hits.map((h) => `<b>${esc(h.src)}</b>: ${esc(h.label)}${h.note ? " – " + esc(h.note.length > 260 ? h.note.slice(0, 260) + "…" : h.note) : ""}`).join("<br>")}
+          <div><a href="#/combo/${encodeURIComponent(chosen[data.indexOf(p.a)].id)}/${encodeURIComponent(chosen[data.indexOf(p.b)].id)}">${esc(T.pairDetails)} ↗</a></div></div></li>`).join("")}</ul>` : ""}
+        ${noData.length ? `<h3>${esc(T.pairsNoData)}</h3><p class="card__meta">${noData.map((p) => `${esc(dn(p.a))} + ${esc(dn(p.b))}`).join(" · ")}</p><p class="small">${esc(T.noComboData)}</p>` : ""}
+        <p class="small">${esc(T.multiNote)}</p>`;
+    };
+    drawSlots();
     run();
   }
 

@@ -14,6 +14,12 @@
   const STR = {
     en: {
       used: "I've used it before",
+      needProfile: "The estimate is based on your profile: when you last used this substance and how often. Your profile stays in this browser only.",
+      goProfile: "Open my profile", notInProfile: "This substance is not on your profile list yet. Add it to estimate your tolerance.",
+      lastUseDate: "Last use", freq: "How often", addToProfile: "Add to my profile",
+      addHint: "You can add the dose and other details later in",
+      editInProfile: "edit", needLastUse: "Add the date of last use in your profile to see an estimate.",
+      lockedHint: "Unlock your profile to see the tolerance estimate.",
       when: "Last use", whenN: "How long ago", hours: "hours ago", days: "days ago", weeks: "weeks ago",
       lastDose: "Last dose", pattern: "Pattern of use before that",
       pat: { once: "Only once", consec: "Several days in a row", monthly: "A few times in the last month", weekly: "About weekly", multiweek: "Several times a week", daily: "Daily" },
@@ -44,10 +50,16 @@
       model: "How this is calculated",
       modelText: (h, z, t0) => `Starting tolerance after the reported pattern: ~${t0}% (heuristic). Decay: halves every ~${h} day${h === 1 ? "" : "s"}, back to baseline after ~${z} days (PsychonautWiki). Individual tolerance varies a lot – treat this as a rough illustration for education.`,
       refs: "Sources",
-      fromProfile: "Pre-filled from your profile.",
+      fromProfile: "From your profile:",
     },
     pl: {
       used: "Używałem/am tego wcześniej",
+      needProfile: "Szacowanie opiera się na Twoim profilu: kiedy ostatnio używałeś/aś tej substancji i jak często. Profil zostaje wyłącznie w tej przeglądarce.",
+      goProfile: "Otwórz mój profil", notInProfile: "Tej substancji nie ma jeszcze na liście w Twoim profilu. Dodaj ją, aby oszacować tolerancję.",
+      lastUseDate: "Ostatnie użycie", freq: "Jak często", addToProfile: "Dodaj do mojego profilu",
+      addHint: "Dawkę i inne szczegóły możesz uzupełnić później w",
+      editInProfile: "edytuj", needLastUse: "Uzupełnij datę ostatniego użycia w profilu, aby zobaczyć szacunek.",
+      lockedHint: "Odblokuj profil, aby zobaczyć szacowanie tolerancji.",
       when: "Ostatnie użycie", whenN: "Ile czasu temu", hours: "godzin temu", days: "dni temu", weeks: "tygodni temu",
       lastDose: "Ostatnia dawka", pattern: "Wcześniejszy sposób używania",
       pat: { once: "Tylko raz", consec: "Kilka dni z rzędu", monthly: "Kilka razy w ostatnim miesiącu", weekly: "Mniej więcej co tydzień", multiweek: "Kilka razy w tygodniu", daily: "Codziennie" },
@@ -78,7 +90,7 @@
       model: "Jak to jest liczone",
       modelText: (h, z, t0) => `Tolerancja początkowa po podanym sposobie używania: ok. ${t0}% (heurystyka). Spadek: o połowę co ok. ${h} ${h === 1 ? "dzień" : "dni"}, powrót do punktu wyjścia po ok. ${z} dniach (PsychonautWiki). Tolerancja jest bardzo indywidualna – traktuj to jako przybliżoną ilustrację edukacyjną.`,
       refs: "Źródła",
-      fromProfile: "Uzupełniono na podstawie Twojego profilu.",
+      fromProfile: "Z Twojego profilu:",
     },
   };
   const L = () => STR[A().S.lang];
@@ -156,53 +168,69 @@
   }
 
   // ------------------------------------------------------------------ UI
-  let currentCalc = null;
+  let currentCalc = null, currentDraw = null;
   document.addEventListener("wrota:dose", () => { if (currentCalc && document.getElementById("tolOut")) currentCalc(); });
+  document.addEventListener("wrota:profile", () => { if (currentDraw && document.getElementById("tolBox")) currentDraw(); });
+
+  const FREQ_PAT = { daily: "daily", multi: "daily", multiweek: "multiweek", weekly: "weekly", monthly: "monthly", prn: "monthly", once: "once" };
 
   function render(d, box) {
     if (!box) return;
     const api = A(), T = L(), esc = api.esc;
-    const prof = window.WrotaProfile?.get();
-    const pSub = prof && prof.showSubs ? (prof.subs || []).find((x) => x.id === d.id) : null;
-    const pre = pSub ? {
-      on: true,
-      n: pSub.last ? Math.max(0, Math.round((Date.now() - new Date(pSub.last).getTime()) / 86400000)) : "",
-      unit: "days", dose: pSub.dose || "", pat: { daily: "daily", multi: "daily", weekly: "weekly", monthly: "monthly", prn: "monthly" }[pSub.freq] || "weekly", weeks: 8,
-    } : { on: false, n: "", unit: "days", dose: "", pat: "once", weeks: 4 };
-    box.innerHTML = `<div class="tol">
-      <label class="check-row"><input type="checkbox" id="tolOn" ${pre.on ? "checked" : ""}> <b>${esc(T.used)}</b></label>
-      <div id="tolForm" ${pre.on ? "" : "hidden"}>
-        ${pSub ? `<p class="small muted">${esc(T.fromProfile)}</p>` : ""}
-        <div class="dose-form">
-          <label class="field"><span class="field__label">${esc(T.whenN)}</span><input class="input" type="number" min="0" step="any" id="tolN" value="${esc(pre.n)}"></label>
-          <label class="field"><span class="field__label">&nbsp;</span><select class="select" id="tolUnit">${["hours", "days", "weeks"].map((u) => `<option value="${u}" ${pre.unit === u ? "selected" : ""}>${esc(T[u])}</option>`).join("")}</select></label>
-          <label class="field"><span class="field__label">${esc(T.lastDose)}</span><input class="input" type="number" min="0" step="any" id="tolDose" value="${esc(pre.dose)}"></label>
-          <label class="field"><span class="field__label">${esc(T.pattern)}</span><select class="select" id="tolPat">${Object.entries(T.pat).map(([k, l]) => `<option value="${k}" ${pre.pat === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-          <label class="field" id="tolWeeksF"><span class="field__label">${esc(T.howLong)}</span><input class="input" type="number" min="1" max="520" id="tolWeeks" value="${esc(pre.weeks)}"></label>
-        </div>
-        <div id="tolOut" aria-live="polite"></div>
-      </div></div>`;
-    const $ = (id) => document.getElementById(id);
-    const calc = () => {
-      const pat = $("tolPat").value;
-      $("tolWeeksF").hidden = !["weekly", "multiweek", "daily"].includes(pat);
-      const n = parseFloat($("tolN").value);
-      if (!(n >= 0)) { $("tolOut").innerHTML = ""; return; }
-      const days = n * { hours: 1 / 24, days: 1, weeks: 7 }[$("tolUnit").value];
-      $("tolOut").innerHTML = resultHTML(d, pat, days, parseFloat($("tolWeeks").value) || 1);
+    const PR = window.WrotaProfile;
+    const draw = () => {
+      if (PR?.isLocked()) {
+        box.innerHTML = `<section class="tol"><h3>${esc(T.title)}</h3><p>${esc(T.lockedHint)}</p><div id="tolUnlock"></div></section>`;
+        PR.renderUnlock(document.getElementById("tolUnlock"), draw);
+        return;
+      }
+      const prof = PR?.get();
+      if (!prof) {
+        box.innerHTML = `<section class="tol tol--cta"><h3>${esc(T.title)}</h3>
+          <p>${esc(T.needProfile)}</p>
+          <p><a class="btn btn--blue" href="#/profile">${esc(T.goProfile)}</a></p></section>`;
+        return;
+      }
+      const sub = (prof.subs || []).find((x) => x.id === d.id);
+      if (!sub) {
+        box.innerHTML = `<section class="tol tol--cta"><h3>${esc(T.title)}</h3>
+          <p>${esc(T.notInProfile)}</p>
+          <form class="dose-form" id="tolAdd">
+            <label class="field"><span class="field__label">${esc(T.lastUseDate)}</span><input class="input" type="date" id="tolLast" max="${new Date().toISOString().slice(0, 10)}" required></label>
+            <label class="field"><span class="field__label">${esc(T.freq)}</span><select class="select" id="tolFreq">${Object.entries(PR.strings().freqOpts).map(([k, l]) => `<option value="${k}" ${k === "monthly" ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+            <button class="btn" type="submit">${esc(T.addToProfile)}</button>
+          </form>
+          <p class="small">${esc(T.addHint)} <a href="#/profile">${esc(T.goProfile)}</a></p></section>`;
+        document.getElementById("tolAdd").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const ok = await PR.upsertSub({ id: d.id, name: d.name, dose: "", unit: "mg", freq: document.getElementById("tolFreq").value, last: document.getElementById("tolLast").value, weeks: "" });
+          if (ok) draw();
+        });
+        return;
+      }
+      // we have a profile entry: estimate from it
+      const days = sub.last ? Math.max(0, (Date.now() - new Date(sub.last).getTime()) / 86400000) : null;
+      const pat = FREQ_PAT[sub.freq] || "monthly";
+      const weeks = parseFloat(sub.weeks) || 8;
+      const since = sub.last ? new Date(sub.last).toLocaleDateString(api.S.lang === "pl" ? "pl" : "en") : null;
+      box.innerHTML = `<section class="tol"><h3>${esc(T.title)}</h3>
+        <p class="card__meta">${esc(T.fromProfile)} ${esc(PR.strings().freqOpts[sub.freq] || "")}${since ? ` · ${esc(T.lastUseDate)}: ${esc(since)}` : ""}${sub.dose ? ` · ${esc(sub.dose)} ${esc(sub.unit || "")}` : ""} · <a href="#/profile">${esc(T.editInProfile)}</a></p>
+        ${days == null ? `<p>${esc(T.needLastUse)} <a href="#/profile">${esc(T.goProfile)}</a></p>` : `<div id="tolOut" aria-live="polite"></div>`}</section>`;
+      if (days == null) { currentCalc = null; return; }
+      const calc = () => { const o = document.getElementById("tolOut"); if (o) o.innerHTML = resultHTML(d, pat, days, weeks); };
+      currentCalc = calc;
+      calc();
     };
-    $("tolOn").addEventListener("change", (e) => { $("tolForm").hidden = !e.target.checked; calc(); });
-    ["tolN", "tolUnit", "tolDose", "tolPat", "tolWeeks"].forEach((id) => $(id).addEventListener("input", calc));
-    $("tolUnit").addEventListener("change", calc); $("tolPat").addEventListener("change", calc);
-    currentCalc = calc;
-    calc();
+    currentCalc = null;
+    currentDraw = draw;
+    draw();
   }
 
   function resultHTML(d, pat, days, weeks) {
     const api = A(), T = L(), esc = api.esc;
     const cat = category(d);
     const est = estimate(d, pat, days, weeks);
-    let html = `<div class="tol-result"><h3>${esc(T.title)}</h3>`;
+    let html = `<div class="tol-result">`;
     if (!est) html += `<p>${esc(T.noData)}</p>`;
     else if (est.none) html += `<p>${esc(T.noTol)}</p>`;
     else {

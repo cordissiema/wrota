@@ -208,3 +208,31 @@ label.btn { cursor: pointer; }
 
 /* Units must keep their case: uppercase "µg" renders as "MG" (1000× misread). */
 .dose-scale__marker-label, .dose-scale__value { text-transform: none; }
+
+/* ---------- Search modes + quick search groups ---------- */
+.mode-switch { display: inline-flex; flex-wrap: wrap; gap: var(--sp-1); padding: 4px; border: var(--bw) solid var(--c-ink); border-radius: var(--r-pill); }
+.mode-switch button {
+  min-height: 2.75rem; padding: 0 var(--sp-5); border: 0; border-radius: var(--r-pill);
+  background: transparent; color: var(--c-ink); font: var(--fw-black) var(--fs-sm)/1 var(--font-body);
+  text-transform: uppercase; letter-spacing: var(--tracking-label); cursor: pointer; touch-action: manipulation;
+}
+.mode-switch button[aria-selected="true"] { background: var(--c-accent-1); box-shadow: 3px 3px 0 var(--c-ink); }
+.linklike { border: 0; background: none; padding: 0; color: var(--c-accent-2-light); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.pill--dashed-ink { background: var(--c-card); border-style: dashed; color: var(--c-ink-muted); box-shadow: none; }
+.group-list { display: grid; gap: var(--sp-6); grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); align-items: start; }
+.group-card__title { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.group-card__items { list-style: none; margin: 0; padding: 0; columns: 2 9rem; column-gap: var(--sp-4); }
+.group-card__items li { break-inside: avoid; padding: 2px 0; font-weight: var(--fw-semibold); }
+.group-card__legal { font-size: var(--fs-xs); font-weight: var(--fw-black); color: var(--c-accent-1-ink); white-space: nowrap; }
+
+/* ---------- Multi-substance checker ---------- */
+.combo-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.combo-slot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: end; }
+.combo-slot__n {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 4px;
+  border: var(--bw) solid var(--c-ink); border-radius: 50%; background: var(--c-accent-2); font-weight: var(--fw-black);
+}
+.combo-slot:nth-child(even) .combo-slot__n { background: var(--c-accent-1); }
+.combo-actions { margin-top: var(--sp-4); }
+.tol--cta .btn { margin-top: var(--sp-2); }
+.tol h3 { margin-top: 0; }
