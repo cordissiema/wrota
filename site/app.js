@@ -339,7 +339,8 @@
       const lbl = gl.map(trGroup).join(" + ");
       return lbl ? ` <span class="muted small">(${esc(T.viaGroup)}: ${esc(lbl)})</span>` : "";
     };
-    return `<div class="verdict" style="background:${color}">${esc(a.name)} + ${esc(b.name)}: ${esc(top.label)}</div>
+    const dn = (x) => x.isGroup ? trGroup(x.name) : x.name;
+    return `<div class="verdict" style="background:${color}">${esc(dn(a))} + ${esc(dn(b))}: ${esc(top.label)}</div>
       <ul class="ix-list">${hits.map((h) => `<li><div>${sevBadge(h.sev, h.label)}<div class="muted small">${esc(h.src)}</div></div>
         <div class="ix-note">${h.note ? esc(h.note) + (h.src === "TripSit" && S.lang === "pl" ? ` <span class="tag grey">${T.enOnly}</span>` : "") : ""}${viaTxt(h)}
         ${h.sources && h.sources.length ? `<details><summary>${esc(T.tsRefs)} (${h.sources.length})</summary>${renderSources(h.sources)}</details>` : ""}</div></li>`).join("")}</ul>`;
