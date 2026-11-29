@@ -111,7 +111,9 @@ def log(*a):
 
 # ----------------------------------------------------------------------------- helpers
 
-GREEK = {"α": "a", "Α": "a", "β": "b", "Β": "b", "γ": "g", "δ": "d", "μ": "u", "µ": "u"}
+# letters that NFKD does not decompose: without these, "słomy" normalises to "somy"
+GREEK = {"α": "a", "Α": "a", "β": "b", "Β": "b", "γ": "g", "δ": "d", "μ": "u", "µ": "u",
+         "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ø": "o", "Ø": "O", "ß": "ss"}
 
 
 def norm(s):
@@ -406,8 +408,17 @@ def load_wikipedia(names, titles=None):
 
 # ----------------------------------------------------------------------------- PubChem
 
+def _pubchem_name_ok(query, title):
+    """PubChem name search is fuzzy: 'Coca' returns cocaine, 'DOx' returns doxorubicin.
+    Accept a by-name hit only when the returned compound title matches the query."""
+    q, t = norm(query), norm(title or "")
+    if not t:
+        return False
+    return q == t or (len(q) >= 6 and (q in t or t in q))
+
+
 def _pubchem_rec(p):
-    return {"cid": p["CID"], "formula": p.get("MolecularFormula"),
+    return {"cid": p["CID"], "formula": p.get("MolecularFormula"), "title": p.get("Title"),
             "mw": p.get("MolecularWeight"), "iupac": p.get("IUPACName"), "xlogp": p.get("XLogP")}
 
 
@@ -421,7 +432,7 @@ def load_pubchem(names, cids=None):
     log(f"PubChem: {len(by_cid)} by CID (batched) …")
     for batch in chunks(sorted(by_cid), 100):
         url = (f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{','.join(map(str, batch))}/property/"
-               f"MolecularFormula,MolecularWeight,IUPACName,XLogP/JSON")
+               f"MolecularFormula,MolecularWeight,IUPACName,XLogP,Title/JSON")
         r = fetch_json(url, delay=0.3, retries=3)
         for p in ((r or {}).get("PropertyTable") or {}).get("Properties") or []:
             for n in by_cid.get(p["CID"], []):
@@ -431,10 +442,13 @@ def load_pubchem(names, cids=None):
     for i, n in enumerate(names):
         q = urllib.parse.quote(n, safe="")
         url = (f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{q}/property/"
-               f"MolecularFormula,MolecularWeight,IUPACName,XLogP/JSON")
+               f"MolecularFormula,MolecularWeight,IUPACName,XLogP,Title/JSON")
         r = fetch_json(url, delay=0.22, retries=2)
         try:
-            out[n] = _pubchem_rec(r["PropertyTable"]["Properties"][0])
+            p = r["PropertyTable"]["Properties"][0]
+            if not _pubchem_name_ok(n, p.get("Title")):
+                raise ValueError("title mismatch")
+            out[n] = _pubchem_rec(p)
         except Exception:  # noqa
             pass
         if i % 100 == 0:
@@ -645,6 +659,51 @@ def match_erowid(name, aliases, vaults, exps):
 
 # ----------------------------------------------------------------------------- merge
 
+def merge_duplicates(records, wiki, legal, log, redirects):
+    """Several sources can describe one substance under different names (e.g. the Wikidata
+    medicine 'Hypericum perforatum' and the EMA herb 'St. John's Wort'). Records that resolve
+    to the same English Wikipedia article - or that carry an identical name - become one."""
+    groups = {}
+    for rid, r in records.items():
+        w = ((wiki.get(r["name"]) or {}).get("en") or {}).get("title")
+        groups.setdefault("w:" + w if w else "n:" + norm(r["name"]), []).append(rid)
+
+    def score(rid):
+        r = records[rid]
+        return (bool(r.get("pw")), bool(r.get("ts")), bool(r.get("herb")), bool(r.get("wd")),
+                not re.search(r"-\d+$", rid), -len(rid))
+
+    merged = 0
+    for key, rids in groups.items():
+        if len(rids) < 2:
+            continue
+        rids.sort(key=score, reverse=True)
+        prim, rest = records[rids[0]], rids[1:]
+        for oid in rest:
+            other = records[oid]
+            for slot in ("pw", "ts", "herb", "ctl"):
+                if not prim.get(slot) and other.get(slot):
+                    prim[slot] = other[slot]
+            if other.get("wd"):
+                if prim.get("wd"):
+                    prim["wd"]["atc"] = sorted(set(prim["wd"]["atc"]) | set(other["wd"]["atc"]))
+                    for f in ("cid", "pl", "plwiki", "enwiki"):
+                        prim["wd"][f] = prim["wd"].get(f) or other["wd"].get(f)
+                else:
+                    prim["wd"] = other["wd"]
+            prim.setdefault("alsoKnown", []).append(other["name"])
+            prim["alsoKnown"] += other.get("alsoKnown", [])
+            if oid in legal:  # keep the legal status of every merged record
+                legal.setdefault(prim["id"], [])
+                for e in legal.pop(oid):
+                    if e not in legal[prim["id"]]:
+                        legal[prim["id"]].append(e)
+            redirects[oid] = rids[0]
+            del records[oid]
+            merged += 1
+    log(f"Merged duplicates: {merged} records folded in ({len(records)} remain)")
+
+
 SRC_LETTER = {"psychonautwiki": "p", "tripsit": "t", "wikipedia": "w", "erowid": "e", "pubchem": "c", "pubmed": "m",
               "wikidata": "d", "openfda": "f", "ema": "h", "ddinter": "i"}
 
@@ -799,6 +858,13 @@ def merge():
             records[rid] = {"id": rid, "name": h["common"], "pw": None, "ts": None, "herb": h}
             for c in cands:
                 idx_add(c, rid)
+    for rid, r in records.items():
+        h = r.get("herb")
+        common = (h or {}).get("common", "").split(";")[0].strip()
+        if h and common and not r.get("pw") and not r.get("ts") and norm(r["name"]) != norm(common):
+            if re.fullmatch(r"[A-Z][a-z]+ [a-z\-]+", r["name"] or ""):  # Latin binomial
+                r.setdefault("alsoKnown", []).append(r["name"])
+                r["name"] = common
     log(f"Herbal monographs: {len(herbs)}")
 
     # ---- Polish legal status
@@ -863,6 +929,10 @@ def merge():
     names = [r["name"] for r in records.values()]
     wiki_titles = {r["name"]: (r.get("wd") or {}).get("enwiki") or r.get("wikiTitle") for r in records.values()}
     wiki = {} if "--skip-wiki" in ARGS else load_wikipedia(names, {k: v for k, v in wiki_titles.items() if v})
+    redirects = {}
+    merge_duplicates(records, wiki, legal, log, redirects)
+    names = [r["name"] for r in records.values()]
+
     pubchem = {} if "--skip-pubchem" in ARGS else load_pubchem(
         names, {r["name"]: (r.get("wd") or {}).get("cid") for r in records.values()})
 
@@ -951,6 +1021,17 @@ def merge():
             items.sort(key=lambda x: (lv_rank[x[1]], x[0].lower()))
             ddi_list = [[pn, lv[:2], prid] for pn, lv, prid in items]
         lg = legal.get(rid)
+        for e in lg or []:  # Polish names from the act ("KONOPI ZIELE", "MAKOWEJ SŁOMY WYCIĄGI")
+            for a in ([e.get("inn")] if e.get("inn") else []) + (e.get("names") or []):
+                a = re.sub(r"^[\s\-–]+|[\s\-–,]+$", "", (a or "").strip())
+                # the act mixes names with descriptive clauses; keep only name-shaped strings
+                if not (2 < len(a) <= 40) or len(a.split()) > 4 or re.search(
+                        r"\b(produkty|inne|jeżeli|oraz|także|przez|przy|lub|które|zawierające|rośliny)\b", a, re.I) \
+                        or norm(a) in ("nasiona", "susz", "wyciagi", "ekstrakty", "lisc", "ziele", "korzen", "kwiat"):
+                    continue
+                if norm(a) not in seen:
+                    seen.add(norm(a))
+                    al.append(a[:1] + a[1:].lower() if a.isupper() else a)
         legal_out = None
         if lg:
             legal_out = {"groups": sorted({e["group"] for e in lg}),
@@ -983,6 +1064,10 @@ def merge():
                 if a and norm(a) not in seen and len(al) < 45:
                     seen.add(norm(a))
                     al.append(a)
+        for a in r.get("alsoKnown") or []:
+            if a and norm(a) not in seen:
+                seen.add(norm(a))
+                al.append(a)
         if ctl:
             for a in ([ctl.get("inn")] if ctl.get("inn") else []) + (ctl.get("names") or []):
                 if a and norm(a) not in seen:
@@ -1063,9 +1148,10 @@ def merge():
             json.dump(detail, f, ensure_ascii=False, separators=(",", ":"))
 
         pl_title = ((wiki.get(name) or {}).get("pl") or {}).get("title")
-        idx_aliases = al[:25]
+        idx_aliases = al[:30]
         if pl_title and norm(pl_title) != norm(name) and len(pl_title) < 60:
-            idx_aliases = [re.sub(r"\s*\(.*\)$", "", pl_title)] + idx_aliases
+            plain = re.sub(r"\s*\(.*\)$", "", pl_title)
+            idx_aliases = [plain] + [a for a in idx_aliases if norm(a) != norm(plain)]
         index.append({
             "id": rid, "name": name, "aliases": idx_aliases,
             "classes": sorted(set(classes["psychoactive"] + classes["tripsit"])),
@@ -1086,6 +1172,13 @@ def merge():
     for fn in os.listdir(os.path.join(OUT, "s")):
         if fn not in keep:
             os.remove(os.path.join(OUT, "s", fn))
+    # old ids keep working after a merge, and a renamed record keeps its former slug
+    for rid, r in records.items():
+        for old in [slugify(x) for x in (r.get("alsoKnown") or [])] + [slugify(r["name"])]:
+            if old != rid and old not in records:
+                redirects.setdefault(old, rid)
+    with open(os.path.join(OUT, "redirects.json"), "w", encoding="utf-8") as f:
+        json.dump(redirects, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "combos.json"), "w", encoding="utf-8") as f:
         json.dump({"labels": TS_GROUP_LABELS, "combos": ts_combos}, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(OUT, "effects.json"), "w", encoding="utf-8") as f:

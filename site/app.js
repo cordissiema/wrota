@@ -18,6 +18,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s || "").toLowerCase()
     .replace(/[αΑ]/g, "a").replace(/[βΒ]/g, "b").replace(/[µμ]/g, "u")
+    .replace(/ł/g, "l").replace(/Ł/g, "l").replace(/đ/g, "d").replace(/ø/g, "o").replace(/ß/g, "ss")
     .normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
   const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   const fmt = (n) => {
@@ -31,7 +32,19 @@
     S.cache.set(url, p);
     return p;
   }
-  const getSub = (id) => getJSON(`data/s/${encodeURIComponent(id)}.json`);
+  async function getSub(id) {
+    try {
+      return await getJSON(`data/s/${encodeURIComponent(id)}.json`);
+    } catch (e) {
+      // ids change when duplicate records are merged - follow the redirect map
+      const to = (S.redirects || {})[id];
+      if (!to) throw e;
+      if (decodeURIComponent(location.hash.replace(/^#\/?s\//, "")) === id) {
+        location.replace(`#/s/${encodeURIComponent(to)}`);
+      }
+      return getJSON(`data/s/${encodeURIComponent(to)}.json`);
+    }
+  }
 
   // ------------------------------------------------------------------ dictionaries
   const CLASS_CANON = {
@@ -129,6 +142,7 @@
   // ------------------------------------------------------------------ search
   function searchIndex(q, cls, onlyDose, kind) {
     const nq = norm(q);
+    const words = String(q).split(/[\s,]+/).map(norm).filter((w) => w.length >= 3);
     const res = [];
     for (const s of S.index) {
       if (onlyDose && !s.dose) continue;
@@ -143,6 +157,11 @@
       else if (nn.includes(nq)) score = 50;
       else if (s.aliases.some((a) => norm(a).startsWith(nq))) score = 40;
       else if (nq.length >= 3 && s.aliases.some((a) => norm(a).includes(nq))) score = 20;
+      else if (words.length > 1) {
+        // every word must appear somewhere, so "ziele konopi" finds "KONOPI ZIELE"
+        const hay = norm(s.name) + "|" + s.aliases.map(norm).join("|");
+        if (words.every((w) => hay.includes(w))) score = 15;
+      }
       if (score >= 0) res.push([score + (s.dose ? 2 : 0) + (s.k.includes("p") ? 3 : 0) + (s.src.length), s]);
     }
     if (nq) res.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
@@ -1017,6 +1036,7 @@
       [S.index, S.combos, S.effects, S.meta] = await Promise.all([
         getJSON("data/index.json"), getJSON("data/combos.json"), getJSON("data/effects.json"), getJSON("data/meta.json"),
       ]);
+      S.redirects = await getJSON("data/redirects.json").catch(() => ({}));
     } catch (e) {
       $main.innerHTML = `<div class="card"><p>Could not load data (${esc(e.message)}). If you opened index.html directly, run a local server: <code>python3 -m http.server -d site</code></p></div>`;
       return;
