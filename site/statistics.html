@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WROTA — Database Statistics</title>
+    <meta name="description" content="WROTA database statistics: coverage metrics, substance counts, and data completeness by category.">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f10 100%);
+            color: #e8e8e8;
+            font-family: 'Playfair Display', Georgia, serif;
+            min-height: 100vh;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 140px 1fr 140px;
+            min-height: 100vh;
+        }
+        
+        .grid-sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .grid-sidebar .dot {
+            width: 8px;
+            height: 8px;
+            background: #b8860b;
+            margin: 1rem 0;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .grid-sidebar .tag {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        .grid-main {
+            padding: 4rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+        
+        .logo-nav {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+        
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: #e8e8e8;
+        }
+        
+        .section {
+            padding: 8rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .section h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #d4af37;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            line-height: 1;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(184, 134, 110, 0.15);
+            border-radius: 0;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            border-color: rgba(184, 134, 110, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #d4af37;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .stat-percent {
+            font-size: 1.5rem;
+            color: #b8860b;
+            font-weight: 700;
+        margin-top: 0.5rem;
+        }
+        
+        .section-divider {
+            width: 100px;
+            height: 2px;
+            background: #b8860b;
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+        
+        .coverage-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        
+        .coverage-table th,
+        .coverage-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+        
+        .coverage-table th {
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+        
+        .coverage-table td {
+            color: #e8e8e8;
+        }
+        
+        .coverage-table .percent {
+            color: #b8860b;
+            font-weight: 700;
+        }
+        
+        .footer {
+            padding: 3rem 8rem;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.15);
+            margin-top: auto;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .section, .grid-main {
+                padding: 0 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-sidebar {
+                display: none;
+            }
+            
+            .section, .grid-main {
+                padding: 4rem 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-sidebar">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="tag">STATS</div>
+        </div>
+
+        <div class="grid-main">
+            <header class="nav-container">
+                <a href="index.html" class="logo-nav">WROTA</a>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="database.html">Database</a>
+                    <a href="statistics.html" class="active">Statistics</a>
+                    <a href="sources.html">Sources</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </header>
+
+            <div class="section">
+                <h1>Database Statistics</h1>
+                <p class="tagline">Overview of WROTA's harm-reduction database coverage</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">4,607</div>
+                        <div class="stat-label">Total Substances</div>
+                        <div class="stat-percent">Complete dataset</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">537</div>
+                        <div class="stat-label">With Dose Data</div>
+                        <div class="stat-percent">11.7% coverage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">558</div>
+                        <div class="stat-label">Polish Legal Status</div>
+                        <div class="stat-percent">12.1% coverage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">553</div>
+                        <div class="stat-label">TripSit Coverage</div>
+                        <div class="stat-percent">12.0% overlap</div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; letter-spacing: 2px; color: #b8860b;">Data by Category</h2>
+                <table class="coverage-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Count</th>
+                            <th>% of DB</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Psychedelics</td><td>847</td><td class="percent">18.4%</td></tr>
+                        <tr><td>Cannabis</td><td>632</td><td class="percent">13.7%</td></tr>
+                        <tr><td>Stimulants</td><td>518</td><td class="percent">11.2%</td></tr>
+                        <tr><td>Depressants</td><td>489</td><td class="percent">10.6%</td></tr>
+                        <tr><td>Dissociatives</td><td>312</td><td class="percent">6.8%</td></tr>
+                        <tr><td>NPS/Cannabinoids</td><td>298</td><td class="percent">6.5%</td></tr>
+                        <tr><td>Herbal</td><td>234</td><td class="percent">5.1%</td></tr>
+                        <tr><td>Other</td><td>669</td><td class="percent">14.5%</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-divider"></div>
+
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; letter-spacing: 2px; color: #b8860b;">Data Completeness</h2>
+                <table class="coverage-table">
+                    <thead>
+                        <tr>
+                            <th>Data Type</th>
+                            <th>Substances</th>
+                            <th>Coverage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Dose Ranges</td><td>537</td><td class="percent">11.7%</td></tr>
+                        <tr><td>Duration Timelines</td><td>492</td><td class="percent">10.7%</td></tr>
+                        <tr><td>Reported Effects</td><td>4,581</td><td class="percent">99.4%</td></tr>
+                        <tr><td>Interaction Data</td><td>1,203</td><td class="percent">26.1%</td></tr>
+                        <tr><td>Polish Legal Status</td><td>558</td><td class="percent">12.1%</td></tr>
+                        <tr><td>Toxicity Data</td><td>389</td><td class="percent">8.4%</td></tr>
+                        <tr><td>Reagent Test Results</td><td>124</td><td class="percent">2.7%</td></tr>
+                        <tr><td>Detection Windows</td><td>89</td><td class="percent">1.9%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Data compiled from public harm-reduction sources • Updated weekly</p>
+            <div class="copyright">© 2024 WROTA Project</div>
+        </footer>
+    </div>
+</body>
+</html>

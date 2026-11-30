@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WROTA — Substance Details</title>
+    <meta name="description" content="Detailed harm-reduction information: dose ranges, effects, duration, toxicity, interactions, and legal status.">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f10 100%);
+            color: #e8e8e8;
+            font-family: 'Playfair Display', Georgia, serif;
+            min-height: 100vh;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 140px 1fr 140px;
+            min-height: 100vh;
+        }
+
+        .grid-sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .grid-sidebar .dot {
+            width: 8px;
+            height: 8px;
+            background: #b8860b;
+            margin: 1rem 0;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .grid-sidebar .tag {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        .grid-main {
+            padding: 4rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+
+        .logo-nav {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #e8e8e8;
+        }
+
+        .substance-detail {
+            flex: 1;
+        }
+
+        .substance-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+
+        .substance-name {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #e8e8e8;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .substance-class {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .substance-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .substance-section {
+            margin-bottom: 3rem;
+        }
+
+        .substance-section h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #b8860b;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .dose-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .dose-table th,
+        .dose-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+
+        .dose-table th {
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        .dose-table td {
+            color: #e8e8e8;
+        }
+
+        .dose-table .route {
+            font-weight: 500;
+        }
+
+        .dose-table .dose-range {
+            font-family: monospace;
+            color: #b8860b;
+        }
+
+        .duration-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .duration-table th,
+        .duration-table td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .duration-table th {
+            color: #b8860b;
+            font-weight: 500;
+        }
+
+        .duration-table td {
+            color: #b0b0b0;
+        }
+
+        .effect-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .effect-list li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #e8e8e8;
+            line-height: 1.6;
+        }
+
+        .effect-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.8rem;
+            width: 4px;
+            height: 4px;
+            background: #b8860b;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .interaction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .interaction-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(184, 134, 110, 0.15);
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+
+        .interaction-item:hover {
+            border-color: rgba(184, 134, 110, 0.3);
+        }
+
+        .interaction-icon {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .interaction-item.danger .interaction-icon { background: #ff4444; }
+        .interaction-item.unsafe .interaction-icon { background: #ffaa00; }
+        .interaction-item.caution .interaction-icon { background: #ffaa00; opacity: 0.7; }
+        .interaction-item.safe .interaction-icon { background: #00aa44; }
+
+        .interaction-name {
+            font-size: 0.9rem;
+            color: #e8e8e8;
+        }
+
+        .legal-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .legal-section ul li {
+            padding: 0.8rem 0;
+            padding-left: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer {
+            padding: 3rem 8rem;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.15);
+            margin-top: auto;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 1200px) {
+            .grid-main, .substance-detail {
+                padding: 0 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-sidebar {
+                display: none;
+            }
+
+            .substance-name {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .substance-detail {
+                padding: 4rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-sidebar">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="tag" id="substanceTag">SUBSTANCE</div>
+        </div>
+
+        <div class="grid-main">
+            <header class="nav-container">
+                <a href="index.html" class="logo-nav">WROTA</a>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="database.html">Database</a>
+                    <a href="statistics.html">Statistics</a>
+                    <a href="sources.html">Sources</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </header>
+
+            <div class="substance-detail" id="substanceContent">
+                <div class="substance-header">
+                    <h1 class="substance-name" id="substanceName">Loading...</h1>
+                    <div class="substance-class" id="substanceClass"></div>
+                    <div class="substance-meta" id="substanceMeta"></div>
+                </div>
+
+                <div class="substance-section">
+                    <h3>Reported Effects</h3>
+                    <ul class="effect-list" id="effectsList">
+                        <li class="loading">Loading effects...</li>
+                    </ul>
+                </div>
+
+                <div class="substance-section">
+                    <h3>Duration Timeline</h3>
+                    <table class="duration-table" id="durationTable">
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="substance-section">
+                    <h3>Legal Status</h3>
+                    <div class="legal-section" id="legalSection">
+                        <p class="loading">Loading legal information...</p>
+                    </div>
+                </div>
+
+                <div class="substance-section">
+                    <h3>Interactions</h3>
+                    <div class="interaction-grid" id="interactionsGrid">
+                        <p class="loading">Loading interaction data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Educational harm-reduction database • Data from public sources</p>
+            <div class="copyright">© 2024 WROTA Project</div>
+        </footer>
+    </div>
+
+    <script src="js/substance-app.js"></script>
+    <script>
+        // Get substance name from URL
+        const params = new URLSearchParams(window.location.search);
+        const substanceName = params.get('name') || 'LSD';
+
+        // Load substance data
+        async function loadSubstance() {
+            try {
+                const response = await fetch(`data/s/${substanceName}.json`);
+                const data = await response.json();
+
+                document.getElementById('substanceName').textContent = data.name;
+                document.getElementById('substanceTag').textContent = data.classes?.psychoactive?.[0] || 'SUBSTANCE';
+                document.getElementById('substanceClass').textContent = data.classes?.chemical?.join(', ') || '';
+
+                // Meta info
+                const meta = document.getElementById('substanceMeta');
+                meta.innerHTML = '';
+
+                if (data.aliases?.length > 0) {
+                    meta.innerHTML += `<span><strong>Also called:</strong> ${data.aliases.join(', ')}</span>`;
+                }
+
+                if (data.legal?.entries) {
+                    const plLegal = data.legal.entries.find(e => e.names?.some(n => n.toLowerCase().includes('lsd')));
+                    if (plLegal) {
+                        meta.innerHTML += `<span class="legal-badge">Poland: I-group (lp 64)</span>`;
+                    }
+                }
+
+                // Effects
+                const effectsList = document.getElementById('effectsList');
+                if (data.effects && data.effects.length > 0) {
+                    effectsList.innerHTML = data.effects.slice(0, 15).map(e => `<li>${e.name}</li>`).join('');
+                    if (data.effects.length > 15) {
+                        effectsList.innerHTML += `<li class="more-effects">+${data.effects.length - 15} more effects</li>`;
+                    }
+                } else {
+                    effectsList.innerHTML = '<li>No effects listed</li>';
+                }
+
+                // Duration
+                const durationTable = document.getElementById('durationTable').querySelector('tbody');
+                if (data.roas?.[0]?.duration) {
+                    const dur = data.roas[0].duration;
+                    const phases = [
+                        { name: 'Onset', data: dur.onset },
+                        { name: 'Comeup', data: dur.comeup },
+                        { name: 'Peak', data: dur.peak },
+                        { name: 'Offset', data: dur.offset },
+                        { name: 'Afterglow', data: dur.afterglow },
+                        { name: 'Total', data: dur.total }
+                    ];
+                    durationTable.innerHTML = phases.map(p => `
+                        <tr>
+                            <td class="route">${p.name}</td>
+                            <td class="dose-range">${p.data ? `${p.data.min}-${p.data.max} ${p.data.units}` : '—'}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    durationTable.innerHTML = '<tr><td colspan="2">No duration data</td></tr>';
+                }
+
+                // Legal
+                const legalSection = document.getElementById('legalSection');
+                if (data.legal) {
+                    legalSection.innerHTML = `
+                        <p><strong>Poland:</strong> Group I-P (Dziennik Ustaw 2026/1419)</p>
+                        <p>Legal: <a href="${data.legal.source}" target="_blank">Official Gazette</a></p>
+                    `;
+                } else {
+                    legalSection.innerHTML = '<p>No legal information available</p>';
+                }
+
+                // Interactions
+                const interactionsGrid = document.getElementById('interactionsGrid');
+                if (data.interactions) {
+                    const items = [];
+                    if (data.interactions.dangerous) items.push(...data.interactions.dangerous.map(i => ({ name: i, level: 'danger' })));
+                    if (data.interactions.unsafe) items.push(...data.interactions.unsafe.map(i => ({ name: i, level: 'unsafe' })));
+                    if (data.interactions.uncertain) items.push(...data.interactions.uncertain.map(i => ({ name: i, level: 'caution' })));
+                    if (data.interactions.synergistic) items.push(...data.interactions.synergistic.map(i => ({ name: i, level: 'safe' })));
+
+                    interactionsGrid.innerHTML = items.slice(0, 8).map(item => `
+                        <div class="interaction-item ${item.level}">
+                            <span class="interaction-icon"></span>
+                            <span class="interaction-name">${item.name}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    interactionsGrid.innerHTML = '<p style="color: #888; padding: 1rem;">No interaction data</p>';
+                }
+
+            } catch (e) {
+                document.getElementById('substanceContent').innerHTML = `
+                    <div class="substance-header">
+                        <h1 class="substance-name">Substance not found</h1>
+                    </div>
+                    <p class="section-text">The substance data could not be loaded. Please check the name and try again.</p>
+                `;
+            }
+        }
+
+        loadSubstance();
+    </script>
+</body>
+</html>

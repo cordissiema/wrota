@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WROTA — Data Sources</title>
+    <meta name="description" content="WROTA data sources: PsychonautWiki, TripSit, Wikipedia, PubChem, PubMed, Polish legal registers, and European herbal monographs.">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f10 100%);
+            color: #e8e8e8;
+            font-family: 'Playfair Display', Georgia, serif;
+            min-height: 100vh;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 140px 1fr 140px;
+            min-height: 100vh;
+        }
+        
+        .grid-sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .grid-sidebar .dot {
+            width: 8px;
+            height: 8px;
+            background: #b8860b;
+            margin: 1rem 0;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .grid-sidebar .tag {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        .grid-main {
+            padding: 4rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+        
+        .logo-nav {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+        
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: #e8e8e8;
+        }
+        
+        .section {
+            padding: 8rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .section h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #d4af37;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            line-height: 1;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .source-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .source-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(184, 134, 110, 0.15);
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+        
+        .source-card:hover {
+            border-color: rgba(184, 134, 110, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .source-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 0;
+            background: rgba(184, 134, 110, 0.1);
+            border: 1px solid rgba(184, 134, 110, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #b8860b;
+            flex-shrink: 0;
+        }
+        
+        .source-info h4 {
+            font-size: 1.2rem;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+        
+        .source-info p {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+        
+        .source-license {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .source-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .section-divider {
+            width: 100px;
+            height: 2px;
+            background: #b8860b;
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+        
+        .footer {
+            padding: 3rem 8rem;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.15);
+            margin-top: auto;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .section, .grid-main {
+                padding: 0 2rem;
+            }
+            
+            .source-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-sidebar {
+                display: none;
+            }
+            
+            .section, .grid-main {
+                padding: 4rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-sidebar">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="tag">SOURCES</div>
+        </div>
+
+        <div class="grid-main">
+            <header class="nav-container">
+                <a href="index.html" class="logo-nav">WROTA</a>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="database.html">Database</a>
+                    <a href="statistics.html">Statistics</a>
+                    <a href="sources.html" class="active">Sources</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </header>
+
+            <div class="section">
+                <h1>Data Sources</h1>
+                <p class="tagline">All data compiled from verified public harm-reduction sources</p>
+
+                <h2>Primary Harm Reduction Databases</h2>
+                <div class="source-list">
+                    <div class="source-card">
+                        <div class="source-icon">🔬</div>
+                        <div class="source-info">
+                            <h4>PsychonautWiki</h4>
+                            <p>Primary source for dose ranges, duration timelines, and reported effects. Open access database maintained by harm-reduction community.</p>
+                            <div class="source-license">License: CC BY-SA 4.0</div>
+                            <div class="source-meta">Last updated: 2024 • ~394 substances</div>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon">⚡</div>
+                        <div class="source-info">
+                            <h4>TripSit</h4>
+                            <p>Comprehensive substance database with interaction data, pharmacology, and receptor profiles. Maintained by harm-reduction organization.</p>
+                            <div class="source-license">License: CC BY-SA 4.0</div>
+                            <div class="source-meta">Last updated: 2024 • 555 substances</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>Government & Legal Sources</h2>
+                <div class="source-list">
+                    <div class="source-card">
+                        <div class="source-icon">🏛️</div>
+                        <div class="source-info">
+                            <h4>Polish Dziennik Ustaw</h4>
+                            <p>Official journal of Polish laws. Used for controlled substance schedules (Dziennik Ustaw 2026/1419 currently active).</p>
+                            <div class="source-license">License: Public</div>
+                            <div class="source-meta">Updated: 2026 • Legal statuses</div>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon">🇪🇺</div>
+                        <div class="source-info">
+                            <h4>EMA Herbal Monographs</h4>
+                            <p>European Medicines Agency monographs on herbal substances. Contains safety warnings and therapeutic indications.</p>
+                            <div class="source-license">License: EU Public Sector</div>
+                            <div class="source-meta">~140 monographs up-to-date</div>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon">🇺🇸</div>
+                        <div class="source-info">
+                            <h4>openFDA Labels</h4>
+                            <p>FDA drug label database. Contains clinical pharmacology, warnings, and interaction contraindications.</p>
+                            <div class="source-license">License: Public Domain</div>
+                            <div class="source-meta">Updated: 2025 • Major boxed warning updates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>Scientific Literature</h2>
+                <div class="source-list">
+                    <div class="source-card">
+                        <div class="source-icon">📚</div>
+                        <div class="source-info">
+                            <h4>PubMed</h4>
+                            <p>National Library of Medicine. Peer-reviewed research articles on pharmacology, toxicology, and clinical studies.</p>
+                            <div class="source-license">License: Public Domain</div>
+                            <div class="source-meta">Reference database, link-only approach for articles</div>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon">🔬</div>
+                        <div class="source-info">
+                            <h4>PubChem</h4>
+                            <p>Chemical information portal. Structures, properties, biological activities, and safety data.</p>
+                            <div class="source-license">License: Public Domain</div>
+                            <div class="source-meta">Updated: 2024</div>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon">🧪</div>
+                        <div class="source-info">
+                            <h4>openFDA DailyMed</h4>
+                            <p>Structured drug label information including warnings, contraindications, and adverse events.</p>
+                            <div class="source-license">License: Public Domain</div>
+                            <div class="source-meta">Updated: 2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>Wikimedia Sources</h2>
+                <div class="source-list">
+                    <div class="source-card">
+                        <div class="source-icon">🌐</div>
+                        <div class="source-info">
+                            <h4>Wikipedia EN</h4>
+                            <p>English Wikipedia articles on psychoactive substances. Cross-referenced with primary sources.</p>
+                            <div class="source-license">License: CC BY-SA 3.0</div>
+                            <div class="source-meta">Reference links, no original content</div>
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-icon">🇵🇱</div>
+                        <div class="source-info">
+                            <h4>Wikipedia PL</h4>
+                            <p>Polish-language Wikipedia articles. Particularly useful for European compounds and local context.</p>
+                            <div class="source-license">License: CC BY-SA 3.0</div>
+                            <div class="source-meta">Reference links only</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>Excluded Sources (NC/ND)</h2>
+                <div class="source-list">
+                    <div class="source-card">
+                        <div class="source-icon">↩️</div>
+                        <div class="source-info">
+                            <h4>Erowid</h4>
+                            <p>Included only as archive links due to Non-Commercial license restrictions.</p>
+                            <div class="source-license">License: CC BY-NC-ND 3.0 (excluded)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Data compiled from verified public harm-reduction sources • Updated weekly</p>
+            <div class="copyright">© 2024 WROTA Project</div>
+        </footer>
+    </div>
+</body>
+</html>

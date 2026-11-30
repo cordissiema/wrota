@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WROTA — Contact</title>
+    <meta name="description" content="Contact WROTA project: questions, corrections, or contributions to the harm-reduction database.">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f10 100%);
+            color: #e8e8e8;
+            font-family: 'Playfair Display', Georgia, serif;
+            min-height: 100vh;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 140px 1fr 140px;
+            min-height: 100vh;
+        }
+        
+        .grid-sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .grid-sidebar .dot {
+            width: 8px;
+            height: 8px;
+            background: #b8860b;
+            margin: 1rem 0;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .grid-sidebar .tag {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        .grid-main {
+            padding: 4rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+        
+        .logo-nav {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+        
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: #e8e8e8;
+        }
+        
+        .section {
+            padding: 8rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .section h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #d4af37;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            line-height: 1;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            color: #b8860b;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.3rem;
+            color: #e8e8e8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details p {
+            color: #888;
+            font-size: 1rem;
+        }
+        
+        .section-divider {
+            width: 100px;
+            height: 2px;
+            background: #b8860b;
+            margin: 4rem 0;
+            opacity: 0.5;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            color: #b8860b;
+        }
+        
+        .section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .section li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #c0c0c0;
+        }
+        
+        .section li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            width: 6px;
+            height: 6px;
+            background: #b8860b;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            padding: 3rem 8rem;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.15);
+            margin-top: auto;
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .section, .grid-main {
+                padding: 0 2rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-sidebar {
+                display: none;
+            }
+            
+            .section, .grid-main {
+                padding: 4rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-sidebar">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="tag">CONTACT</div>
+        </div>
+
+        <div class="grid-main">
+            <header class="nav-container">
+                <a href="index.html" class="logo-nav">WROTA</a>
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="database.html">Database</a>
+                    <a href="statistics.html">Statistics</a>
+                    <a href="sources.html">Sources</a>
+                    <a href="contact.html" class="active">Contact</a>
+                </nav>
+            </header>
+
+            <div class="section">
+                <h1>Contact</h1>
+                <p class="tagline">Questions, corrections, or contributions to the harm-reduction database</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>For questions, corrections, or contributions:</p>
+                            <p><strong>contact@wrota.org</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📖</div>
+                        <div class="contact-details">
+                            <h3>Contributing</h3>
+                            <p>We welcome data corrections and additions from verified sources. See our:</p>
+                            <p>Source methodology • GitHub repository</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h2>Important</h2>
+                <p>This database is for educational and harm-reduction purposes only. It is not medical advice:</p>
+                <ul>
+                    <li>Always research substances thoroughly before use</li>
+                    <li>Consult medical professionals for personal health decisions</li>
+                    <li>Check local laws before any substance-related activity</li>
+                    <li>Use testing kits to verify substance identity</li>
+                </ul>
+
+                <div class="section-divider"></div>
+
+                <h2>Project Sources</h2>
+                <p>Data compiled from verified public harm-reduction sources:</p>
+                <ul>
+                    <li><strong>PsychonautWiki</strong> — Primary dose and duration reference (CC BY-SA 4.0)</li>
+                    <li><strong>TripSit</strong> — Interaction and pharmacology data (CC BY-SA 4.0)</li>
+                    <li><strong>Wikipedia EN/PL</strong> — Substance information and history</li>
+                    <li><strong>PubChem</strong> — Chemical structures and properties (Public Domain)</li>
+                    <li><strong>PubMed</strong> — Research literature references</li>
+                    <li><strong>Polish Dziennik Ustaw</strong> — Controlled substance schedules</li>
+                    <li><strong>EMA/HMPC</strong> — European herbal monographs</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Educational harm-reduction database • Over 4,600 substances</p>
+            <div class="copyright">© 2024 WROTA Project • Data from public harm-reduction sources</div>
+        </footer>
+    </div>
+</body>
+</html>

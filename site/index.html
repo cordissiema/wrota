@@ -1,103 +1,113 @@
-<!doctype html>
-<html lang="pl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#111111">
-  <meta name="color-scheme" content="dark">
-  <title>Wrota</title>
-  <meta name="description" content="Edukacyjna baza wiedzy o substancjach: dawki, efekty, ryzyka, interakcje i status prawny w Polsce. Redukcja szkód.">
-  <meta name="robots" content="noindex">
-  <meta property="og:title" content="Wrota">
-  <meta property="og:description" content="Edukacyjna baza wiedzy o substancjach. Redukcja szkód.">
-  <meta property="og:image" content="https://cordissiema.github.io/wrota/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="fonts/bowlby-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/rubik-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="components.css">
-  <link rel="stylesheet" href="site.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WROTA — Substance Database</title>
+    <meta name="description" content="Educational harm-reduction database: dose ranges, effects, risks, interactions, and legal status in Poland. Over 4,600 substances.">
+    <meta name="robots" content="noindex">
+
+    <meta property="og:title" content="WROTA">
+    <meta property="og:description" content="Educational harm-reduction database: dose ranges, effects, risks, interactions, and legal status.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i="skip"></a>
+    <a class="skip-link" href="#main" data-i="skip">Skip to content</a>
 
-  <header class="topbar">
-    <div class="wrap topbar__inner">
-      <a class="logo" href="#/" translate="no">Wrota</a>
-      <nav class="nav nav--desktop" aria-label="Main">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="#/" data-nav="home" data-i="navSearch"></a></li>
-          <li><a class="nav__link" href="#/combo" data-nav="combo" data-i="navCombo"></a></li>
-          <li><a class="nav__link" href="#/profile" data-nav="profile" data-i="navProfile"></a></li>
-          <li><a class="nav__link" href="#/about" data-nav="about" data-i="navAbout"></a></li>
-        </ul>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Język / Language">
-        <button class="lang-switch__btn" type="button" lang="pl" aria-pressed="true" data-set-lang="pl">PL</button>
-        <button class="lang-switch__btn" type="button" lang="en" aria-pressed="false" data-set-lang="en">EN</button>
-      </div>
+    <header class="topbar">
+        <div class="wrap topbar__inner">
+            <a class="logo" href="index.html" translate="no">Wrota</a>
+            <nav class="nav nav--desktop" aria-label="Main">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="index.html" data-nav="home" data-i="navSearch">Substances</a></li>
+                    <li><a class="nav__link" href="#/combo" data-nav="combo" data-i="navCombo">Interaction checker</a></li>
+                    <li><a class="nav__link" href="index.html" data-nav="profile" data-i="navProfile">My profile</a></li>
+                    <li><a class="nav__link" href="index.html" data-nav="about" data-i="navAbout">About & sources</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch" role="group" aria-label="Język / Language">
+                <button class="lang-switch__btn" type="button" lang="pl" aria-pressed="true" data-set-lang="pl">PL</button>
+                <button class="lang-switch__btn" type="button" lang="en" aria-pressed="false" data-set-lang="en">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="alert-bar" role="note">
+        <div class="wrap alert-bar__inner">
+            <svg class="alert-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21z" fill="#111"/><path d="M12 9v5.5M12 17.5v.5" stroke="#FF3B4E" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <p id="emergency"></p>
+        </div>
     </div>
-    <div class="wrap nav-mobile">
-      <nav class="nav nav--scroll" aria-label="Main (mobile)">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="#/" data-nav="home" data-i="navSearch"></a></li>
-          <li><a class="nav__link" href="#/combo" data-nav="combo" data-i="navCombo"></a></li>
-          <li><a class="nav__link" href="#/profile" data-nav="profile" data-i="navProfile"></a></li>
-          <li><a class="nav__link" href="#/about" data-nav="about" data-i="navAbout"></a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
 
-  <div class="alert-bar" role="note">
-    <div class="wrap alert-bar__inner">
-      <svg class="alert-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 21h21z" fill="#111"/><path d="M12 9v5.5M12 17.5v.5" stroke="#FF3B4E" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <p id="emergency"></p>
-    </div>
-  </div>
+    <div class="checker" aria-hidden="true"></div>
 
-  <div class="checker" aria-hidden="true"></div>
+    <main id="main" class="main wrap" tabindex="-1">
+        <div class="hero">
+            <h1 class="hero__title"><span>Harm Reduction</span> Database</h1>
+            <p class="hero__tagline">Learn about substances: doses, effects, risks, interactions, and legal status in Poland.</p>
 
-  <main id="main" class="main wrap" tabindex="-1"></main>
+            <div class="search-filter">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search substances (e.g. LSD, MDMA, cannabis)…" aria-label="Search substances">
+            </div>
 
-  <div class="checker" aria-hidden="true"></div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">4,607</div>
+                    <div class="stat-label">Total Substances</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">537</div>
+                    <div class="stat-label">With Dose Data</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">558</div>
+                    <div class="stat-label">Polish Legal Status</div>
+                </div>
+            </div>
+        </div>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <div>
-        <p class="site-footer__brand" translate="no">Wrota</p>
-        <p style="margin-top:var(--sp-4)" data-i="footerTagline"></p>
-      </div>
-      <nav class="site-footer__nav" aria-labelledby="f-db">
-        <h2 id="f-db" class="site-footer__heading" data-i="footerDb"></h2>
-        <ul>
-          <li><a href="#/" data-i="navSearch"></a></li>
-          <li><a href="#/combo" data-i="navCombo"></a></li>
-        </ul>
-      </nav>
-      <nav class="site-footer__nav" aria-labelledby="f-info">
-        <h2 id="f-info" class="site-footer__heading" data-i="footerInfo"></h2>
-        <ul>
-          <li><a href="#/profile" data-i="navProfile"></a></li>
-          <li><a href="#/about" data-i="navAbout"></a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__legal">
-        <p id="attribution"></p>
-        <p id="built"></p>
-      </div>
-    </div>
-  </footer>
+        <div id="substanceGrid" class="substance-grid loading">
+            <!-- Substances will be loaded dynamically -->
+        </div>
+    </main>
 
-  <script src="i18n.js"></script>
-  <script src="app.js"></script>
-  <script src="profile.js"></script>
-  <script src="tolerance.js"></script>
+    <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+            <div>
+                <p class="site-footer__brand" translate="no">Wrota</p>
+                <p style="margin-top:var(--sp-4)" data-i="footerTagline"></p>
+            </div>
+            <nav class="site-footer__nav" aria-labelledby="f-db">
+                <h2 id="f-db" class="site-footer__heading" data-i="footerDb"></h2>
+                <ul>
+                    <li><a href="index.html" data-i="navSearch">Substances</a></li>
+                    <li><a href="#" data-i="navCombo">Interaction checker</a></li>
+                </ul>
+            </nav>
+            <nav class="site-footer__nav" aria-labelledby="f-info">
+                <h2 id="f-info" class="site-footer__heading" data-i="footerInfo"></h2>
+                <ul>
+                    <li><a href="index.html" data-i="navProfile">My profile</a></li>
+                    <li><a href="index.html" data-i="navAbout">About & sources</a></li>
+                </ul>
+            </nav>
+            <div class="site-footer__legal">
+                <p id="attribution"></p>
+                <p id="built"></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="app.min.js"></script>
+    <script src="profile.min.js"></script>
+    <script src="tolerance.min.js"></script>
 </body>
 </html>
