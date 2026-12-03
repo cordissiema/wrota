@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WROTA - Public harm-reduction data on psychoactive substances. Polish/English database of dose ranges, effects, toxicity, and legal status.">
+    <title>WROTA • About</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <a href="index.html" class="logo">WROTA</a>
+            <nav class="nav">
+                <a href="index.html" class="nav__link">Home</a>
+                <a href="database.html" class="nav__link">Database</a>
+                <a href="statistics.html" class="nav__link">Statistics</a>
+                <a href="about.html" class="nav__link nav__link--active">About</a>
+                <a href="sources.html" class="nav__link">Sources</a>
+                <a href="contact.html" class="nav__link">Contact</a>
+            </nav>
+            <div class="lang-switch">
+                <button class="lang-btn lang-btn--active" data-lang="pl">PL</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" style="margin-top: 80px;">
+        <div class="hero__content">
+            <h1 class="hero__title">About WROTA</h1>
+            <p class="hero__subtitle">Harm Reduction Database • Educational Project</p>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <div class="container">
+            <div class="detail-content">
+                <section class="detail-section">
+                    <h2 class="detail-section__title">What is WROTA?</h2>
+                    <p>WROTA (Wrocławska Inicjatywa Trzeźwości i Dbania o Zdrowie) is a static web application that compiles public harm-reduction data on psychoactive substances. It serves as an educational resource for individuals and communities seeking reliable information about substance use.</p>
+
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Key Features:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Dose ranges per route of administration</li>
+                        <li>Duration timelines (onset, peak, come-down, total)</li>
+                        <li>Reported subjective effects</li>
+                        <li>Toxicity information and safety data</li>
+                        <li>Tolerance development patterns</li>
+                        <li>Substance interactions and contraindications</li>
+                        <li>Legal status databases including Polish regulations</li>
+                    </ul>
+                </section>
+
+                <section class="detail-section">
+                    <h2 class="detail-section__title">Source Data</h2>
+                    <p>The database aggregates information from over 10 public and academic sources:</p>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li><strong>PsychonautWiki</strong> - Comprehensive harm reduction database</li>
+                        <li><strong>TripSit</strong> - Community-driven substance information</li>
+                        <li><strong>Wikipedia (EN/PL)</strong> - General reference and overview</li>
+                        <li><strong>PubChem</strong> - Chemical structure and composition data</li>
+                        <li><strong>PubMed</strong> - Scientific literature and research papers</li>
+                        <li><strong>Wikidata</strong> - Structured knowledge base</li>
+                        <li><strong>openFDA / DailyMed</strong> - FDA drug labels and information</li>
+                        <li><strong>EMA / HMPC</strong> - European Medicines Agency monographs</li>
+                        <li><strong>Polish controlled-substance lists (Dziennik Ustaw)</strong> - Legal status</li>
+                    </ul>
+                </section>
+
+                <section class="detail-section">
+                    <h2 class="detail-section__title">Methodology</h2>
+                    <p>Data is collected, verified, and organized through a systematic process:</p>
+                    <ol style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Weekly scraping of primary sources for updates</li>
+                        <li>Cross-referencing multiple sources for accuracy</li>
+                        <li>Manual review of conflicting or unclear information</li>
+                        <li>Community feedback integration where available</li>
+                        <li>Regular database audits to maintain quality</li>
+                    </ol>
+
+                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Polish Legal Status Specifics:</h3>
+                    <p>Polish legal classifications are updated based on the official <em>Dziennik Ustaw</em> (Journal of Laws), which publishes <strong>Obwieszczenia</strong> (Circulars) regarding controlled substances. The database tracks these as they are published.</p>
+                </section>
+
+                <section class="detail-section">
+                    <h2 class="detail-section__title">Disclaimer</h2>
+                    <p class="license-box license-box--large">
+                        <strong>WROTA is NOT medical advice.</strong><br>
+                        This is an educational resource only. The information provided should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always consult with qualified healthcare professionals for any health-related concerns. Harm reduction is compassionate and evidence-based – use this information responsibly.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__brand">
+                <h3>WROTA</h3>
+                <p>Harm Reduction Database • Public Education</p>
+            </div>
+            <div class="footer__links">
+                <a href="about.html" class="footer__link footer__link--active">About</a>
+                <a href="sources.html" class="footer__link">Sources</a>
+                <a href="contact.html" class="footer__link">Contact</a>
+            </div>
+            <div class="footer__note">
+                <p>Not medical advice • Educational resource only</p>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>&copy; 2026 WROTA Project • Built in Białystok, Poland • <a href="https://github.com/anthropics/claude-code">Powered by Claude</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation observer for detail sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            // Observe detail sections
+            document.querySelectorAll('.detail-section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
