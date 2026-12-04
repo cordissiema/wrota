@@ -6,7 +6,7 @@
     <meta name="description" content="WROTA - Source data and licensing information for the harm reduction database.">
     <title>WROTA • Sources & Licensing</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles-enhanced.css">
 </head>
 <body>
     <header class="header">
@@ -21,13 +21,13 @@
                 <a href="contact.html" class="nav__link">Contact</a>
             </nav>
             <div class="lang-switch" role="group" aria-label="Language">
-                <button class="lang-switch__btn" type="button" lang="pl" aria-pressed="true">PL</button>
-                <button class="lang-switch__btn" type="button" lang="en" aria-pressed="false">EN</button>
+                <button class="lang-btn lang-btn--active" data-lang="pl">PL</button>
+                <button class="lang-btn" data-lang="en">EN</button>
             </div>
         </div>
     </header>
 
-    <section class="hero" style="margin-top: 80px;">
+    <section class="hero">
         <div class="hero__content">
             <h1 class="hero__title">Sources & Licensing</h1>
             <p class="hero__subtitle">Data sources and their respective licenses</p>
@@ -40,9 +40,9 @@
                 <section class="detail-section">
                     <h2 class="detail-section__title">Primary Data Sources</h2>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">PsychonautWiki</h3>
+                    <h3 class="detail-section__subtitle">PsychonautWiki</h3>
                     <p>Comprehensive harm reduction database with detailed substance information including:</p>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <ul class="detail-list">
                         <li>Dose ranges by route of administration</li>
                         <li>Duration timelines (onset, peak, duration)</li>
                         <li>Subjective effects reports</li>
@@ -54,9 +54,9 @@
                         <strong>License:</strong> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>
                     </p>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">TripSit</h3>
+                    <h3 class="detail-section__subtitle">TripSit</h3>
                     <p>Community-driven substance information platform with:</p>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <ul class="detail-list">
                         <li>Substance profiles and chemical properties</li>
                         <li>Drug combination charts and interactions</li>
                         <li>Toxicity profiles and harm reduction tips</li>
@@ -67,8 +67,8 @@
                         <strong>License:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>
                     </p>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Wikipedia (English & Polish)</h3>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <h3 class="detail-section__subtitle">Wikipedia (English & Polish)</h3>
+                    <ul class="detail-list">
                         <li>General reference and substance overviews</li>
                         <li>Historical context and cultural references</li>
                         <li>Pharmacology articles</li>

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="WROTA - Public harm-reduction data on psychoactive substances. Polish/English database of dose ranges, effects, toxicity, and legal status.">
     <title>WROTA • Database</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles-enhanced.css">
 </head>
 <body>
     <header class="header">
@@ -20,20 +20,19 @@
                 <a href="sources.html" class="nav__link">Sources</a>
                 <a href="contact.html" class="nav__link">Contact</a>
             </nav>
-            <div class="lang-switch" role="group" aria-label="Language">
-                <button class="lang-switch__btn" type="button" lang="pl" aria-pressed="true">PL</button>
-                <button class="lang-switch__btn" type="button" lang="en" aria-pressed="false">EN</button>
+            <div class="lang-switch">
+                <button class="lang-btn lang-btn--active" data-lang="pl">PL</button>
+                <button class="lang-btn" data-lang="en">EN</button>
             </div>
         </div>
     </header>
 
-    <section class="hero" style="margin-top: 80px;">
+    <section class="hero">
         <div class="hero__content">
-            <h1 class="hero__title">Substance Database</h1>
+            <h1 class="hero__title"><span>Substance Database</span></h1>
             <p class="hero__subtitle">Browse all substances in the harm reduction database</p>
             <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="Search substances...">
-                <button class="search-btn">🔍</button>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search substances (e.g. LSD, MDMA, cannabis)…" aria-label="Search substances">
             </div>
         </div>
     </section>
@@ -42,7 +41,7 @@
         <div class="container">
             <div class="stats-grid" id="dbStats">
                 <div class="stat-card">
-                    <div class="stat-value" id="dbTotal">0</div>
+                    <div class="stat-number" id="dbTotal">0</div>
                     <div class="stat-label">Total Substances</div>
                 </div>
                 <div class="stat-card">
@@ -56,63 +55,66 @@
             </div>
 
             <div class="tables-section" id="tablesSection">
-                <!-- Tables populated by JavaScript -->
             </div>
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__brand">
-                <h3>WROTA</h3>
-                <p>Harm Reduction Database • Public Education</p>
-            </div>
-            <div class="footer__links">
-                <a href="about.html" class="footer__link">About</a>
-                <a href="sources.html" class="footer__link">Sources</a>
-                <a href="contact.html" class="footer__link">Contact</a>
-            </div>
-            <div class="footer__note">
-                <p>Not medical advice • Educational resource only</p>
-            </div>
+    <footer class="site-footer">
+        <div class="site-footer__brand">
+            <h3>WROTA</h3>
+            <p>Harm Reduction Database • Public Education • Built in Białystok, Poland • Updated weekly</p>
+        </div>
+        <div class="footer__links">
+            <a href="about.html">About</a>
+            <a href="sources.html">Sources</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer__note">
+            <p>Not medical advice • Educational resource only • Over 4,600 substances in database</p>
         </div>
         <div class="footer__bottom">
-            <p>&copy; 2026 WROTA Project • Built in Białystok, Poland • <a href="https://github.com/anthropics/claude-code">Powered by Claude</a></p>
+            <p>&copy; 2026 WROTA Project • <a href="https://github.com/anthropics/claude-code">Powered by Claude</a></p>
         </div>
     </footer>
 
     <script src="js/database.js"></script>
     <script>
-        // Scroll animation observer for table rows
-        document.addEventListener('DOMContentLoaded', function() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0)';
-                        }, index * 50);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
+        var substances = [];
 
-            // Observe existing and future table rows
-            const tableSection = document.getElementById('tablesSection');
-            const observer2 = new MutationObserver(() => {
-                const tbody = document.querySelector('#dbTableBody');
-                if (tbody) {
-                    tbody.querySelectorAll('tr').forEach(row => {
-                        row.style.opacity = '0';
-                        row.style.transform = 'translateY(20px)';
-                        row.style.transition = 'all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)';
-                        observer.observe(row);
-                    });
-                    observer2.disconnect();
-                }
+        fetch('data/substances.json')
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                substances = data.substances || data;
+                loadStats();
+            })
+            .catch(function(error) {
+                console.error('Error loading substances:', error);
             });
 
-            observer2.observe(tableSection, { childList: true, subtree: true });
+        function loadStats() {
+            var dbTotalEl = document.getElementById('dbTotal');
+            var dbDoseEl = document.getElementById('dbDose');
+            var dbPLEl = document.getElementById('dbPL');
+
+            dbTotalEl.textContent = substances.length.toLocaleString();
+            dbDoseEl.textContent = substances.filter(function(s) { return s.dose && Object.keys(s.dose).length > 0; }).length.toLocaleString();
+            dbPLEl.textContent = substances.filter(function(s) { return s.polish_legal; }).length.toLocaleString();
+        }
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.stat-card').forEach(function(card) {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
         });
     </script>
 </body>

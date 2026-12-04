@@ -6,7 +6,7 @@
     <meta name="description" content="WROTA - Contact information for the harm reduction database project.">
     <title>WROTA • Contact</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles-enhanced.css">
 </head>
 <body>
     <header class="header">
@@ -21,13 +21,13 @@
                 <a href="contact.html" class="nav__link nav__link--active">Contact</a>
             </nav>
             <div class="lang-switch" role="group" aria-label="Language">
-                <button class="lang-switch__btn" type="button" lang="pl" aria-pressed="true">PL</button>
-                <button class="lang-switch__btn" type="button" lang="en" aria-pressed="false">EN</button>
+                <button class="lang-btn lang-btn--active" data-lang="pl">PL</button>
+                <button class="lang-btn" data-lang="en">EN</button>
             </div>
         </div>
     </header>
 
-    <section class="hero" style="margin-top: 80px;">
+    <section class="hero">
         <div class="hero__content">
             <h1 class="hero__title">Contact</h1>
             <p class="hero__subtitle">Get in touch with the WROTA project</p>
@@ -40,12 +40,12 @@
                 <section class="detail-section">
                     <h2 class="detail-section__title">Project Information</h2>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">About the Project</h3>
+                    <h3 class="detail-section__subtitle">About the Project</h3>
                     <p>WROTA (Wrocławska Inicjatywa Trzeźwości i Dbania o Zdrowie) is an open-source harm reduction database project. This is a free educational resource compiled from public data sources.</p>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">How to Contribute</h3>
+                    <h3 class="detail-section__subtitle">How to Contribute</h3>
                     <p>The project welcomes contributions for data accuracy and completeness:</p>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <ul class="detail-list">
                         <li><strong>Data corrections:</strong> Report inaccuracies via the issues page</li>
                         <li><strong>New substances:</strong> Submit information from reliable sources</li>
                         <li><strong>Translations:</strong> Help translate content for Polish and English</li>
@@ -56,7 +56,7 @@
                 <section class="detail-section">
                     <h2 class="detail-section__title">Contact Methods</h2>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Important Notice</h3>
+                    <h3 class="detail-section__subtitle">Important Notice</h3>
                     <div class="license-box license-box--large">
                         <p><strong>DISCLAIMER:</strong> This is an informational database. I cannot provide:</p>
                         <ul style="margin-left: 1.5rem; line-height: 1.8; margin-top: 0.5rem;">
@@ -68,18 +68,18 @@
                         <p style="margin-top: 1rem; margin-bottom: 0;">If you are in crisis or need immediate help, please contact emergency services or local support services.</p>
                     </div>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">For Data Issues & Corrections</h3>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <h3 class="detail-section__subtitle">For Data Issues & Corrections</h3>
+                    <ul class="detail-list">
                         <li><strong>GitHub Issues:</strong> <a href="https://github.com/anthropics/claude-code" target="_blank">Check the project repository</a> for issue tracking</li>
                         <li><strong>Source attribution:</strong> Verify data against primary sources when possible</li>
                     </ul>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">For Educational & Research Inquiries</h3>
+                    <h3 class="detail-section__subtitle">For Educational & Research Inquiries</h3>
                     <p>Please refer to the <a href="about.html">About</a> page for project methodology and sources.</p>
 
-                    <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Emergency & Crisis Support</h3>
+                    <h3 class="detail-section__subtitle">Emergency & Crisis Support</h3>
                     <p>If you or someone you know is in crisis:</p>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <ul class="detail-list">
                         <li><strong>Poland:</strong> Telefon zaufania 116 123 (24/7 helpline)</li>
                         <li><strong>Europe-wide:</strong> +800 116 123 (EU-wide crisis line)</li>
                         <li><strong>National Suicide Prevention Lifeline:</strong> 988 (US)</li>
@@ -90,7 +90,7 @@
                 <section class="detail-section">
                     <h2 class="detail-section__title">Harm Reduction Resources</h2>
                     <p>For harm reduction information and community support:</p>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <ul class="detail-list">
                         <li><a href="https://erowid.org/" target="_blank">Erowid</a> - Drug information archive</li>
                         <li><a href="https://www.psychonautwiki.org/" target="_blank">PsychonautWiki</a> - Community harm reduction</li>
                         <li><a href="https://tripSit.me/" target="_blank">TripSit</a> - Substance information and safety</li>

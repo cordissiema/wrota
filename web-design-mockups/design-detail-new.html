@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design #3 Enhanced: Luxury Dark Editorial (High Quality)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #121212 50%, #0f0f10 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            letter-spacing: 0.015em;
+            line-height: 1.6;
+            background-attachment: fixed;
+        }
+
+        /* Editorial-style grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 140px 1fr 140px;
+            min-height: 100vh;
+        }
+
+        .grid-sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            gap: 1.5rem;
+        }
+
+        .grid-sidebar .dot {
+            width: 8px;
+            height: 8px;
+            background: #b8860b;
+            margin: 1rem 0;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 3s infinite;
+        }
+
+        .grid-sidebar .tag {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+            text-shadow: 0 0 20px rgba(184, 134, 110, 0.1);
+        }
+
+        .grid-main {
+            padding: 4rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .grid-main h1 {
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            letter-spacing: -2px;
+            line-height: 0.95;
+            text-align: left;
+            background: linear-gradient(180deg, #e8e8e8, #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-main h1 span {
+            color: #d4af37;
+            display: block;
+            letter-spacing: 0;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #b0b0b0;
+            font-style: italic;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            line-height: 1.9;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .nav-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1.5rem 8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-nav {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .logo-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s ease;
+        }
+
+        .logo-nav:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .cta-button {
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            border-radius: 0;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            background: #d4af37;
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.25);
+        }
+
+        .section {
+            padding: 8rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4rem;
+            letter-spacing: 4px;
+            text-align: left;
+            line-height: 1;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, #b8860b, #d4af37);
+            opacity: 0.8;
+        }
+
+        .section-text {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .section-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .divider-thick {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, #b8860b, #d4af37);
+            margin: 6rem 0;
+            opacity: 0.5;
+            filter: blur(1px);
+        }
+
+        .quote-block {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(184, 134, 110, 0.02) 100%);
+            padding: 3rem;
+            border-left: 6px solid #d4af37;
+            margin: 5rem 0;
+            border-radius: 0 15px 15px 0;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(184, 134, 110, 0.1);
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #ffffff;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .quote-text::before {
+            content: """;
+            position: absolute;
+            top: -30px;
+            left: -20px;
+            font-size: 8rem;
+            color: rgba(184, 134, 110, 0.1);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .quote-author {
+            font-weight: 500;
+            color: #d4af37;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .quote-title {
+            font-size: 0.9rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(184, 134, 110, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-item:hover {
+            background: linear-gradient(135deg, rgba(184, 134, 110, 0.05), rgba(212, 175, 55, 0.02));
+            transform: translateY(-8px);
+            border-color: rgba(184, 134, 110, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #b8860b;
+            margin-bottom: 1rem;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(184, 134, 110, 0.3);
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            font-weight: 500;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .feature-desc {
+            color: #777;
+            font-size: 0.9rem;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .footer {
+            padding: 4rem 8rem;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.15);
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .grid-main, .section {
+                padding: 0 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-sidebar {
+                display: none;
+            }
+
+            .section, .grid-main {
+                padding: 4rem 2rem;
+            }
+
+            .features-grid {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-sidebar">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="tag">EDITORIAL</div>
+        </div>
+
+        <div class="grid-main">
+            <header class="nav-container">
+                <div class="logo-nav">WROTA</div>
+                <nav class="nav-links">
+                    <a href="#">Database</a>
+                    <a href="#">Effects</a>
+                    <a href="#">Methodology</a>
+                    <a href="#">Sources</a>
+                </nav>
+                <button class="cta-button">Explore Database</button>
+            </header>
+
+            <h1><span>Harm Reduction</span> Database</h1>
+            <p class="tagline">Educational data on psychoactive substances: doses, effects, risks, interactions, and legal status in Poland</p>
+
+            <div class="section">
+                <h2 class="section-title">EDITORIAL</h2>
+                <div class="section-text">
+                    <p>WROTA compiles public harm-reduction data on psychoactive substances from 10+ free sources including PsychonautWiki, TripSit, Wikipedia, PubChem, PubMed, and Polish government databases.</p>
+                    <p>Our mission is to provide accurate, accessible information for harm reduction and education. This is not medical advice - always consult healthcare professionals for medical concerns.</p>
+                </div>
+
+                <div class="divider-thick"></div>
+
+                <blockquote class="quote-block">
+                    <p class="quote-text">"Knowledge is power. Information is freedom. Harm reduction is care."</p>
+                    <p class="quote-author">WROTA Project<br>
+                    <span class="quote-title">Educational Resource</span></p>
+                </blockquote>
+
+                <div class="section-text">
+                    <p>The database contains over 4,600 substances with verified dose ranges, duration timelines, reported effects, toxicity data, tolerance information, and interactions. Polish legal status is tracked from official Dziennik Ustaw announcements.</p>
+                </div>
+
+                <h3 class="section-title" style="margin-top: 6rem; font-size: 2rem; color: #b8860b;">PROCESS</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-number">01</div>
+                        <h3 class="feature-title">Research</h3>
+                        <p class="feature-desc">Verified from primary and secondary sources</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">02</div>
+                        <h3 class="feature-title">Compile</h3>
+                        <p class="feature-desc">Curated data with cross-references</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">03</div>
+                        <h3 class="feature-title">Publish</h3>
+                        <p class="feature-desc">Publicly accessible educational resource</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Educational harm reduction database • Built in Białystok, Poland • Updated weekly</p>
+        <p class="copyright">© 2026 WROTA Project • Not medical advice • Educational resource only</p>
+    </footer>
+</body>
+</html>

@@ -6,7 +6,7 @@
     <meta name="description" content="WROTA - Statistics and overview of the harm reduction database.">
     <title>WROTA • Statistics</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles-enhanced.css">
 </head>
 <body>
     <header class="header">
@@ -27,9 +27,9 @@
         </div>
     </header>
 
-    <section class="hero" style="margin-top: 80px;">
+    <section class="hero">
         <div class="hero__content">
-            <h1 class="hero__title">Database Statistics</h1>
+            <h1 class="hero__title"><span>Database Statistics</span></h1>
             <p class="hero__subtitle">Overview of substance data and coverage</p>
         </div>
     </section>
@@ -38,49 +38,47 @@
         <div class="container">
             <div class="detail-content">
                 <section class="detail-section">
-                    <h2 class="detail-section__title">Overview</h2>
-                    <p>WROTA compiles public harm-reduction data on psychoactive substances from multiple sources. Below are statistics about the current database coverage.</p>
+                    <h2 class="detail-title">Overview</h2>
+                    <p class="alert-bar">WROTA compiles public harm-reduction data on psychoactive substances from multiple sources. Below are statistics about the current database coverage.</p>
 
-                    <div id="statsContent" style="margin-top: 1.5rem;">
-                        <div class="stats-grid">
-                            <div class="stat-card">
-                                <div class="stat-value" id="totalSubstances">Loading...</div>
-                                <div class="stat-label">Total Substances</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-value" id="withDoseData">Loading...</div>
-                                <div class="stat-label">With Dose Data</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-value" id="withPLStatus">Loading...</div>
-                                <div class="stat-label">Polish Legal Status</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-value" id="withDuration">Loading...</div>
-                                <div class="stat-label">With Duration Data</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-value" id="withEffects">Loading...</div>
-                                <div class="stat-label">With Effects</div>
-                            </div>
+                    <div id="statsContent" class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalSubstances">Loading...</div>
+                            <div class="stat-label">Total Substances</div>
                         </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="withDoseData">Loading...</div>
+                            <div class="stat-label">With Dose Data</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="withPLStatus">Loading...</div>
+                            <div class="stat-label">Polish Legal Status</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="withDuration">Loading...</div>
+                            <div class="stat-label">With Duration Data</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="withEffects">Loading...</div>
+                            <div class="stat-label">With Effects</div>
+                        </div>
+                    </div>
 
-                        <div id="classDistribution" style="margin-top: 2rem;">
-                            <h3 style="margin-bottom: 1rem;">Substances by Class</h3>
-                            <div id="classChart" style="display: flex; gap: 1rem; flex-wrap: wrap;"></div>
-                        </div>
+                    <div id="classDistribution" class="detail-section__sub">
+                        <h3 class="detail-section__title">Substances by Class</h3>
+                        <div id="classChart" class="stats-grid"></div>
+                    </div>
 
-                        <div id="dataQuality" style="margin-top: 2rem;">
-                            <h3 style="margin-bottom: 1rem;">Data Completeness</h3>
-                            <div id="qualityMetrics" style="display: flex; flex-direction: column; gap: 1rem;"></div>
-                        </div>
+                    <div id="dataQuality" class="detail-section__sub">
+                        <h3 class="detail-section__title">Data Completeness</h3>
+                        <div id="qualityMetrics" class="detail-section__list"></div>
                     </div>
                 </section>
 
-                <section class="detail-section" style="margin-top: 3rem;">
-                    <h2 class="detail-section__title">Methodology Notes</h2>
+                <section class="detail-section detail-section--spaced">
+                    <h2 class="detail-title">Methodology Notes</h2>
                     <p>These statistics are computed from the <a href="database.html" class="stat-link">Substance Database</a> which pulls live data from <code>data/substances.json</code>:</p>
-                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                    <ul class="detail-list">
                         <li>Data is refreshed weekly from source APIs</li>
                         <li>Counts represent aggregated unique substances</li>
                         <li>"With X Data" indicates presence of that field in the database</li>
@@ -91,49 +89,79 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__brand">
-                <h3>WROTA</h3>
-                <p>Harm Reduction Database • Public Education</p>
-            </div>
-            <div class="footer__links">
-                <a href="about.html" class="footer__link">About</a>
-                <a href="sources.html" class="footer__link">Sources</a>
-                <a href="contact.html" class="footer__link">Contact</a>
-            </div>
-            <div class="footer__note">
-                <p>Not medical advice • Educational resource only</p>
-            </div>
+    <footer class="site-footer">
+        <div class="site-footer__brand">
+            <h3>WROTA</h3>
+            <p>Harm Reduction Database • Public Education • Built in Białystok, Poland • Updated weekly</p>
+        </div>
+        <div class="footer__links">
+            <a href="about.html">About</a>
+            <a href="sources.html">Sources</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer__note">
+            <p>Not medical advice • Educational resource only • Over 4,600 substances in database</p>
         </div>
         <div class="footer__bottom">
-            <p>&copy; 2026 WROTA Project • Built in Białystok, Poland • <a href="https://github.com/anthropics/claude-code">Powered by Claude</a></p>
+            <p>&copy; 2026 WROTA Project • <a href="https://github.com/anthropics/claude-code">Powered by Claude</a></p>
         </div>
     </footer>
 
     <script src="js/statistics.js"></script>
     <script>
-        // Scroll animation observer for stat cards and sections
-        document.addEventListener('DOMContentLoaded', function() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0)';
-                        }, index * 50);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
+        var substances = [];
 
-            // Observe stat cards
-            document.querySelectorAll('.stat-card').forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
-                observer.observe(card);
+        fetch('data/substances.json')
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                substances = data.substances || data;
+                loadStats();
+            })
+            .catch(function(error) {
+                console.error('Error loading substances:', error);
             });
+
+        function loadStats() {
+            var statsEl = document.getElementById('totalSubstances');
+            if (statsEl) {
+                statsEl.textContent = substances.length.toLocaleString();
+            }
+
+            var doseEl = document.getElementById('withDoseData');
+            if (doseEl) {
+                doseEl.textContent = substances.filter(function(s) { return s.dose && Object.keys(s.dose).length > 0; }).length.toLocaleString();
+            }
+
+            var plEl = document.getElementById('withPLStatus');
+            if (plEl) {
+                plEl.textContent = substances.filter(function(s) { return s.polish_legal; }).length.toLocaleString();
+            }
+
+            var durationEl = document.getElementById('withDuration');
+            if (durationEl) {
+                durationEl.textContent = substances.filter(function(s) { return s.duration; }).length.toLocaleString();
+            }
+
+            var effectsEl = document.getElementById('withEffects');
+            if (effectsEl) {
+                effectsEl.textContent = substances.filter(function(s) { return s.effects; }).length.toLocaleString();
+            }
+        }
+
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.stat-card').forEach(function(card) {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
+            observer.observe(card);
         });
     </script>
 </body>
