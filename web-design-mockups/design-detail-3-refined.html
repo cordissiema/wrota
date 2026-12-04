@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design #3: Luxury Dark Editorial (Refined)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family/Playfair+Display:wght@400;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f10 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            letter-spacing: 0.02em;
+        }
+        
+        /* Editorial-style grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 140px 1fr 140px;
+            min-height: 100vh;
+        }
+        
+        .grid-sidebar {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .grid-sidebar .dot {
+            width: 8px;
+            height: 8px;
+            background: #b8860b;
+            margin: 1rem 0;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .grid-sidebar .tag {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+        
+        .grid-main {
+            padding: 4rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .grid-main h1 {
+            font-size: clamp(4rem, 8vw, 8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #fff;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            text-align: left;
+        }
+        
+        .grid-main h1 span {
+            color: #b8860b;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 4rem;
+            max-width: 600px;
+        }
+        
+        .nav-container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 1.5rem 8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.15);
+        }
+        
+        .logo-nav {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #d4af37;
+            letter-spacing: 3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b8860b;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            border-radius: 0;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #d4af37;
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.25);
+        }
+        
+        .section {
+            padding: 8rem 8rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #d4af37;
+            margin-bottom: 4rem;
+            letter-spacing: 4px;
+            text-align: left;
+            line-height: 1;
+        }
+        
+        .section-text {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+        
+        .section-text:last-child {
+            margin-bottom: 0;
+        }
+        
+        .divider-thick {
+            width: 100px;
+            height: 2px;
+            background: #b8860b;
+            margin: 6rem 0;
+            opacity: 0.5;
+        }
+        
+        .quote-block {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 3rem;
+            border-left: 6px solid #d4af37;
+            margin: 5rem 0;
+            border-radius: 0 15px 15px 0;
+        }
+        
+        .quote-text {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #fff;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quote-author {
+            font-weight: 500;
+            color: #d4af37;
+        }
+        
+        .quote-title {
+            font-size: 0.9rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid rgba(184, 134, 110, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .feature-item:hover {
+            background: rgba(184, 134, 110, 0.03);
+            transform: translateY(-5px);
+            border-color: rgba(184, 134, 110, 0.2);
+        }
+        
+        .feature-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #b8860b;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        .feature-desc {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            padding: 4rem 8rem;
+            background: rgba(0, 0, 0, 0.7);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.15);
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .grid-main, .section {
+                padding: 0 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-sidebar {
+                display: none;
+            }
+            
+            .section, .grid-main {
+                padding: 4rem 2rem;
+            }
+            
+            .features-grid {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-sidebar">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="tag">EDITORIAL</div>
+        </div>
+        
+        <div class="grid-main">
+            <header class="nav-container">
+                <div class="logo-nav">CORDIS</div>
+                <nav class="nav-links">
+                    <a href="#">Work</a>
+                    <a href="#">Process</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact</a>
+                </nav>
+                <button class="cta-button">View Project</button>
+            </header>
+            
+            <h1><span>CRAFT</span>EDITION</h1>
+            <p class="tagline">Design with intention, create with purpose</p>
+            
+            <div class="section">
+                <h2 class="section-title">EDITORIAL</h2>
+                <div class="section-text">
+                    <p>Every detail matters. This design philosophy embraces the beauty of restraint, allowing content to breathe and communicate without distraction.</p>
+                    <p>The muted gold accents provide a subtle warmth against the deep charcoal backdrop, creating a sophisticated contrast that feels both timeless and contemporary.</p>
+                </div>
+                
+                <div class="divider-thick"></div>
+                
+                <blockquote class="quote-block">
+                    <p class="quote-text">"The best design is invisible. It supports, enhances, and disappears at the moment of use."</p>
+                    <p class="quote-author">Paul Rand<br>
+                    <span class="quote-title">Graphic Designer</span></p>
+                </blockquote>
+                
+                <div class="section-text">
+                    <p>This editorial approach treats every element as part of a larger narrative. Typography becomes poetry, spacing becomes rhythm, and color becomes meaning.</p>
+                </div>
+                
+                <h3 class="section-title" style="margin-top: 6rem; font-size: 2rem; color: #b8860b;">PROCESS</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-number">01</div>
+                        <h3 class="feature-title">Research</h3>
+                        <p class="feature-desc">Deep user insight to inform every decision</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">02</div>
+                        <h3 class="feature-title">Concept</h3>
+                        <p class="feature-desc">Bold ideas, refined through iteration</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-number">03</div>
+                        <h3 class="feature-title">Craft</h3>
+                        <p class="feature-desc">Attention to detail, pixel perfect execution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>Designed in Białystok • Crafting moments that matter</p>
+        <p class="copyright">© 2024 | All rights reserved</p>
+    </footer>
+</body>
+</html>

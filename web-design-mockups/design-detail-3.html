@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design #3: Luxury Dark Editorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', Georgia, serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(184, 134, 110, 0.2);
+        }
+        
+        .logo {
+            font-weight: 300;
+            font-size: 1.5rem;
+            color: #b8860b;
+            letter-spacing: 3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #b8860b;
+        }
+        
+        .cta-button {
+            padding: 1rem 3rem;
+            background: transparent;
+            color: #b8860b;
+            border: 2px solid #b8860b;
+            border-radius: 0;
+            font-weight: 300;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #b8860b;
+            color: #000;
+        }
+        
+        .hero {
+            padding: 12rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 49%, rgba(184, 134, 110, 0.1) 50%, transparent 51%);
+            transform: skew(-10deg);
+            transform-origin: 0% 0%;
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: #fff;
+            letter-spacing: 10px;
+            line-height: 1;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .content-section {
+            padding: 8rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .content-section.reverse {
+            grid-template-columns: 1fr 1fr;
+            direction: rtl;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #b8860b;
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+        
+        .section-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #a0a0a0;
+        }
+        
+        .quote-box {
+            background: rgba(184, 134, 110, 0.05);
+            padding: 3rem;
+            border-left: 4px solid #b8860b;
+            margin: 3rem 0;
+        }
+        
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            margin-top: 1rem;
+            font-weight: 300;
+            color: #b8860b;
+        }
+        
+        .footer {
+            padding: 4rem;
+            background: rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border-top: 1px solid rgba(184, 134, 110, 0.2);
+        }
+        
+        .footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">CORDIS</div>
+        <nav class="nav-links">
+            <a href="#">Work</a>
+            <a href="#">Process</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <button class="cta-button">View Project</button>
+    </header>
+    
+    <section class="hero">
+        <h1>CRAFT</h1>
+        <p>Design with intention, create with purpose</p>
+    </section>
+    
+    <section class="content-section">
+        <div>
+            <h2 class="section-title">EDITORIAL</h2>
+            <div class="section-text">
+                <p>Every detail matters. This design philosophy embraces the beauty of restraint, allowing content to breathe and communicate without distraction.</p>
+                <p>The muted gold accents provide a subtle warmth against the deep charcoal backdrop, creating a sophisticated contrast that feels both timeless and contemporary.</p>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p>Designed in Białystok • Crafting moments that matter</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,1091 @@
+{
+  "timestamp": "2026-11-29T23:14:33.294522",
+  "wrota_total": 4607,
+  "tripsit_total": 555,
+  "pw_api_returned": 373,
+  "pw_missing_in_wrota": [],
+  "ts_missing_with_data": [],
+  "ts_only_dose_count": 255,
+  "ts_only_dose_examples": [
+    {
+      "id": "2-chloroephenidine",
+      "name": "2-Chloroephenidine",
+      "aliases": [
+        "2-cl-ephenidine"
+      ],
+      "classes": [
+        "dissociative",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "t",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-ma",
+      "name": "2-MA",
+      "aliases": [
+        "2-methylamphetamine"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-me-dmt",
+      "name": "2-Me-DMT",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twe",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-mec",
+      "name": "2-MEC",
+      "aliases": [],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-mmc",
+      "name": "2-MMC",
+      "aliases": [
+        "Ortomefedron"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": true,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-mppp",
+      "name": "2-MPPP",
+      "aliases": [
+        "n-piperidinecathinone"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-pa",
+      "name": "2-PA",
+      "aliases": [
+        "2-phenylacetamide"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "2-pta",
+      "name": "2-PTA",
+      "aliases": [
+        "4-methyl-2-pa",
+        "2-(p-tolyl)acetamide"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "25e-nbome",
+      "name": "25E-NBOMe",
+      "aliases": [
+        "25e"
+      ],
+      "classes": [
+        "psychedelic",
+        "research-chemical"
+      ],
+      "chem": [],
+      "group": "nbomes",
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "25g-nbome",
+      "name": "25G-NBOMe",
+      "aliases": [
+        "25g"
+      ],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "nbomes",
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "25i-nbmd",
+      "name": "25I-NBMD",
+      "aliases": [
+        "25i-nbmd nbmd-2c-i"
+      ],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twcm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "25ip-nbome",
+      "name": "25iP-NBOMe",
+      "aliases": [
+        "25ip"
+      ],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "nbomes",
+      "dose": true,
+      "pl": false,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "25p-nbome",
+      "name": "25P-NBOMe",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "nbomes",
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "25t-2-nbome",
+      "name": "25T-2-NBOMe",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "nbomes",
+      "dose": true,
+      "pl": false,
+      "src": "t",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "25t-4-nbome",
+      "name": "25T-4-NBOMe",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "nbomes",
+      "dose": true,
+      "pl": false,
+      "src": "t",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "2c-b-an",
+      "name": "2C-B-AN",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "2c-x",
+      "dose": true,
+      "pl": false,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "2c-g",
+      "name": "2C-G",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "2c-x",
+      "dose": true,
+      "pl": true,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "II-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "2c-ip",
+      "name": "2C-IP",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "2c-x",
+      "dose": true,
+      "pl": false,
+      "src": "twec",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "2c-n",
+      "name": "2C-N",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "2c-x",
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "II-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "2c-t-4",
+      "name": "2C-T-4",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical"
+      ],
+      "chem": [],
+      "group": "2c-t-x",
+      "dose": true,
+      "pl": false,
+      "src": "twecm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-NPS"
+      ],
+      "acls": []
+    },
+    {
+      "id": "3-cmc",
+      "name": "3-CMC",
+      "aliases": [
+        "3-Chlorometkatynon"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": true,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "3-fmc",
+      "name": "3-FMC",
+      "aliases": [
+        "3-fluorometkatynon"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "3-mec",
+      "name": "3-MEC",
+      "aliases": [],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "3-meo-pcpr",
+      "name": "3-MeO-PCPR",
+      "aliases": [],
+      "classes": [
+        "dissociative",
+        "habit-forming",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "3-meo-pcpy",
+      "name": "3-MeO-PCPY",
+      "aliases": [],
+      "classes": [
+        "dissociative",
+        "habit-forming",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "3-meomc",
+      "name": "3-MeOMC",
+      "aliases": [],
+      "classes": [
+        "empathogen",
+        "habit-forming",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tw",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "3-oh-phenazepam",
+      "name": "3-OH-Phenazepam",
+      "aliases": [
+        "3-ho-phenazepam",
+        "3-ho-p",
+        "3-oh-p",
+        "3-hydroxyphenazepam"
+      ],
+      "classes": [
+        "benzodiazepine",
+        "depressant",
+        "habit-forming",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": "benzodiazepines",
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-4-dmar",
+      "name": "4,4-DMAR",
+      "aliases": [
+        "serotoni",
+        "4,4-dmap"
+      ],
+      "classes": [
+        "empathogen",
+        "habit-forming",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-aco-dalt",
+      "name": "4-AcO-DALT",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twecm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-aco-dpt",
+      "name": "4-AcO-DPT",
+      "aliases": [],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-benzylpiperidine",
+      "name": "4-Benzylpiperidine",
+      "aliases": [
+        "4-pmpd"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twcm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-cbc",
+      "name": "4-CBC",
+      "aliases": [],
+      "classes": [
+        "empathogen",
+        "habit-forming",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-cmc",
+      "name": "4-CMC",
+      "aliases": [
+        "Klefedron",
+        "4-chlorometkatynon"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": true,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "II-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "4-emc",
+      "name": "4-EMC",
+      "aliases": [
+        "4-ethylmethcathinone"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "4-epd",
+      "name": "4-EPD",
+      "aliases": [
+        "4-ethylpentedrone"
+      ],
+      "classes": [
+        "habit-forming",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "t",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-fea",
+      "name": "4-FEA",
+      "aliases": [
+        "4-fluoroethylamphetamine"
+      ],
+      "classes": [
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tcm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-fluorobutyrfentanyl",
+      "name": "4-Fluorobutyrfentanyl",
+      "aliases": [
+        "parafluorobutyrfentanyl",
+        "pfbf",
+        "4-fbf"
+      ],
+      "classes": [
+        "depressant",
+        "habit-forming",
+        "opioid",
+        "research-chemical"
+      ],
+      "chem": [],
+      "group": "opioids",
+      "dose": true,
+      "pl": false,
+      "src": "twecm",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-N"
+      ],
+      "acls": []
+    },
+    {
+      "id": "4-fmc",
+      "name": "4-FMC",
+      "aliases": [
+        "Flefedron",
+        "4-fluoromethcathinone",
+        "fpephedrone",
+        "flephedrone",
+        "4-fluorometkatynon"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": true,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "4-fpp",
+      "name": "4-FPP",
+      "aliases": [],
+      "classes": [
+        "empathogen",
+        "psychedelic",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "t",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-ho-mpmi",
+      "name": "4-HO-MPMI",
+      "aliases": [
+        "lucigenol"
+      ],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tw",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-mec",
+      "name": "4-MEC",
+      "aliases": [
+        "4-Methylethcathinone",
+        "4-metylo-N-etylokatynon"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "II-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "4-meo-mipt",
+      "name": "4-MeO-MiPT",
+      "aliases": [
+        "4-Metoksy-N-metylo-N-izopropylotryptamina"
+      ],
+      "classes": [
+        "psychedelic",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": true,
+      "src": "twecm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-methylaminorex",
+      "name": "4-METHYLAMINOREX",
+      "aliases": [
+        "4-Metyloaminoreks"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tem",
+      "k": "p",
+      "atc": [],
+      "lg": [
+        "I-P"
+      ],
+      "acls": []
+    },
+    {
+      "id": "4-methylmethylphenidate",
+      "name": "4-Methylmethylphenidate",
+      "aliases": [
+        "4-mmph",
+        "4-me-tmp"
+      ],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twcm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4-mpm",
+      "name": "4-MPM",
+      "aliases": [
+        "mephenmetrazine",
+        "4-methylphenmetrazine"
+      ],
+      "classes": [
+        "empathogen",
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "tm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4f-neb",
+      "name": "4F-NEB",
+      "aliases": [],
+      "classes": [],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "t",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4f-php",
+      "name": "4F-PHP",
+      "aliases": [],
+      "classes": [
+        "habit-forming",
+        "research-chemical",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twem",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "4f-pvp",
+      "name": "4F-PVP",
+      "aliases": [
+        "4f-a-pvp",
+        "pfpvp"
+      ],
+      "classes": [
+        "habit-forming",
+        "stimulant",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "5-apdb",
+      "name": "5-APDB",
+      "aliases": [],
+      "classes": [
+        "empathogen",
+        "habit-forming",
+        "psychedelic",
+        "research-chemical",
+        "stimulant"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": false,
+      "src": "twecm",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    },
+    {
+      "id": "5-apdi",
+      "name": "5-APDI",
+      "aliases": [
+        "Indanyloaminopropan",
+        "iap"
+      ],
+      "classes": [
+        "empathogen",
+        "research-chemical",
+        "tentative"
+      ],
+      "chem": [],
+      "group": null,
+      "dose": true,
+      "pl": true,
+      "src": "twe",
+      "k": "p",
+      "atc": [],
+      "lg": [],
+      "acls": []
+    }
+  ]
+}

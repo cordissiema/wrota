@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design #10: Scandinavian Minimal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family/Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #2d2d2d;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: #ffffff;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #2d2d2d;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #2d2d2d;
+        }
+        
+        .cta-button {
+            padding: 0.75rem 2rem;
+            background: #2d2d2d;
+            color: #fff;
+            border: none;
+            border-radius: 0;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #444;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            padding: 12rem 4rem 6rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #000;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            padding: 8rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 4rem;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 3px;
+            opacity: 0.1;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #888;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #000;
+            font-weight: 400;
+        }
+        
+        .feature-desc {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .footer {
+            padding: 4rem;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">CORDIS</div>
+        <nav class="nav-links">
+            <a href="#">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <button class="cta-button">View Project</button>
+    </header>
+    
+    <section class="hero">
+        <h1>DESIGN HANDBOOK</h1>
+        <p>Simple principles, thoughtful execution</p>
+    </section>
+    
+    <section class="section">
+        <h2 class="section-title">PROCESS</h2>
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-number">01</div>
+                <h3 class="feature-title">Research</h3>
+                <p class="feature-desc">Understanding needs through deep user research and analysis</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">02</div>
+                <h3 class="feature-title">Design</h3>
+                <p class="feature-desc">Creating thoughtful solutions with clean, purposeful design</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-number">03</div>
+                <h3 class="feature-title">Build</h3>
+                <p class="feature-desc">Crafting smooth experiences with attention to detail</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p>Design work in Białystok, Poland • Working globally</p>
+    </footer>
+</body>
+</html>

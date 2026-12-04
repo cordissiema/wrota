@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design #4: Modern Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #fff;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+        
+        .cta-button {
+            padding: 0.75rem 2rem;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero {
+            padding: 8rem 4rem 6rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            letter-spacing: 0.5px;
+        }
+        
+        .section {
+            padding: 8rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 4rem;
+            letter-spacing: 1px;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: #fff;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .project-info {
+            padding: 2rem;
+        }
+        
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+        
+        .project-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .about-section {
+            background: #f5f5f5;
+            padding: 8rem 4rem;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: #e0e0e0;
+            border-radius: 0;
+            font-size: 0.85rem;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .skill-tag:hover {
+            background: #1a1a1a;
+            color: #fff;
+        }
+        
+        .footer {
+            padding: 4rem 4rem;
+            background: #1a1a1a;
+            text-align: center;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">CORDIS</div>
+        <nav class="nav-links">
+            <a href="#">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <button class="cta-button">Get In Touch</button>
+    </header>
+    
+    <section class="hero">
+        <h1>Creative Director</h1>
+        <p>Design systems that scale. Interfaces that delight.</p>
+    </section>
+    
+    <section class="section">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-image">Project 1</div>
+                <div class="project-info">
+                    <div class="project-title">Brand Identity</div>
+                    <div class="project-desc">Complete visual identity system for premium brand</div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">Project 2</div>
+                <div class="project-info">
+                    <div class="project-title">Web Application</div>
+                    <div class="project-desc">Modern SaaS interface with smooth interactions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about-section">
+        <div class="about-content">
+            <h2 class="section-title">About Me</h2>
+            <p>I design digital experiences that solve real problems. Everything I build is rooted in user needs and business goals.</p>
+            <p>With years of experience in creative technology, I bring a collaborative approach to every project.</p>
+            <div class="skills">
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">Product Strategy</span>
+                <span class="skill-tag">Brand Identity</span>
+                <span class="skill-tag">Motion Design</span>
+                <span class="skill-tag">Frontend Development</span>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p>© 2024 Designed in Białystok, Poland</p>
+    </footer>
+</body>
+</html>
